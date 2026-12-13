@@ -39,7 +39,10 @@ export function PortfolioShell({ assets }: PortfolioShellProps) {
           cardSpraySrc={assets["card-corner-spray"]}
         />
         <SkillsSakuraTree treeSrc={assets["skills-tree"]} />
-        <ContactSection branchSrc={assets["contact-branch"]} />
+        <ContactSection
+          branchSrc={assets["contact-branch"]}
+          branchBgSrc={assets["contact-branch-bg"]}
+        />
       </main>
 
       <Footer
