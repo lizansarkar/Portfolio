@@ -34,7 +34,7 @@ export function PortfolioShell({ assets }: PortfolioShellProps) {
         <StorySection branchSrc={assets["story-branch"]} />
         <AIWorkflowSection branchSrc={assets["workflow-branch"]} />
         <ProjectsGrid
-          topRightBranchSrc={assets["workflow-branch"]}
+          topRightBranchSrc={assets["projects-right"]}
           bottomLeftBranchSrc={assets["projects-left"]}
         />
         <SkillsSakuraTree treeSrc={assets["skills-tree"]} />

@@ -6,6 +6,7 @@ export type SakuraAssetKey =
   | "story-branch"
   | "workflow-branch"
   | "projects-left"
+  | "projects-right"
   | "skills-tree"
   | "contact-branch"
   | "footer-left"
@@ -19,6 +20,7 @@ const ASSET_KEYS: SakuraAssetKey[] = [
   "story-branch",
   "workflow-branch",
   "projects-left",
+  "projects-right",
   "skills-tree",
   "contact-branch",
   "footer-left",

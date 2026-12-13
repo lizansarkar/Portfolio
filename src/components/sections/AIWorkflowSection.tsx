@@ -1,7 +1,11 @@
 "use client";
 
-import { ParallaxBranch } from "@/components/botanical/ParallaxBranch";
-import { SakuraBlossomGlyph } from "@/components/botanical/SakuraFallbackArt";
+import { useState } from "react";
+import Image from "next/image";
+import {
+  SakuraBlossomGlyph,
+  SakuraFallbackArt,
+} from "@/components/botanical/SakuraFallbackArt";
 import { useZenAudio } from "@/components/audio/AudioProvider";
 
 interface AIWorkflowSectionProps {
@@ -29,128 +33,194 @@ const WORKFLOW_PILLARS = [
     title: "04 • 10x Rapid Deployment",
     subtitle: "Shipped to Production in Days",
   },
-];
+] as const;
 
 /**
- * AI Workflow section showcasing Lizan's 4-stage AI steering methodology
- * and Traditional vs. AI-Directed engineering velocity metrics.
+ * Curved sakura petal SVG matching the top-right micro-accent inside workflow cards.
+ */
+function SakuraPetalAccent() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 20 20"
+      fill="none"
+      aria-hidden="true"
+      className="opacity-85"
+    >
+      <defs>
+        <linearGradient id="wfPetalGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#FCE7F3" />
+          <stop offset="100%" stopColor="#F9A8D4" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M15.8 3.6C12.2 3.3 7.3 6 5.2 10.2C3.8 13.1 4.8 16 7.4 16.4C10.9 16.9 14.9 13.2 16.3 8.8C16.9 6.7 16.8 4.4 15.8 3.6Z"
+        fill="url(#wfPetalGrad)"
+        stroke="#F472B6"
+        strokeOpacity="0.45"
+        strokeWidth="0.8"
+      />
+    </svg>
+  );
+}
+
+/**
+ * AI Workflow section matching the mockup 1:1 with a lush dual-layer right-side sakura
+ * branch glowing softly behind frosted translucent cards, dotted stem connectors,
+ * and the Traditional vs. AI-Directed comparison panel.
  */
 export function AIWorkflowSection({ branchSrc }: AIWorkflowSectionProps) {
+  const [branchFailed, setBranchFailed] = useState(false);
   const { playZenChime } = useZenAudio();
+
+  const showBranchImage = Boolean(branchSrc) && !branchFailed;
 
   return (
     <section
       id="ai-workflow"
       className="relative py-20 sm:py-28 scroll-mt-16"
     >
-      {/* Top-Right Sakura Branch behind workflow cards */}
-      <div className="absolute top-4 right-0 w-[86vw] sm:w-[62vw] lg:w-[50vw] max-w-[700px] h-[380px] sm:h-[480px] pointer-events-none z-10">
-        <ParallaxBranch
-          src={branchSrc}
-          alt="Flowering cherry blossom branch behind AI workflow"
-          variant="workflow"
-          anchor="top-right"
-          parallaxOffset={36}
-          className="h-full w-full"
-          imageClassName="object-right-top"
-        />
+      {/* Subtle warm sakura wash behind the right side */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 top-10 w-[55%] h-[82%]"
+        style={{
+          background:
+            "radial-gradient(circle at 78% 44%, rgba(251,207,232,0.34) 0%, rgba(253,248,248,0) 68%)",
+        }}
+      />
+
+      {/* Lush 2-Layer Sakura Branch sweeping behind cards 03 & 04 */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute top-0 right-0 z-10 w-[86vw] sm:w-[62vw] lg:w-[48vw] max-w-[680px] aspect-[1341/1407] opacity-30 md:opacity-100"
+      >
+        {showBranchImage && branchSrc ? (
+          <Image
+            src={branchSrc}
+            alt="Dual-layer flowering cherry blossom branch behind AI workflow"
+            fill
+            quality={95}
+            sizes="(max-width: 768px) 86vw, 48vw"
+            onError={() => setBranchFailed(true)}
+            className="object-contain object-right-top"
+          />
+        ) : (
+          <SakuraFallbackArt variant="workflow" />
+        )}
       </div>
 
-      <div className="relative z-20 mx-auto w-[94%] max-w-6xl">
+      <div className="relative z-20 mx-auto w-[92%] max-w-[1160px]">
         {/* Centered Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
+        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
           <h2
-            className="font-bold text-[#1E293B] text-4xl sm:text-5xl md:text-6xl leading-[1.08] mb-3"
+            className="font-bold text-[#1E293B] text-5xl sm:text-6xl leading-[1.06] mb-3"
             style={{ fontFamily: "var(--font-caveat)" }}
           >
             How I Steer AI:
             <span className="block">My Unfair Advantage</span>
           </h2>
-          <p className="text-sm sm:text-base text-[#64748B] max-w-xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-[15px] text-[#475569] max-w-xl mx-auto leading-relaxed">
             Directing AI tools to solve real engineering problems 5x–10x faster
-            • AIを導く思考プロセス
+            • <span className="block mt-0.5">AIを導く思考プロセス</span>
           </p>
         </div>
 
-        {/* Top 4 Connected Workflow Cards */}
-        <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+        {/* Top 4 Frosted Translucent Cards Connected on Desktop */}
+        <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-7">
           {WORKFLOW_PILLARS.map((pillar, idx) => (
             <div
               key={pillar.code}
               onMouseEnter={() => playZenChime(idx)}
-              className="group relative sakura-glass p-5 sm:p-6 transition-transform duration-200 hover:-translate-y-1 hover:shadow-[0_12px_34px_rgba(244,114,182,0.16)] cursor-pointer"
+              className="group relative rounded-[22px] bg-white/70 backdrop-blur-md border border-[#FBCFE8]/80 shadow-[0_10px_32px_rgba(244,114,182,0.10)] p-6 min-h-[172px] flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1 hover:shadow-[0_14px_38px_rgba(244,114,182,0.18)] cursor-pointer"
             >
-              {/* Connector stem on desktop between cards */}
+              {/* Dotted rose connector stem + blossom bud between cards on desktop */}
               {idx < WORKFLOW_PILLARS.length - 1 && (
                 <div
                   aria-hidden="true"
                   className="hidden lg:flex items-center justify-center absolute top-1/2 -right-5 w-5 z-30 pointer-events-none"
                 >
-                  <span className="w-full border-t-2 border-dotted border-[#F472B6]/45" />
+                  <span className="w-full border-t-2 border-dotted border-[#C08497]/65" />
+                  <span className="absolute w-2.5 h-2.5 rounded-full bg-[#FCE7F3] border border-[#F472B6]/60" />
                 </div>
               )}
 
               <div className="flex items-center justify-between mb-4">
                 <SakuraBlossomGlyph
                   size={28}
-                  className="transition-transform duration-300 group-hover:rotate-12"
+                  className="transition-transform duration-200 group-hover:rotate-12"
                 />
-                <span
-                  aria-hidden="true"
-                  className="inline-block w-3 h-4 rounded-full bg-gradient-to-b from-[#FCE7F3] to-[#F9A8D4] rotate-45 opacity-80"
-                />
+                <SakuraPetalAccent />
               </div>
 
-              <h3 className="text-sm sm:text-base font-bold text-[#1E293B] mb-1.5">
-                {pillar.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed">
-                {pillar.subtitle}
-              </p>
+              <div>
+                <h3 className="text-[15px] sm:text-base font-bold text-[#1E293B] leading-snug mb-1.5">
+                  {pillar.title}
+                </h3>
+                <p className="text-xs sm:text-[13.5px] text-[#475569] leading-relaxed">
+                  {pillar.subtitle}
+                </p>
+              </div>
             </div>
           ))}
         </div>
 
-        {/* Bottom Wide Velocity Comparison Box */}
-        <div className="sakura-glass relative overflow-hidden p-6 sm:p-8">
-          <div
+        {/* Bottom Wide Velocity Comparison Panel */}
+        <div className="relative overflow-hidden rounded-[26px] bg-white/74 backdrop-blur-md border border-[#FBCFE8]/80 shadow-[0_10px_34px_rgba(244,114,182,0.10)] p-6 sm:p-7">
+          {/* Delicate line-art sakura blossom watermark top-right */}
+          <svg
             aria-hidden="true"
-            className="absolute -top-6 -right-4 opacity-15 pointer-events-none"
+            viewBox="0 0 180 120"
+            className="absolute -top-2 right-2 w-40 sm:w-48 h-28 pointer-events-none opacity-25"
+            fill="none"
           >
-            <SakuraBlossomGlyph size={140} />
-          </div>
+            {[0, 72, 144, 216, 288].map((deg) => (
+              <g key={deg} transform={`rotate(${deg} 118 52)`}>
+                <path
+                  d="M118 50C110 38 103 22 109 12C113 6 116 11 118 16C120 11 123 6 127 12C133 22 126 38 118 50Z"
+                  stroke="#F472B6"
+                  strokeWidth="1.2"
+                  fill="#FCE7F3"
+                  fillOpacity="0.35"
+                />
+              </g>
+            ))}
+            <circle cx="118" cy="52" r="4" stroke="#F472B6" strokeWidth="1" />
+          </svg>
 
-          <div className="mb-5">
-            <h3 className="text-lg sm:text-xl font-bold text-[#1E293B]">
+          <div className="relative z-10 mb-5">
+            <h3 className="text-[17px] sm:text-lg font-bold text-[#1E293B]">
               Traditional Dev vs. My AI-Directed Workflow
             </h3>
-            <p className="text-xs sm:text-sm text-[#64748B]">
+            <p className="text-xs sm:text-[13px] text-[#64748B] mt-0.5">
               Visualizing velocity &amp; quality acceleration
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="relative rounded-2xl bg-white/65 border border-[#FBCFE8]/75 p-4 sm:p-5 overflow-hidden">
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="relative rounded-2xl bg-white/55 border border-[#FBCFE8]/85 px-5 py-4 overflow-hidden">
               <div
                 aria-hidden="true"
-                className="absolute right-3 top-3 opacity-35"
+                className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1 opacity-30 pointer-events-none"
               >
                 <SakuraBlossomGlyph size={24} />
+                <SakuraBlossomGlyph size={16} className="-mt-4" />
               </div>
-              <p className="text-sm sm:text-base font-bold text-[#1E293B] mb-1">
+              <p className="text-sm sm:text-[15px] font-bold text-[#1E293B] mb-1">
                 ViewRoom 360° Spatial Architecture
               </p>
-              <p className="text-xs sm:text-sm font-medium text-[#334155]">
+              <p className="text-xs sm:text-[13.5px] font-medium text-[#334155]">
                 4 Weeks (Traditional) → 6 Days (AI-Directed) •{" "}
                 <span className="font-bold text-[#BE185D]">5x Faster</span>
               </p>
             </div>
 
-            <div className="relative rounded-2xl bg-white/65 border border-[#FBCFE8]/75 p-4 sm:p-5 overflow-hidden">
-              <p className="text-sm sm:text-base font-bold text-[#1E293B] mb-1">
+            <div className="relative rounded-2xl bg-white/55 border border-[#FBCFE8]/85 px-5 py-4 overflow-hidden">
+              <p className="text-sm sm:text-[15px] font-bold text-[#1E293B] mb-1">
                 System Engineering &amp; Testing
               </p>
-              <p className="text-xs sm:text-sm font-medium text-[#334155]">
+              <p className="text-xs sm:text-[13.5px] font-medium text-[#334155]">
                 70% Automated Generation,{" "}
                 <span className="font-bold text-[#BE185D]">
                   100% Human-Verified Quality
