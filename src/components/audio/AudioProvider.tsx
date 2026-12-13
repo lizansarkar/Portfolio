@@ -166,9 +166,10 @@ export function AudioProvider({ audioSrc, children }: AudioProviderProps) {
   }, [startPlayback, stopPlayback]);
 
   useEffect(() => {
+    const audioEl = audioRef.current;
     return () => {
       window.cancelAnimationFrame(fadeFrameRef.current);
-      audioRef.current?.pause();
+      audioEl?.pause();
     };
   }, []);
 
