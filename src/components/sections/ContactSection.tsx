@@ -91,7 +91,7 @@ export function ContactSection({ branchSrc }: ContactSectionProps) {
   return (
     <section
       id="contact"
-      className="relative py-20 sm:py-28 scroll-mt-16"
+      className="relative pt-12 sm:pt-16 pb-20 sm:pb-24 scroll-mt-16"
     >
       {/* Warm subtle pink aura on the right background matching mockup */}
       <div

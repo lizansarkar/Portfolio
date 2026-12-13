@@ -68,6 +68,7 @@ export function HeroSection({ branchSrc }: HeroSectionProps) {
             alt="Dual-layer Japanese cherry blossom branch emerging from top right"
             fill
             priority
+            quality={95}
             sizes="(max-width: 768px) 96vw, 60vw"
             onError={() => setBranchFailed(true)}
             className="object-contain object-right-top"

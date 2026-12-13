@@ -53,6 +53,7 @@ export function ParallaxBranch({
             alt={alt}
             fill
             priority={priority}
+            quality={95}
             sizes="(max-width: 768px) 85vw, 64vw"
             onError={() => setImageFailed(true)}
             className={`object-contain ${imageClassName}`}

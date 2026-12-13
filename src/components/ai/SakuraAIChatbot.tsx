@@ -266,6 +266,7 @@ export default function SakuraAIChatbot({ blossomSrc }: SakuraAIChatbotProps) {
               src={blossomSrc}
               alt=""
               fill
+              quality={95}
               sizes="72px"
               onError={() => setBlossomFailed(true)}
               className="object-contain"

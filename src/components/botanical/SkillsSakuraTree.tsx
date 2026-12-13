@@ -28,56 +28,56 @@ const SKILL_STAGES: SkillStage[] = [
       { label: "React 19", x: 13, y: 34 },
       { label: "Next.js 15", x: 24, y: 34 },
       { label: "TypeScript", x: 34, y: 39 },
-      { label: "Three.js / 3D Web", x: 15, y: 44 },
-      { label: "Tailwind CSS", x: 28, y: 46 },
-      { label: "Redux Toolkit", x: 14, y: 53 },
-      { label: "GSAP", x: 27, y: 54 },
-      { label: "Context API", x: 16, y: 62 },
-      { label: "Responsive Web", x: 28, y: 63 },
+      { label: "Three.js / 3D Web", x: 15, y: 45 },
+      { label: "Tailwind CSS", x: 28, y: 47 },
+      { label: "Redux Toolkit", x: 14, y: 54 },
+      { label: "GSAP", x: 27, y: 55 },
+      { label: "Context API", x: 16, y: 63 },
+      { label: "Responsive Web", x: 28, y: 64 },
     ],
   },
   {
     stage: 2,
     badge: "02 • Backend & Database",
-    badgePos: { x: 42, y: 67 },
+    badgePos: { x: 42, y: 65 },
     skills: [
-      { label: "Node.js", x: 32, y: 74 },
-      { label: "MongoDB", x: 43, y: 76 },
-      { label: "Express.js", x: 32, y: 83 },
-      { label: "Mongoose", x: 44, y: 84 },
-      { label: "PostgreSQL", x: 35, y: 90 },
-      { label: "Prisma ORM", x: 47, y: 90 },
-      { label: "JWT Auth", x: 56, y: 80 },
-      { label: "NextAuth", x: 58, y: 88 },
+      { label: "Node.js", x: 33, y: 72 },
+      { label: "MongoDB", x: 44, y: 74 },
+      { label: "Express.js", x: 34, y: 80 },
+      { label: "Mongoose", x: 46, y: 82 },
+      { label: "PostgreSQL", x: 37, y: 87 },
+      { label: "Prisma ORM", x: 48, y: 88 },
+      { label: "JWT Auth", x: 56, y: 78 },
+      { label: "NextAuth", x: 57, y: 85 },
     ],
   },
   {
     stage: 3,
     badge: "03 • DevOps & Infrastructure",
-    badgePos: { x: 55, y: 38 },
+    badgePos: { x: 54, y: 37 },
     skills: [
-      { label: "Git & GitHub", x: 50, y: 47 },
-      { label: "Docker", x: 62, y: 47 },
-      { label: "Vercel", x: 51, y: 55 },
-      { label: "Cloudflare", x: 61, y: 55 },
-      { label: "Figma", x: 55, y: 63 },
-      { label: "Stripe API", x: 65, y: 65 },
-      { label: "Firebase", x: 69, y: 73 },
+      { label: "Git & GitHub", x: 48, y: 46 },
+      { label: "Docker", x: 60, y: 46 },
+      { label: "Vercel", x: 50, y: 54 },
+      { label: "Cloudflare", x: 61, y: 54 },
+      { label: "Figma", x: 54, y: 61 },
+      { label: "Stripe API", x: 64, y: 62 },
+      { label: "Firebase", x: 68, y: 70 },
     ],
   },
   {
     stage: 4,
     badge: "04 • AI & Agentic Tools (Velocity)",
-    badgePos: { x: 83, y: 24 },
+    badgePos: { x: 82, y: 24 },
     isVelocityStage: true,
     skills: [
-      { label: "Gemini 1.5", x: 87, y: 32 },
-      { label: "Claude 3.5", x: 76, y: 36 },
-      { label: "Cursor IDE", x: 88, y: 41 },
-      { label: "Agentic AI", x: 76, y: 46 },
-      { label: "Google Antigravity", x: 88, y: 50 },
-      { label: "Prompt Engineering", x: 86, y: 59 },
-      { label: "ChatGPT", x: 79, y: 66 },
+      { label: "Gemini 1.5", x: 86, y: 33 },
+      { label: "Claude 3.5", x: 75, y: 37 },
+      { label: "Cursor IDE", x: 87, y: 41 },
+      { label: "Agentic AI", x: 75, y: 46 },
+      { label: "Google Antigravity", x: 86, y: 49 },
+      { label: "Prompt Engineering", x: 84, y: 57 },
+      { label: "ChatGPT", x: 76, y: 62 },
     ],
   },
 ];
@@ -141,7 +141,7 @@ export function SkillsSakuraTree({ treeSrc }: SkillsSakuraTreeProps) {
       </div>
 
       {/* Desktop Full-Bleed Sakura Tree Canvas (trunk flush to bottom-left viewport edge) */}
-      <div className="hidden lg:block relative w-full aspect-[1237/780] select-none">
+      <div className="hidden lg:block relative w-full aspect-[2205/1390] select-none">
         {/* Centered Header sitting inside the open upper-center sky */}
         <div className="absolute top-[3.5%] left-[53%] -translate-x-1/2 z-30 w-[44%] text-center pointer-events-none">
           {HeaderContent}
@@ -164,6 +164,7 @@ export function SkillsSakuraTree({ treeSrc }: SkillsSakuraTreeProps) {
               src={treeSrc}
               alt="Full-bleed Japanese cherry blossom skills tree with layered blooming boughs"
               fill
+              quality={95}
               sizes="100vw"
               onError={() => setImageFailed(true)}
               className="object-contain object-left-bottom"
