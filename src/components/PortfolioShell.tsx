@@ -40,7 +40,10 @@ export function PortfolioShell({ assets }: PortfolioShellProps) {
           cardSpraySrc={assets["card-corner-spray"]}
         />
         <StorySection branchSrc={assets["story-branch"]} />
-        <AIWorkflowSection branchSrc={assets["workflow-branch"]} />
+        <AIWorkflowSection
+          branchSrc={assets["workflow-branch"]}
+          cardSpraySrc={assets["card-corner-spray"]}
+        />
         <ProjectsGrid
           topRightBranchSrc={assets["projects-right"]}
           bottomLeftBranchSrc={assets["projects-left"]}

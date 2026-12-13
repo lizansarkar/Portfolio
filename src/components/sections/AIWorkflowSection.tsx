@@ -6,10 +6,12 @@ import {
   SakuraBlossomGlyph,
   SakuraFallbackArt,
 } from "@/components/botanical/SakuraFallbackArt";
+import { SakuraCardSprays } from "@/components/ui/SakuraCardSprays";
 import { useZenAudio } from "@/components/audio/AudioProvider";
 
 interface AIWorkflowSectionProps {
   branchSrc: string | null;
+  cardSpraySrc?: string | null;
 }
 
 const WORKFLOW_PILLARS = [
@@ -66,7 +68,10 @@ function SakuraPetalAccent() {
  * branch glowing softly behind frosted translucent cards, dotted stem connectors,
  * and the Traditional vs. AI-Directed comparison panel.
  */
-export function AIWorkflowSection({ branchSrc }: AIWorkflowSectionProps) {
+export function AIWorkflowSection({
+  branchSrc,
+  cardSpraySrc = null,
+}: AIWorkflowSectionProps) {
   const [branchFailed, setBranchFailed] = useState(false);
   const { playZenChime } = useZenAudio();
 
@@ -119,8 +124,16 @@ export function AIWorkflowSection({ branchSrc }: AIWorkflowSectionProps) {
             <div
               key={pillar.code}
               onMouseEnter={() => playZenChime(idx)}
-              className="group relative rounded-[22px] bg-white backdrop-blur-md border border-[#FBCFE8]/80 shadow-[0_10px_32px_rgba(244,114,182,0.10)] p-6 min-h-[172px] flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1 hover:shadow-[0_14px_38px_rgba(244,114,182,0.18)] cursor-pointer"
+              className="group relative rounded-[22px] bg-[#FFFDFD]/88 backdrop-blur-md border border-[#E8D5DC]/90 shadow-[0_14px_38px_rgba(30,41,59,0.06),0_4px_14px_rgba(244,114,182,0.08)] p-6 min-h-[176px] flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1 hover:shadow-[0_18px_44px_rgba(30,41,59,0.08),0_8px_22px_rgba(244,114,182,0.16)] cursor-pointer"
             >
+              {/* Clip inner corner sprays cleanly inside rounded card without clipping outer connectors */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 overflow-hidden rounded-[22px] z-0"
+              >
+                <SakuraCardSprays spraySrc={cardSpraySrc} variant="project" />
+              </div>
+
               {/* Dotted rose connector stem + blossom bud between cards on desktop */}
               {idx < WORKFLOW_PILLARS.length - 1 && (
                 <div
@@ -132,7 +145,7 @@ export function AIWorkflowSection({ branchSrc }: AIWorkflowSectionProps) {
                 </div>
               )}
 
-              <div className="flex items-center justify-between mb-4">
+              <div className="relative z-10 flex items-center justify-between mb-4">
                 <SakuraBlossomGlyph
                   size={28}
                   className="transition-transform duration-200 group-hover:rotate-12"
@@ -140,7 +153,7 @@ export function AIWorkflowSection({ branchSrc }: AIWorkflowSectionProps) {
                 <SakuraPetalAccent />
               </div>
 
-              <div>
+              <div className="relative z-10">
                 <h3 className="text-[15px] sm:text-base font-bold text-[#1E293B] leading-snug mb-1.5">
                   {pillar.title}
                 </h3>
@@ -153,12 +166,14 @@ export function AIWorkflowSection({ branchSrc }: AIWorkflowSectionProps) {
         </div>
 
         {/* Bottom Wide Velocity Comparison Panel */}
-        <div className="relative overflow-hidden rounded-[26px] bg-white/74 backdrop-blur-md border border-[#FBCFE8]/80 shadow-[0_10px_34px_rgba(244,114,182,0.10)] p-6 sm:p-7">
+        <div className="relative overflow-hidden rounded-[26px] bg-[#FFFDFD]/88 backdrop-blur-md border border-[#E8D5DC]/90 shadow-[0_14px_38px_rgba(30,41,59,0.06),0_4px_14px_rgba(244,114,182,0.08)] p-6 sm:p-7">
+          <SakuraCardSprays spraySrc={cardSpraySrc} variant="project" />
+
           {/* Delicate line-art sakura blossom watermark top-right */}
           <svg
             aria-hidden="true"
             viewBox="0 0 180 120"
-            className="absolute -top-2 right-2 w-40 sm:w-48 h-28 pointer-events-none opacity-25"
+            className="absolute -top-2 right-2 w-40 sm:w-48 h-28 pointer-events-none opacity-25 z-0"
             fill="none"
           >
             {[0, 72, 144, 216, 288].map((deg) => (
@@ -185,33 +200,39 @@ export function AIWorkflowSection({ branchSrc }: AIWorkflowSectionProps) {
           </div>
 
           <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="relative rounded-2xl bg-white/55 border border-[#FBCFE8]/85 px-5 py-4 overflow-hidden">
+            <div className="relative rounded-2xl bg-white/70 border border-[#FBCFE8]/85 px-5 py-4 overflow-hidden shadow-2xs">
+              <SakuraCardSprays spraySrc={cardSpraySrc} variant="subtle" />
               <div
                 aria-hidden="true"
-                className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1 opacity-30 pointer-events-none"
+                className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1 opacity-30 pointer-events-none z-0"
               >
                 <SakuraBlossomGlyph size={24} />
                 <SakuraBlossomGlyph size={16} className="-mt-4" />
               </div>
-              <p className="text-sm sm:text-[15px] font-bold text-[#1E293B] mb-1">
-                ViewRoom 360° Spatial Architecture
-              </p>
-              <p className="text-xs sm:text-[13.5px] font-medium text-[#334155]">
-                4 Weeks (Traditional) → 6 Days (AI-Directed) •{" "}
-                <span className="font-bold text-[#BE185D]">5x Faster</span>
-              </p>
+              <div className="relative z-10">
+                <p className="text-sm sm:text-[15px] font-bold text-[#1E293B] mb-1">
+                  ViewRoom 360° Spatial Architecture
+                </p>
+                <p className="text-xs sm:text-[13.5px] font-medium text-[#334155]">
+                  4 Weeks (Traditional) → 6 Days (AI-Directed) •{" "}
+                  <span className="font-bold text-[#BE185D]">5x Faster</span>
+                </p>
+              </div>
             </div>
 
-            <div className="relative rounded-2xl bg-white/55 border border-[#FBCFE8]/85 px-5 py-4 overflow-hidden">
-              <p className="text-sm sm:text-[15px] font-bold text-[#1E293B] mb-1">
-                System Engineering &amp; Testing
-              </p>
-              <p className="text-xs sm:text-[13.5px] font-medium text-[#334155]">
-                70% Automated Generation,{" "}
-                <span className="font-bold text-[#BE185D]">
-                  100% Human-Verified Quality
-                </span>
-              </p>
+            <div className="relative rounded-2xl bg-white/70 border border-[#FBCFE8]/85 px-5 py-4 overflow-hidden shadow-2xs">
+              <SakuraCardSprays spraySrc={cardSpraySrc} variant="subtle" />
+              <div className="relative z-10">
+                <p className="text-sm sm:text-[15px] font-bold text-[#1E293B] mb-1">
+                  System Engineering &amp; Testing
+                </p>
+                <p className="text-xs sm:text-[13.5px] font-medium text-[#334155]">
+                  70% Automated Generation,{" "}
+                  <span className="font-bold text-[#BE185D]">
+                    100% Human-Verified Quality
+                  </span>
+                </p>
+              </div>
             </div>
           </div>
         </div>
