@@ -37,7 +37,7 @@ export function SakuraCardSprays({
               src={spraySrc}
               alt=""
               fill
-              quality={90}
+              quality={95}
               sizes="80px"
               onError={() => setFailed(true)}
               className="object-contain object-left-top"
@@ -50,7 +50,7 @@ export function SakuraCardSprays({
               src={spraySrc}
               alt=""
               fill
-              quality={90}
+              quality={95}
               sizes="80px"
               className="object-contain object-left-top"
             />
