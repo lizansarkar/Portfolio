@@ -77,10 +77,10 @@ export function AIWorkflowSection({ branchSrc }: AIWorkflowSectionProps) {
       id="ai-workflow"
       className="relative py-20 sm:py-28 scroll-mt-16"
     >
-      {/* Lush 2-Layer Sakura Branch sweeping behind cards 03 & 04 */}
+      {/* Lush 2-Layer Sakura Branch sweeping behind cards 03 & 04 seamlessly across upper border */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute top-0 right-0 z-10 w-[86vw] sm:w-[62vw] lg:w-[48vw] max-w-[680px] aspect-[1341/1407] opacity-30 md:opacity-100"
+        className="pointer-events-none select-none absolute -top-10 sm:-top-14 right-0 z-10 w-[86vw] sm:w-[62vw] lg:w-[46vw] max-w-[660px] aspect-[1096/1270] opacity-30 md:opacity-100"
       >
         {showBranchImage && branchSrc ? (
           <Image

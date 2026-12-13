@@ -123,15 +123,15 @@ export function SkillsSakuraTree({ treeSrc }: SkillsSakuraTreeProps) {
   return (
     <section
       id="skills"
-      className="relative w-full pt-10 lg:pt-6 pb-12 lg:pb-6 scroll-mt-16"
+      className="relative w-full pt-8 lg:pt-4 pb-8 lg:pb-2 scroll-mt-16"
     >
       {/* Mobile & Tablet Header */}
       <div className="lg:hidden text-center w-[92%] max-w-2xl mx-auto mb-8">
         {HeaderContent}
       </div>
 
-      {/* Desktop Full-Bleed Sakura Tree Canvas (trunk flush to bottom-left viewport edge) */}
-      <div className="hidden lg:block relative w-full aspect-[2205/1390] select-none">
+      {/* Desktop Full-Bleed Sakura Tree Canvas (trunk curves cleanly from left viewport edge) */}
+      <div className="hidden lg:block relative w-full aspect-[2322/1393] select-none">
         {/* Centered Header sitting inside the open upper-center sky */}
         <div className="absolute top-[3.5%] left-[53%] -translate-x-1/2 z-30 w-[44%] text-center pointer-events-none">
           {HeaderContent}

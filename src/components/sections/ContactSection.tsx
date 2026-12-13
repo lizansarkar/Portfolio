@@ -144,7 +144,7 @@ export function ContactSection({
       {showBg && branchBgSrc && (
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none absolute top-0 left-0 z-10 w-[64vw] sm:w-[46vw] lg:w-[35vw] max-w-[505px] aspect-[781/1487] opacity-25 md:opacity-95 translate-x-2 translate-y-1"
+          className="pointer-events-none select-none absolute -top-8 sm:-top-10 left-0 z-10 w-[64vw] sm:w-[46vw] lg:w-[35vw] max-w-[505px] aspect-[826/1299] opacity-25 md:opacity-95 translate-x-2 translate-y-1"
         >
           <Image
             src={branchBgSrc}
@@ -161,7 +161,7 @@ export function ContactSection({
       {/* Layers 2–4: Foreground 3D Cast-Shadowed Trunk, Arching Canopy & Cascading Weeping Sprays */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute top-0 left-0 z-10 w-[62vw] sm:w-[44vw] lg:w-[34vw] max-w-[490px] aspect-[781/1487] opacity-30 md:opacity-100"
+        className="pointer-events-none select-none absolute -top-8 sm:-top-10 left-0 z-10 w-[62vw] sm:w-[44vw] lg:w-[34vw] max-w-[490px] aspect-[826/1299] opacity-30 md:opacity-100"
       >
         {showFg && branchSrc ? (
           <Image
