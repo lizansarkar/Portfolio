@@ -125,16 +125,6 @@ export function SkillsSakuraTree({ treeSrc }: SkillsSakuraTreeProps) {
       id="skills"
       className="relative w-full pt-10 lg:pt-6 pb-12 lg:pb-6 scroll-mt-16"
     >
-      {/* Warm soft blush ambient wash on the right side matching the mockup */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none hidden lg:block absolute right-0 top-[14%] w-[46%] h-[74%]"
-        style={{
-          background:
-            "radial-gradient(circle at 65% 50%, rgba(251,207,232,0.34) 0%, rgba(253,186,116,0.14) 44%, transparent 74%)",
-        }}
-      />
-
       {/* Mobile & Tablet Header */}
       <div className="lg:hidden text-center w-[92%] max-w-2xl mx-auto mb-8">
         {HeaderContent}
@@ -146,16 +136,6 @@ export function SkillsSakuraTree({ treeSrc }: SkillsSakuraTreeProps) {
         <div className="absolute top-[3.5%] left-[53%] -translate-x-1/2 z-30 w-[44%] text-center pointer-events-none">
           {HeaderContent}
         </div>
-
-        {/* Warm golden-pink glow behind Stage 04 full-bloom blossoms */}
-        <div
-          aria-hidden="true"
-          className="absolute right-[2%] top-[24%] w-[32%] h-[46%] rounded-full pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(253,186,116,0.30) 0%, rgba(244,114,182,0.22) 48%, transparent 74%)",
-          }}
-        />
 
         {/* Dual-Layer Full-Bleed Cherry Blossom Tree Artwork */}
         <div className="absolute inset-0 pointer-events-none">

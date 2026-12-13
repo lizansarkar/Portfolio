@@ -93,16 +93,6 @@ export function ContactSection({ branchSrc }: ContactSectionProps) {
       id="contact"
       className="relative pt-12 sm:pt-16 pb-20 sm:pb-24 scroll-mt-16"
     >
-      {/* Warm subtle pink aura on the right background matching mockup */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-16 h-[460px] w-[460px] rounded-full opacity-45"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(251,207,232,0.5) 0%, rgba(253,248,248,0) 70%)",
-        }}
-      />
-
       {/* Cascading Weeping Sakura Branch on Left Edge */}
       <div className="absolute top-0 left-0 w-[62vw] sm:w-[40vw] lg:w-[28vw] max-w-[420px] h-[520px] sm:h-[680px] pointer-events-none z-10">
         <ParallaxBranch

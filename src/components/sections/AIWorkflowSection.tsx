@@ -77,12 +77,6 @@ export function AIWorkflowSection({ branchSrc }: AIWorkflowSectionProps) {
       id="ai-workflow"
       className="relative py-20 sm:py-28 scroll-mt-16"
     >
-      {/* Subtle warm sakura wash behind the right side */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-10 w-[55%] h-[82%]"
-      />
-
       {/* Lush 2-Layer Sakura Branch sweeping behind cards 03 & 04 */}
       <div
         aria-hidden="true"

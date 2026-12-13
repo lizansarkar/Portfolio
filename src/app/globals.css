@@ -9,9 +9,7 @@
   body {
     font-family: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
     color: #334155;
-    background:
-      radial-gradient(circle at 82% 16%, rgba(255, 255, 255) 0%, transparent 48%),
-      radial-gradient(circle at 14% 12%, #fdf8f8 0%, #f7f5f0 52%, #faf3f2 100%);
+    background: linear-gradient(180deg, #f8f6f1 0%, #faf8f4 50%, #f7f5f0 100%);
     min-height: 100vh;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
