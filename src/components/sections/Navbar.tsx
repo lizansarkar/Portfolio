@@ -44,6 +44,7 @@ export function Navbar({
   const rightCoilRef = useRef<HTMLDivElement | null>(null);
   const midFrontRef = useRef<HTMLDivElement | null>(null);
   const midBackRef = useRef<HTMLDivElement | null>(null);
+  const clickLockUntilRef = useRef<number>(0);
 
   const markFailed = (key: string) =>
     setFailedAssets((prev) => ({ ...prev, [key]: true }));
@@ -54,6 +55,10 @@ export function Navbar({
 
     const updateActiveSection = () => {
       rafPending = false;
+      if (performance.now() < clickLockUntilRef.current) {
+        return;
+      }
+
       if (window.scrollY < 180) {
         setActiveId("");
         return;
@@ -211,6 +216,7 @@ export function Navbar({
 
   const scrollToSection = (id: string) => {
     setMobileMenuOpen(false);
+    clickLockUntilRef.current = performance.now() + 780;
     setActiveId(id === "hero" ? "" : id);
     playZenChime(1);
     const target = document.getElementById(id);
@@ -230,7 +236,7 @@ export function Navbar({
           <div
             ref={midBackRef}
             aria-hidden="true"
-            className="pointer-events-none select-none hidden lg:block absolute z-0 left-[18%] right-[12%] -top-2.5 h-[76px]"
+            className="pointer-events-none select-none hidden lg:block absolute z-0 left-[18%] right-[13%] -top-2.5 h-[76px]"
           >
             <Image
               src={vineMidBackSrc}
@@ -281,13 +287,20 @@ export function Navbar({
                       e.preventDefault();
                       scrollToSection(item.id);
                     }}
-                    className={`relative inline-flex items-center px-3.5 py-1.5 rounded-full text-sm transition-all duration-200 cursor-pointer ${
+                    className={`relative inline-grid place-items-center px-3.5 py-1.5 rounded-full text-sm whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                       isActive
                         ? "bg-gradient-to-b from-[#FCE7F3] to-[#FBCFE8]/85 text-[#9D174D] font-semibold shadow-[0_2px_10px_rgba(244,114,182,0.22),inset_0_1px_0_rgba(255,255,255,0.75)]"
                         : "font-medium text-[#334155] hover:text-[#9D174D] hover:bg-[#FFF5F7]/85"
                     }`}
                   >
-                    <span>{item.label}</span>
+                    {/* Reserve bold text width statically so active font-weight change never shifts siblings */}
+                    <span
+                      aria-hidden="true"
+                      className="col-start-1 row-start-1 font-semibold invisible select-none pointer-events-none"
+                    >
+                      {item.label}
+                    </span>
+                    <span className="col-start-1 row-start-1">{item.label}</span>
                     {isActive && (
                       <span
                         aria-hidden="true"
@@ -399,7 +412,7 @@ export function Navbar({
           <div
             ref={midFrontRef}
             aria-hidden="true"
-            className="pointer-events-none select-none hidden lg:block absolute z-20 left-[18%] right-[12%] -top-2.5 h-[78px]"
+            className="pointer-events-none select-none hidden xl:block absolute z-20 left-[19%] right-[13%] -top-2.5 h-[78px]"
           >
             <Image
               src={vineMidFrontSrc}
