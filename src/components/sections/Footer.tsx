@@ -1,7 +1,6 @@
 "use client";
 
 import { ParallaxBranch } from "@/components/botanical/ParallaxBranch";
-import { useZenAudio } from "@/components/audio/AudioProvider";
 import { GitHubIcon } from "@/components/ui/SocialIcons";
 
 interface FooterProps {
@@ -73,8 +72,6 @@ const SOCIAL_LINKS = [
  * sakura branches with 5 crisp charcoal social vector icons and zero extra text or boxes.
  */
 export function Footer({ leftBranchSrc, rightBranchSrc }: FooterProps) {
-  const { playZenChime } = useZenAudio();
-
   return (
     <footer className="relative w-full h-[170px] sm:h-[200px] max-h-[200px] overflow-hidden flex items-end justify-center pb-8 sm:pb-10">
       {/* Bottom-left sakura branch */}
@@ -110,7 +107,7 @@ export function Footer({ leftBranchSrc, rightBranchSrc }: FooterProps) {
         aria-label="Social links"
         className="relative z-20 flex items-center justify-center gap-3 sm:gap-5"
       >
-        {SOCIAL_LINKS.map((item, idx) => (
+        {SOCIAL_LINKS.map((item) => (
           <a
             key={item.name}
             href={item.href}
@@ -118,7 +115,6 @@ export function Footer({ leftBranchSrc, rightBranchSrc }: FooterProps) {
             rel={item.external ? "noopener noreferrer" : undefined}
             aria-label={item.name}
             title={item.name}
-            onMouseEnter={() => playZenChime(idx)}
             className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] w-11 h-11 text-[#1E293B] hover:text-[#BE185D] transition-all duration-200 hover:scale-115 cursor-pointer"
           >
             {item.icon}

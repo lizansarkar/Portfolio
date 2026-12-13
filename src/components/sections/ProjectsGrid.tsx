@@ -11,7 +11,6 @@ import { ProjectPreviewArtwork } from "@/components/sections/ProjectPreviewArtwo
 import { ParallaxBranch } from "@/components/botanical/ParallaxBranch";
 import { SakuraCardSprays } from "@/components/ui/SakuraCardSprays";
 import { GitHubIcon } from "@/components/ui/SocialIcons";
-import { useZenAudio } from "@/components/audio/AudioProvider";
 
 const ProjectAIModal = dynamic(
   () => import("@/components/sections/ProjectAIModal"),
@@ -36,7 +35,6 @@ export function ProjectsGrid({
 }: ProjectsGridProps) {
   const [selectedProject, setSelectedProject] =
     useState<PortfolioProject | null>(null);
-  const { playZenChime } = useZenAudio();
 
   return (
     <section
@@ -89,10 +87,9 @@ export function ProjectsGrid({
 
         {/* 6-Card 3D Elevated Frosted Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {PORTFOLIO_PROJECTS.map((project, idx) => (
+          {PORTFOLIO_PROJECTS.map((project) => (
             <article
               key={project.id}
-              onMouseEnter={() => playZenChime(idx)}
               className="group relative overflow-hidden rounded-[24px] bg-[#FFFDFD]/88 backdrop-blur-md border border-[#E8D5DC]/90 shadow-[0_14px_38px_rgba(30,41,59,0.06),0_4px_14px_rgba(244,114,182,0.08)] p-4 sm:p-5 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1.5 hover:shadow-[0_18px_46px_rgba(30,41,59,0.09),0_8px_22px_rgba(244,114,182,0.14)]"
             >
               {/* Soft background corner botanical framing strictly behind card previews & UI (z-0) */}
@@ -149,7 +146,6 @@ export function ProjectsGrid({
                 <button
                   type="button"
                   onClick={() => {
-                    playZenChime(4);
                     setSelectedProject(project);
                   }}
                   className="sakura-cta ml-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap cursor-pointer"

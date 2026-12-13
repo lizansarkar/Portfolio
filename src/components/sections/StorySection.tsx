@@ -2,7 +2,6 @@
 
 import { ParallaxBranch } from "@/components/botanical/ParallaxBranch";
 import { SakuraBlossomGlyph } from "@/components/botanical/SakuraFallbackArt";
-import { useZenAudio } from "@/components/audio/AudioProvider";
 
 interface StorySectionProps {
   branchSrc: string | null;
@@ -35,8 +34,6 @@ const MILESTONES = [
  * philosophy narrative and sakura-dot experience timeline.
  */
 export function StorySection({ branchSrc }: StorySectionProps) {
-  const { playZenChime } = useZenAudio();
-
   return (
     <section
       id="story"
@@ -105,10 +102,9 @@ export function StorySection({ branchSrc }: StorySectionProps) {
             </div>
 
             <div className="flex flex-wrap gap-2.5 pt-2">
-              {STORY_PILLS.map((pill, idx) => (
+              {STORY_PILLS.map((pill) => (
                 <span
                   key={pill}
-                  onMouseEnter={() => playZenChime(idx)}
                   className="sakura-pill px-3.5 py-1.5 text-xs sm:text-sm font-medium text-[#4C1D3D] bg-[#FCE7F3]/75 hover:bg-[#FCE7F3] transition-colors cursor-pointer"
                 >
                   {pill}

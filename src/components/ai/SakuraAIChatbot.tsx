@@ -9,7 +9,6 @@ import { Send, X } from "lucide-react";
 import { HankoSeal } from "@/components/ui/HankoSeal";
 import { SakuraBlossomGlyph } from "@/components/botanical/SakuraFallbackArt";
 import { QUICK_PROMPT_ANSWERS } from "@/data/portfolio-context";
-import { useZenAudio } from "@/components/audio/AudioProvider";
 
 interface SakuraAIChatbotProps {
   blossomSrc: string | null;
@@ -42,7 +41,6 @@ export default function SakuraAIChatbot({ blossomSrc }: SakuraAIChatbotProps) {
   const [input, setInput] = useState("");
   const [blossomFailed, setBlossomFailed] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
-  const { playZenChime } = useZenAudio();
 
   const { messages, setMessages, sendMessage, status } = useChat({
     messages: [INITIAL_ASSISTANT_MESSAGE],
@@ -72,12 +70,10 @@ export default function SakuraAIChatbot({ blossomSrc }: SakuraAIChatbotProps) {
   }, [isOpen]);
 
   const handleToggleOpen = () => {
-    playZenChime(4);
     setIsOpen((prev) => !prev);
   };
 
   const handleQuickPrompt = (promptLabel: string) => {
-    playZenChime(2);
     const cachedReply = QUICK_PROMPT_ANSWERS[promptLabel];
     if (!cachedReply) return;
 
@@ -100,7 +96,6 @@ export default function SakuraAIChatbot({ blossomSrc }: SakuraAIChatbotProps) {
     event.preventDefault();
     const trimmed = input.trim();
     if (!trimmed || isBusy) return;
-    playZenChime(1);
     void sendMessage({ text: trimmed });
     setInput("");
   };

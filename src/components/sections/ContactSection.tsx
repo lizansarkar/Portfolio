@@ -5,7 +5,6 @@ import Image from "next/image";
 import { Check, Mail, MapPin, Phone, Send, Sparkles } from "lucide-react";
 import { SakuraFallbackArt } from "@/components/botanical/SakuraFallbackArt";
 import { SakuraCardSprays } from "@/components/ui/SakuraCardSprays";
-import { useZenAudio } from "@/components/audio/AudioProvider";
 
 interface ContactSectionProps {
   branchSrc: string | null;
@@ -82,10 +81,7 @@ export function ContactSection({
   const [fgFailed, setFgFailed] = useState(false);
   const [bgFailed, setBgFailed] = useState(false);
 
-  const { playZenChime } = useZenAudio();
-
   const handleCopyEmail = async () => {
-    playZenChime(2);
     try {
       await navigator.clipboard.writeText("lizansarkar16@gmail.com");
       setCopied(true);
@@ -117,7 +113,6 @@ export function ContactSection({
       return;
     }
 
-    playZenChime(4);
     setSubmitting(true);
 
     window.setTimeout(() => {
@@ -292,7 +287,7 @@ export function ContactSection({
                 </h3>
 
                 <div className="relative z-10 flex flex-wrap gap-2">
-                  {DIGITAL_GARDENS.map((item, idx) => {
+                  {DIGITAL_GARDENS.map((item) => {
                     const isAnchor = item.href.startsWith("#");
                     return (
                       <a
@@ -300,7 +295,6 @@ export function ContactSection({
                         href={item.href}
                         target={isAnchor ? undefined : "_blank"}
                         rel={isAnchor ? undefined : "noopener noreferrer"}
-                        onMouseEnter={() => playZenChime(idx)}
                         className="inline-flex items-center gap-1 rounded-full bg-[#FFF5F7] hover:bg-white border border-[#FBCFE8] px-3 py-1 text-[11px] font-semibold text-[#1E293B] shadow-2xs transition-colors cursor-pointer"
                       >
                         <span aria-hidden="true">🌸</span>

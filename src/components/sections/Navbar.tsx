@@ -37,7 +37,7 @@ export function Navbar({
   const [activeId, setActiveId] = useState<string>("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [failedAssets, setFailedAssets] = useState<Record<string, boolean>>({});
-  const { isPlaying, toggleAudio, playZenChime } = useZenAudio();
+  const { isPlaying, toggleAudio } = useZenAudio();
 
   const headerRef = useRef<HTMLElement | null>(null);
   const leftCoilRef = useRef<HTMLDivElement | null>(null);
@@ -218,7 +218,6 @@ export function Navbar({
     setMobileMenuOpen(false);
     clickLockUntilRef.current = performance.now() + 780;
     setActiveId(id === "hero" ? "" : id);
-    playZenChime(1);
     const target = document.getElementById(id);
     if (target) {
       target.scrollIntoView({ behavior: "smooth", block: "start" });

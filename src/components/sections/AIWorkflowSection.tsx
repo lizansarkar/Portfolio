@@ -7,7 +7,6 @@ import {
   SakuraFallbackArt,
 } from "@/components/botanical/SakuraFallbackArt";
 import { SakuraCardSprays } from "@/components/ui/SakuraCardSprays";
-import { useZenAudio } from "@/components/audio/AudioProvider";
 
 interface AIWorkflowSectionProps {
   branchSrc: string | null;
@@ -73,7 +72,6 @@ export function AIWorkflowSection({
   cardSpraySrc = null,
 }: AIWorkflowSectionProps) {
   const [branchFailed, setBranchFailed] = useState(false);
-  const { playZenChime } = useZenAudio();
 
   const showBranchImage = Boolean(branchSrc) && !branchFailed;
 
@@ -123,7 +121,6 @@ export function AIWorkflowSection({
           {WORKFLOW_PILLARS.map((pillar, idx) => (
             <div
               key={pillar.code}
-              onMouseEnter={() => playZenChime(idx)}
               className="group relative rounded-[22px] bg-[#FFFDFD]/88 backdrop-blur-md border border-[#E8D5DC]/90 shadow-[0_14px_38px_rgba(30,41,59,0.06),0_4px_14px_rgba(244,114,182,0.08)] p-6 min-h-[176px] flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1 hover:shadow-[0_18px_44px_rgba(30,41,59,0.08),0_8px_22px_rgba(244,114,182,0.16)] cursor-pointer"
             >
               {/* Clip inner corner sprays cleanly inside rounded card without clipping outer connectors */}

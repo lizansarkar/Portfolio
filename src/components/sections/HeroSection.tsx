@@ -8,7 +8,6 @@ import {
   SakuraFallbackArt,
 } from "@/components/botanical/SakuraFallbackArt";
 import { SakuraCardSprays } from "@/components/ui/SakuraCardSprays";
-import { useZenAudio } from "@/components/audio/AudioProvider";
 
 interface HeroSectionProps {
   branchSrc: string | null;
@@ -47,10 +46,8 @@ export function HeroSection({
 }: HeroSectionProps) {
   const [resumeOpen, setResumeOpen] = useState(false);
   const [branchFailed, setBranchFailed] = useState(false);
-  const { playZenChime } = useZenAudio();
 
   const scrollTo = (id: string) => {
-    playZenChime(0);
     const el = document.getElementById(id);
     el?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
@@ -112,7 +109,6 @@ export function HeroSection({
             <button
               type="button"
               onClick={() => {
-                playZenChime(3);
                 setResumeOpen(true);
               }}
               className="sakura-pill inline-flex items-center gap-2 px-6 py-2.5 sm:py-3 text-sm sm:text-[15px] font-semibold text-[#1E293B] hover:border-[#F472B6] hover:bg-white transition-colors cursor-pointer"
@@ -159,12 +155,11 @@ export function HeroSection({
           </div>
 
           <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4">
-            {STEER_STEPS.map((step, index) => (
+            {STEER_STEPS.map((step) => (
               <button
                 key={step.num}
                 type="button"
                 onClick={() => scrollTo("ai-workflow")}
-                onMouseEnter={() => playZenChime(index)}
                 className="group relative text-left rounded-2xl bg-white/75 hover:bg-white border border-[#FBCFE8]/75 hover:border-[#F472B6]/60 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(244,114,182,0.14)] cursor-pointer"
               >
                 <div className="flex items-center justify-between mb-1">

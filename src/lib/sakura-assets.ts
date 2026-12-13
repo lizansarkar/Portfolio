@@ -67,16 +67,41 @@ export function getSakuraAssetMap(): SakuraAssetMap {
   return result;
 }
 
+const AUDIO_EXTENSIONS = [".mp3", ".ogg", ".m4a", ".wav"] as const;
+
 /**
- * Checks whether an ambient audio track exists inside public/audio/.
+ * Resolves the user's background music track inside public/audio/, public/sakura/,
+ * or public/ without hardcoding filenames, URL-encoding filenames safely for HTML5 Audio.
  */
 export function getZenAudioTrack(): string | null {
-  const audioDir = path.join(process.cwd(), "public", "audio");
-  for (const ext of [".ogg", ".mp3"]) {
-    const candidate = path.join(audioDir, `zen-sakura-breeze${ext}`);
-    if (fs.existsSync(candidate)) {
-      return `/audio/zen-sakura-breeze${ext}`;
+  const publicDir = path.join(process.cwd(), "public");
+  const candidateDirs = [
+    { dir: path.join(publicDir, "audio"), urlPrefix: "/audio" },
+    { dir: path.join(publicDir, "sakura"), urlPrefix: "/sakura" },
+    { dir: publicDir, urlPrefix: "" },
+  ];
+
+  for (const { dir, urlPrefix } of candidateDirs) {
+    if (!fs.existsSync(dir)) continue;
+
+    // Prefer standard zen-sakura-breeze filename if present
+    for (const ext of AUDIO_EXTENSIONS) {
+      const preferred = `zen-sakura-breeze${ext}`;
+      if (fs.existsSync(path.join(dir, preferred))) {
+        return `${urlPrefix}/${encodeURIComponent(preferred)}`;
+      }
+    }
+
+    // Otherwise load the first matching audio track placed in the directory
+    const entries = fs.readdirSync(dir, { withFileTypes: true });
+    for (const entry of entries) {
+      if (!entry.isFile()) continue;
+      const lower = entry.name.toLowerCase();
+      if (AUDIO_EXTENSIONS.some((ext) => lower.endsWith(ext))) {
+        return `${urlPrefix}/${encodeURIComponent(entry.name)}`;
+      }
     }
   }
+
   return null;
 }

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { useZenAudio } from "@/components/audio/AudioProvider";
 import { SakuraBlossomGlyph } from "@/components/botanical/SakuraFallbackArt";
 
 interface SkillNode {
@@ -99,7 +98,6 @@ export function SkillsSakuraTree({
   const [imageFailed, setImageFailed] = useState(false);
   const [bgFailed, setBgFailed] = useState(false);
   const [activeSkill, setActiveSkill] = useState<string | null>(null);
-  const { playZenChime } = useZenAudio();
 
   const showImage = Boolean(treeSrc) && !imageFailed;
   const showBgImage = Boolean(treeBgSrc) && !bgFailed;
@@ -215,19 +213,17 @@ export function SkillsSakuraTree({
               {stageGroup.badge}
             </div>
 
-            {stageGroup.skills.map((skill, sIdx) => {
+            {stageGroup.skills.map((skill) => {
               const isSelected = activeSkill === skill.label;
               return (
                 <button
                   key={skill.label}
                   type="button"
                   onClick={() => {
-                    playZenChime(sIdx);
                     setActiveSkill((prev) =>
                       prev === skill.label ? null : skill.label
                     );
                   }}
-                  onMouseEnter={() => playZenChime(sIdx + stageGroup.stage)}
                   style={{
                     left: `${skill.x}%`,
                     top: `${skill.y}%`,
@@ -268,11 +264,15 @@ export function SkillsSakuraTree({
             </h3>
 
             <div className="flex flex-wrap gap-2">
-              {stageGroup.skills.map((skill, sIdx) => (
+              {stageGroup.skills.map((skill) => (
                 <button
                   key={skill.label}
                   type="button"
-                  onClick={() => playZenChime(sIdx)}
+                  onClick={() =>
+                    setActiveSkill((prev) =>
+                      prev === skill.label ? null : skill.label
+                    )
+                  }
                   className="sakura-pill inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#1E293B] hover:scale-[1.04] hover:border-[#F472B6] transition-transform cursor-pointer"
                 >
                   <span>{skill.label}</span>
