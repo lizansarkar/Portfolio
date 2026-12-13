@@ -41,10 +41,10 @@ export function AIWorkflowSection({ branchSrc }: AIWorkflowSectionProps) {
   return (
     <section
       id="ai-workflow"
-      className="relative py-20 sm:py-28 overflow-hidden scroll-mt-16"
+      className="relative py-20 sm:py-28 scroll-mt-16"
     >
       {/* Top-Right Sakura Branch behind workflow cards */}
-      <div className="absolute -top-6 right-0 w-[86vw] sm:w-[62vw] lg:w-[50vw] max-w-[700px] h-[380px] sm:h-[480px] pointer-events-none z-10">
+      <div className="absolute top-4 right-0 w-[86vw] sm:w-[62vw] lg:w-[50vw] max-w-[700px] h-[380px] sm:h-[480px] pointer-events-none z-10">
         <ParallaxBranch
           src={branchSrc}
           alt="Flowering cherry blossom branch behind AI workflow"

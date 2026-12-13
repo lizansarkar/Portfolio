@@ -21,12 +21,12 @@ interface PortfolioShellProps {
 }
 
 /**
- * Single-page portfolio orchestration shell mounting all 7 sections plus
- * deferred client-only Sakura AI Career Assistant for maximum scroll performance.
+ * Single-page portfolio orchestration shell using overflow-x-clip at the root
+ * so sakura branches never get sliced at horizontal section seams.
  */
 export function PortfolioShell({ assets }: PortfolioShellProps) {
   return (
-    <div className="relative min-h-screen flex flex-col">
+    <div className="relative min-h-screen flex flex-col overflow-x-clip">
       <Navbar />
 
       <main className="flex-1">
@@ -35,7 +35,7 @@ export function PortfolioShell({ assets }: PortfolioShellProps) {
         <AIWorkflowSection branchSrc={assets["workflow-branch"]} />
         <ProjectsGrid
           topRightBranchSrc={assets["workflow-branch"]}
-          bottomLeftBranchSrc={assets["footer-left"]}
+          bottomLeftBranchSrc={assets["projects-left"]}
         />
         <SkillsSakuraTree treeSrc={assets["skills-tree"]} />
         <ContactSection branchSrc={assets["contact-branch"]} />

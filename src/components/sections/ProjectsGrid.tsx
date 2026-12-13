@@ -38,27 +38,25 @@ export function ProjectsGrid({
   return (
     <section
       id="projects"
-      className="relative py-20 sm:py-28 overflow-hidden scroll-mt-16"
+      className="relative py-20 sm:py-28 scroll-mt-16"
     >
-      {/* Subtle framing branches behind the project showcase */}
-      <div className="absolute -top-4 right-0 w-[64vw] sm:w-[42vw] max-w-[520px] h-[320px] pointer-events-none z-10 opacity-75">
+      {/* Subtle framing branches emerging organically from right & left viewport edges */}
+      <div className="absolute top-6 right-0 w-[64vw] sm:w-[42vw] max-w-[520px] h-[340px] pointer-events-none z-10 opacity-75">
         <ParallaxBranch
           src={topRightBranchSrc}
           alt="Decorative top right sakura branch"
           variant="workflow"
           anchor="top-right"
-          parallaxOffset={28}
           className="h-full w-full"
           imageClassName="object-right-top"
         />
       </div>
-      <div className="absolute -bottom-8 left-0 w-[56vw] sm:w-[36vw] max-w-[440px] h-[280px] pointer-events-none z-10 opacity-70">
+      <div className="absolute bottom-6 left-0 w-[60vw] sm:w-[38vw] max-w-[460px] h-[300px] pointer-events-none z-10 opacity-85">
         <ParallaxBranch
           src={bottomLeftBranchSrc}
           alt="Decorative bottom left sakura branch"
-          variant="footer-left"
-          anchor="bottom-left"
-          parallaxOffset={24}
+          variant="story"
+          anchor="left"
           className="h-full w-full"
           imageClassName="object-left-bottom"
         />

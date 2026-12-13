@@ -40,10 +40,10 @@ export function StorySection({ branchSrc }: StorySectionProps) {
   return (
     <section
       id="story"
-      className="relative py-20 sm:py-28 overflow-hidden scroll-mt-16"
+      className="relative py-20 sm:py-28 scroll-mt-16"
     >
       {/* Top-Left Botanical Branch */}
-      <div className="absolute -top-4 left-0 w-[85vw] sm:w-[58vw] lg:w-[46vw] max-w-[660px] h-[380px] sm:h-[460px] pointer-events-none z-10">
+      <div className="absolute top-6 left-0 w-[85vw] sm:w-[58vw] lg:w-[46vw] max-w-[660px] h-[380px] sm:h-[460px] pointer-events-none z-10">
         <ParallaxBranch
           src={branchSrc}
           alt="Japanese cherry blossom branch emerging from top left"
