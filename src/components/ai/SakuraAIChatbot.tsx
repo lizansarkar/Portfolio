@@ -1,0 +1,280 @@
+"use client";
+
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import Image from "next/image";
+import { useChat } from "@ai-sdk/react";
+import { DefaultChatTransport, type UIMessage } from "ai";
+import { AnimatePresence, motion } from "motion/react";
+import { Send, X } from "lucide-react";
+import { HankoSeal } from "@/components/ui/HankoSeal";
+import { SakuraBlossomGlyph } from "@/components/botanical/SakuraFallbackArt";
+import { QUICK_PROMPT_ANSWERS } from "@/data/portfolio-context";
+import { useZenAudio } from "@/components/audio/AudioProvider";
+
+interface SakuraAIChatbotProps {
+  blossomSrc: string | null;
+}
+
+const QUICK_PROMPTS = [
+  "Tech Stack 🌸",
+  "AI Workflow 🌸",
+  "Hire Lizan 🌸",
+] as const;
+
+const INITIAL_ASSISTANT_MESSAGE: UIMessage = {
+  id: "lizan-welcome",
+  role: "assistant",
+  parts: [
+    {
+      type: "text",
+      text: "Konnichiwa! I'm Lizan's AI Career Assistant. Ask me about his 5x–10x AI workflow, ViewRoom 360°, full-stack skills, or how to hire him.",
+    },
+  ],
+};
+
+/**
+ * Floating standalone Sakura Blossom AI Career Assistant.
+ * Uses instant 0ms cached responses for quick-prompt pills and streams custom
+ * recruiter queries via Vercel AI SDK + Gemini 2.5 Flash.
+ */
+export default function SakuraAIChatbot({ blossomSrc }: SakuraAIChatbotProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [input, setInput] = useState("");
+  const [blossomFailed, setBlossomFailed] = useState(false);
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const { playZenChime } = useZenAudio();
+
+  const { messages, setMessages, sendMessage, status } = useChat({
+    messages: [INITIAL_ASSISTANT_MESSAGE],
+    transport: new DefaultChatTransport({
+      api: "/api/chat",
+    }),
+  });
+
+  const isBusy = status === "submitted" || status === "streaming";
+
+  useEffect(() => {
+    const el = scrollContainerRef.current;
+    if (el) {
+      el.scrollTop = el.scrollHeight;
+    }
+  }, [messages, isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
+
+  const handleToggleOpen = () => {
+    playZenChime(4);
+    setIsOpen((prev) => !prev);
+  };
+
+  const handleQuickPrompt = (promptLabel: string) => {
+    playZenChime(2);
+    const cachedReply = QUICK_PROMPT_ANSWERS[promptLabel];
+    if (!cachedReply) return;
+
+    const suffix = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    const userMsg: UIMessage = {
+      id: `quick-user-${suffix}`,
+      role: "user",
+      parts: [{ type: "text", text: promptLabel }],
+    };
+    const assistantMsg: UIMessage = {
+      id: `quick-ai-${suffix}`,
+      role: "assistant",
+      parts: [{ type: "text", text: cachedReply }],
+    };
+
+    setMessages((prev) => [...prev, userMsg, assistantMsg]);
+  };
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const trimmed = input.trim();
+    if (!trimmed || isBusy) return;
+    playZenChime(1);
+    void sendMessage({ text: trimmed });
+    setInput("");
+  };
+
+  const showBlossomImage = Boolean(blossomSrc) && !blossomFailed;
+
+  return (
+    <>
+      {/* Frosted Sakura Chat Window Opening Smoothly Above the Blossom */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.section
+            key="sakura-chat-window"
+            initial={{ opacity: 0, y: 18, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 14, scale: 0.95 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            aria-label="Lizan's AI Career Assistant"
+            className="fixed bottom-24 right-4 sm:right-6 z-50 w-[92vw] sm:w-[380px] sakura-glass bg-[#FFF9FB]/92 backdrop-blur-xl rounded-3xl shadow-2xl border border-[#FBCFE8] overflow-hidden flex flex-col max-h-[72vh]"
+          >
+            {/* Top-Right Delicate Sakura Accent */}
+            <div
+              aria-hidden="true"
+              className="absolute -top-2 right-7 opacity-40 pointer-events-none flex items-center"
+            >
+              <SakuraBlossomGlyph size={34} />
+              <SakuraBlossomGlyph size={22} className="-ml-2 mt-4" />
+            </div>
+
+            {/* Header */}
+            <div className="relative z-10 flex items-center justify-between px-4 py-3 border-b border-[#FBCFE8]/75 bg-white/55">
+              <div className="flex items-center gap-2.5">
+                <div className="relative">
+                  <HankoSeal size={30} />
+                  <span
+                    aria-label="Online"
+                    className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white"
+                  />
+                </div>
+                <span className="text-sm font-bold text-[#1E293B]">
+                  Lizan&apos;s AI Career Assistant
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                aria-label="Close AI Career Assistant"
+                className="p-1.5 rounded-full text-[#475569] hover:text-[#1E293B] hover:bg-white/75 transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Scrollable Messages */}
+            <div
+              ref={scrollContainerRef}
+              className="flex-1 overflow-y-auto px-4 py-3.5 space-y-3 min-h-[210px] max-h-[340px]"
+            >
+              {messages.map((message) => {
+                const isUser = message.role === "user";
+                const textContent = message.parts
+                  .map((part) => (part.type === "text" ? part.text : ""))
+                  .join("");
+
+                return (
+                  <div
+                    key={message.id}
+                    className={`flex ${isUser ? "justify-end" : "justify-start"}`}
+                  >
+                    <div
+                      className={`max-w-[86%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed shadow-xs ${
+                        isUser
+                          ? "bg-[#FCE7F3]/90 border border-[#FBCFE8] text-[#1E293B] rounded-br-sm"
+                          : "bg-white/92 border border-[#FBCFE8]/70 text-[#334155] rounded-bl-sm flex items-start gap-2"
+                      }`}
+                    >
+                      {!isUser && (
+                        <span
+                          aria-hidden="true"
+                          className="shrink-0 mt-0.5 text-sm leading-none"
+                        >
+                          🌸
+                        </span>
+                      )}
+                      <span className="whitespace-pre-wrap">{textContent}</span>
+                    </div>
+                  </div>
+                );
+              })}
+
+              {isBusy && (
+                <div className="flex justify-start">
+                  <div className="rounded-2xl bg-white/90 border border-[#FBCFE8]/70 px-3.5 py-2 text-xs text-[#64748B] flex items-center gap-2">
+                    <span>🌸</span>
+                    <span className="animate-pulse">Thinking...</span>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Quick-Prompt Zero-Latency Pills */}
+            <div className="px-3.5 pt-2 pb-1.5 flex flex-wrap items-center gap-1.5 border-t border-[#FBCFE8]/45 bg-white/45">
+              {QUICK_PROMPTS.map((promptLabel) => (
+                <button
+                  key={promptLabel}
+                  type="button"
+                  onClick={() => handleQuickPrompt(promptLabel)}
+                  className="sakura-pill px-2.5 py-1 text-[11px] font-semibold text-[#4C1D3D] bg-[#FCE7F3]/75 hover:bg-[#FCE7F3] transition-colors cursor-pointer"
+                >
+                  {promptLabel}
+                </button>
+              ))}
+            </div>
+
+            {/* Message Input Bar */}
+            <form
+              onSubmit={handleSubmit}
+              className="px-3.5 pb-3.5 pt-1.5 bg-white/55"
+            >
+              <div className="flex items-center gap-2 rounded-full bg-white/95 border border-[#FBCFE8] px-3.5 py-1.5 shadow-inner focus-within:border-[#F472B6]">
+                <input
+                  type="text"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  disabled={isBusy}
+                  placeholder="Ask Lizan's AI..."
+                  aria-label="Ask Lizan's AI"
+                  className="flex-1 bg-transparent text-xs sm:text-sm text-[#1E293B] placeholder:text-[#94A3B8] focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={isBusy || !input.trim()}
+                  aria-label="Send message"
+                  className="p-1.5 rounded-full text-[#9D174D] hover:bg-[#FCE7F3] disabled:opacity-40 transition-colors cursor-pointer"
+                >
+                  <Send className="w-4 h-4" />
+                </button>
+              </div>
+            </form>
+          </motion.section>
+        )}
+      </AnimatePresence>
+
+      {/* Standalone Blooming Sakura Flower Launcher (NO box, NO pill, NO text label) */}
+      <button
+        type="button"
+        onClick={handleToggleOpen}
+        aria-label={
+          isOpen
+            ? "Close Lizan's AI Career Assistant"
+            : "Open Lizan's AI Career Assistant"
+        }
+        aria-expanded={isOpen}
+        className="fixed bottom-6 right-6 z-50 w-16 h-16 sm:w-[70px] sm:h-[70px] flex items-center justify-center bg-transparent border-0 p-0 animate-blossom-breathe transition-transform duration-300 hover:rotate-12 hover:scale-110 focus:outline-none cursor-pointer group"
+      >
+        <span
+          aria-hidden="true"
+          className="relative w-full h-full flex items-center justify-center drop-shadow-[0_6px_18px_rgba(244,114,182,0.45)] group-hover:drop-shadow-[0_8px_24px_rgba(236,72,153,0.65)] transition-all"
+        >
+          {showBlossomImage && blossomSrc ? (
+            <Image
+              src={blossomSrc}
+              alt=""
+              fill
+              sizes="72px"
+              onError={() => setBlossomFailed(true)}
+              className="object-contain"
+            />
+          ) : (
+            <SakuraBlossomGlyph size={64} />
+          )}
+        </span>
+      </button>
+    </>
+  );
+}
