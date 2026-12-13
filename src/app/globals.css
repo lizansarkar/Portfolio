@@ -6,14 +6,12 @@
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
   body {
     font-family: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
     color: #334155;
-    background: radial-gradient(circle at 18% 12%, #fdf8f8 0%, #f7f5f0 48%, #faf3f2 100%);
+    background:
+      radial-gradient(circle at 82% 16%, rgba(252, 231, 243, 0.55) 0%, transparent 48%),
+      radial-gradient(circle at 14% 12%, #fdf8f8 0%, #f7f5f0 52%, #faf3f2 100%);
     min-height: 100vh;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -30,73 +28,42 @@
   }
 }
 
-/* Subtle Washi paper grain overlay */
-.washi-grain {
-  background-image:
-    radial-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 0),
-    radial-gradient(rgba(244, 114, 182, 0.04) 1px, transparent 0);
-  background-size: 28px 28px, 42px 42px;
-  background-position: 0 0, 14px 14px;
-}
-
-/* Frosted sakura glassmorphism surfaces */
+/* Lightweight frosted-look sakura surfaces without per-frame scroll blur bottlenecks */
 .sakura-glass {
-  background: rgba(255, 245, 247, 0.72);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 250, 251, 0.92) 0%,
+    rgba(255, 243, 246, 0.86) 100%
+  );
   border: 1px solid rgba(244, 114, 182, 0.25);
-  box-shadow: 0 8px 32px rgba(244, 114, 182, 0.08);
+  box-shadow: 0 8px 28px rgba(244, 114, 182, 0.08);
   border-radius: 1.5rem;
 }
 
 .sakura-pill {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.9);
   border: 1px solid #fbcfe8;
-  box-shadow: 0 4px 14px rgba(244, 114, 182, 0.12);
+  box-shadow: 0 4px 14px rgba(244, 114, 182, 0.11);
   border-radius: 9999px;
 }
 
 .sakura-cta {
   background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
   color: #4c1d3d;
-  border: 1px solid rgba(244, 114, 182, 0.35);
-  box-shadow: 0 6px 20px rgba(244, 114, 182, 0.22);
+  border: 1px solid rgba(244, 114, 182, 0.38);
+  box-shadow: 0 8px 22px rgba(244, 114, 182, 0.24);
   cursor: pointer;
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 220ms ease;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .sakura-cta:hover {
   transform: scale(1.03);
-  box-shadow: 0 10px 28px rgba(244, 114, 182, 0.36);
+  box-shadow: 0 10px 28px rgba(244, 114, 182, 0.35);
 }
 
 .sakura-cta:active {
   transform: scale(0.99);
-}
-
-/* Gentle continuous GPU-accelerated wind sway for sakura branches */
-@keyframes branch-sway-right {
-  0%,
-  100% {
-    transform: rotate(0deg) translate3d(0, 0, 0);
-  }
-  50% {
-    transform: rotate(-1.2deg) translate3d(-2px, 2px, 0);
-  }
-}
-
-@keyframes branch-sway-left {
-  0%,
-  100% {
-    transform: rotate(0deg) translate3d(0, 0, 0);
-  }
-  50% {
-    transform: rotate(1.2deg) translate3d(2px, 2px, 0);
-  }
 }
 
 @keyframes blossom-breathe {
@@ -105,7 +72,7 @@
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(0, -4px, 0) scale(1.04);
+    transform: translate3d(0, -3px, 0) scale(1.03);
   }
 }
 
@@ -119,19 +86,8 @@
   }
 }
 
-.animate-branch-sway-right {
-  animation: branch-sway-right 7.5s ease-in-out infinite;
-  will-change: transform;
-}
-
-.animate-branch-sway-left {
-  animation: branch-sway-left 8s ease-in-out infinite;
-  will-change: transform;
-}
-
 .animate-blossom-breathe {
   animation: blossom-breathe 4.4s ease-in-out infinite;
-  will-change: transform;
 }
 
 .animate-zen-bar {
@@ -141,12 +97,6 @@
 
 /* Respect accessibility reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .animate-branch-sway-right,
-  .animate-branch-sway-left,
   .animate-blossom-breathe,
   .animate-zen-bar {
     animation: none !important;

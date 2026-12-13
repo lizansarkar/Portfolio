@@ -44,16 +44,8 @@ export default function RootLayout({
   const audioTrack = getZenAudioTrack();
 
   return (
-    <html
-      lang="en"
-      className={`${caveat.variable} ${openSans.variable} scroll-smooth`}
-    >
+    <html lang="en" className={`${caveat.variable} ${openSans.variable}`}>
       <body className="antialiased relative text-[#334155] selection:bg-[#FCE7F3] selection:text-[#4C1D3D]">
-        {/* Ultra-subtle global Washi paper grain overlay */}
-        <div
-          aria-hidden="true"
-          className="fixed inset-0 pointer-events-none z-0 washi-grain"
-        />
         <AudioProvider audioSrc={audioTrack}>{children}</AudioProvider>
       </body>
     </html>

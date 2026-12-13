@@ -15,8 +15,9 @@ const NAV_ITEMS = [
 ] as const;
 
 /**
- * Floating centered glassmorphism pill navbar matching the Zen Sakura aesthetic,
- * featuring IntersectionObserver scroll-spy, Hanko stamp mark, and Zen audio wave control.
+ * Floating centered pill navbar matching the Zen Sakura hero mockup,
+ * featuring the red Hanko seal, smooth section scrolling, scroll-spy active pill,
+ * and Zen audio control.
  */
 export function Navbar() {
   const [activeId, setActiveId] = useState<string>("");
@@ -42,14 +43,14 @@ export function Navbar() {
       },
       {
         rootMargin: "-28% 0px -52% 0px",
-        threshold: [0.1, 0.35, 0.6],
+        threshold: [0.15, 0.45],
       }
     );
 
     sections.forEach((section) => observer.observe(section));
 
     const handleScrollTop = () => {
-      if (window.scrollY < 260) {
+      if (window.scrollY < 240) {
         setActiveId("");
       }
     };
@@ -71,11 +72,19 @@ export function Navbar() {
   };
 
   return (
-    <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-6xl">
+    <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[1160px]">
       <nav
         aria-label="Primary navigation"
-        className="relative flex items-center justify-between rounded-full bg-white/75 backdrop-blur-lg border border-[#FBCFE8]/60 shadow-[0_8px_30px_rgba(244,114,182,0.1)] px-4 sm:px-6 py-2.5"
+        className="relative flex items-center justify-between rounded-full bg-white/78 backdrop-blur-md border border-[#FBCFE8]/75 shadow-[0_8px_28px_rgba(244,114,182,0.1)] px-4 sm:px-6 py-2.5"
       >
+        {/* Subtle static corner sakura accents matching the navbar mockup */}
+        <span
+          aria-hidden="true"
+          className="hidden sm:block absolute -top-2 right-3 opacity-85 pointer-events-none"
+        >
+          <SakuraBlossomGlyph size={18} />
+        </span>
+
         {/* Brand Identity */}
         <a
           href="#hero"
@@ -87,15 +96,15 @@ export function Navbar() {
         >
           <HankoSeal
             size={34}
-            className="transition-transform duration-300 group-hover:scale-105"
+            className="transition-transform duration-200 group-hover:scale-105"
           />
           <span className="font-semibold text-[15px] sm:text-base text-[#1E293B] tracking-tight">
             Lotifur Rahman
           </span>
         </a>
 
-        {/* Desktop Navigation Links with Scroll-Spy Active Sakura Pill */}
-        <ul className="hidden md:flex items-center gap-1 lg:gap-2">
+        {/* Desktop Navigation Links */}
+        <ul className="hidden md:flex items-center gap-1 lg:gap-3">
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
             return (
@@ -106,10 +115,10 @@ export function Navbar() {
                     e.preventDefault();
                     scrollToSection(item.id);
                   }}
-                  className={`relative inline-flex items-center px-3.5 py-1.5 rounded-full text-sm font-medium transition-all duration-200 cursor-pointer ${
+                  className={`relative inline-flex items-center px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors duration-150 cursor-pointer ${
                     isActive
-                      ? "bg-[#FCE7F3]/90 text-[#9D174D] shadow-[0_2px_10px_rgba(244,114,182,0.2)]"
-                      : "text-[#334155] hover:text-[#9D174D] hover:bg-[#FFF5F7]/80"
+                      ? "bg-[#FCE7F3]/90 text-[#9D174D] shadow-[0_2px_10px_rgba(244,114,182,0.18)]"
+                      : "text-[#334155] hover:text-[#9D174D] hover:bg-[#FFF5F7]"
                   }`}
                 >
                   {item.label}
@@ -127,8 +136,8 @@ export function Navbar() {
           })}
         </ul>
 
-        {/* Right Controls: Zen Sound Wave Toggle + Hire Me CTA */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        {/* Right Controls: Zen Audio Toggle + Hire Me Pill */}
+        <div className="flex items-center gap-2 sm:gap-2.5">
           <button
             type="button"
             onClick={toggleAudio}
@@ -138,7 +147,7 @@ export function Navbar() {
             title={
               isPlaying ? "Mute ambient Zen audio" : "Enable ambient Zen audio"
             }
-            className="flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-full bg-white/80 border border-[#FBCFE8] text-[#4C1D3D] hover:bg-[#FFF5F7] transition-all cursor-pointer"
+            className="flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-full bg-white/85 border border-[#FBCFE8] text-[#4C1D3D] hover:bg-[#FFF5F7] transition-colors cursor-pointer"
           >
             {isPlaying ? (
               <>
@@ -169,7 +178,7 @@ export function Navbar() {
               e.preventDefault();
               scrollToSection("contact");
             }}
-            className="hidden sm:inline-flex items-center gap-1.5 sakura-cta px-4 py-1.5 rounded-full text-sm font-semibold cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 sakura-cta px-4 sm:px-5 py-1.5 rounded-full text-sm font-semibold cursor-pointer"
           >
             <span>Hire Me</span>
             <span aria-hidden="true">→</span>
@@ -180,7 +189,7 @@ export function Navbar() {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
-            className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/80 border border-[#FBCFE8] text-[#1E293B] cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/85 border border-[#FBCFE8] text-[#1E293B] cursor-pointer"
           >
             {mobileMenuOpen ? (
               <X className="w-4 h-4" />
@@ -208,7 +217,7 @@ export function Navbar() {
                     className={`flex items-center justify-between px-4 py-2.5 rounded-2xl text-sm font-medium transition-colors cursor-pointer ${
                       isActive
                         ? "bg-[#FCE7F3] text-[#9D174D]"
-                        : "text-[#334155] hover:bg-white/70"
+                        : "text-[#334155] hover:bg-white/80"
                     }`}
                   >
                     <span>{item.label}</span>

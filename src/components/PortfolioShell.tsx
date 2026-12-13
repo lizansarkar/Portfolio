@@ -11,11 +11,6 @@ import { SkillsSakuraTree } from "@/components/botanical/SkillsSakuraTree";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { Footer } from "@/components/sections/Footer";
 
-const SakuraWindCanvas = dynamic(
-  () => import("@/components/canvas/SakuraWindCanvas"),
-  { ssr: false }
-);
-
 const SakuraAIChatbot = dynamic(
   () => import("@/components/ai/SakuraAIChatbot"),
   { ssr: false }
@@ -27,12 +22,11 @@ interface PortfolioShellProps {
 
 /**
  * Single-page portfolio orchestration shell mounting all 7 sections plus
- * deferred client-only petal wind physics and Sakura AI Career Assistant.
+ * deferred client-only Sakura AI Career Assistant for maximum scroll performance.
  */
 export function PortfolioShell({ assets }: PortfolioShellProps) {
   return (
-    <div className="relative z-10 min-h-screen flex flex-col">
-      <SakuraWindCanvas />
+    <div className="relative min-h-screen flex flex-col">
       <Navbar />
 
       <main className="flex-1">

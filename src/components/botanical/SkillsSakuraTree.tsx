@@ -1,13 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useZenAudio } from "@/components/audio/AudioProvider";
 import { SakuraBlossomGlyph } from "@/components/botanical/SakuraFallbackArt";
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface SkillNode {
   label: string;
@@ -96,42 +92,9 @@ interface SkillsSakuraTreeProps {
  * mobile & tablet present a clean vertical progression stem with zero overlap.
  */
 export function SkillsSakuraTree({ treeSrc }: SkillsSakuraTreeProps) {
-  const treeContainerRef = useRef<HTMLDivElement | null>(null);
   const [imageFailed, setImageFailed] = useState(false);
   const [activeSkill, setActiveSkill] = useState<string | null>(null);
   const { playZenChime } = useZenAudio();
-
-  useEffect(() => {
-    const container = treeContainerRef.current;
-    if (!container) return;
-
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReduced) return;
-
-    const ctx = gsap.context(() => {
-      const nodes = container.querySelectorAll<HTMLElement>("[data-bloom-node]");
-      gsap.fromTo(
-        nodes,
-        { scale: 0.72, opacity: 0 },
-        {
-          scale: 1,
-          opacity: 1,
-          duration: 0.55,
-          stagger: 0.035,
-          ease: "back.out(1.4)",
-          scrollTrigger: {
-            trigger: container,
-            start: "top 78%",
-            once: true,
-          },
-        }
-      );
-    }, container);
-
-    return () => ctx.revert();
-  }, []);
 
   const showImage = Boolean(treeSrc) && !imageFailed;
 
@@ -163,7 +126,6 @@ export function SkillsSakuraTree({ treeSrc }: SkillsSakuraTreeProps) {
 
         {/* Desktop Interactive Sakura Tree Canvas (lg and up) */}
         <div
-          ref={treeContainerRef}
           className="hidden lg:block relative w-full aspect-[16/9] min-h-[600px] max-h-[720px] select-none"
         >
           {/* Warm golden-pink ambient glow behind Stage 04 full-bloom blossoms */}

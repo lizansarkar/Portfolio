@@ -1,9 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { FileText, X } from "lucide-react";
-import { ParallaxBranch } from "@/components/botanical/ParallaxBranch";
-import { SakuraBlossomGlyph } from "@/components/botanical/SakuraFallbackArt";
+import {
+  SakuraBlossomGlyph,
+  SakuraFallbackArt,
+} from "@/components/botanical/SakuraFallbackArt";
 import { useZenAudio } from "@/components/audio/AudioProvider";
 
 interface HeroSectionProps {
@@ -15,28 +18,30 @@ const STEER_STEPS = [
     num: "01",
     title: "Architecting Intent",
     desc: "System design, data contracts & UX boundaries crafted first by human engineering.",
-    accent: "petal",
+    isPetal: true,
   },
   {
     num: "02",
     title: "AI-Guided Implementation",
     desc: "Steering Cursor, Claude & Gemini to ship modular typed code at 5x–10x velocity.",
-    accent: "blossom",
+    isPetal: false,
   },
   {
     num: "03",
     title: "Human Quality & Optimization",
     desc: "Manual security audits, GPU animation tuning & Core Web Vitals verification.",
-    accent: "blossom",
+    isPetal: false,
   },
 ] as const;
 
 /**
- * Opening Zen Hero section with top-right drifting sakura branch, Caveat display typography,
- * Resume modal preview, and bottom "How I Steer AI" quick-navigation strip.
+ * Hero section matching the Japanese Zen Sakura mockup 1:1:
+ * Flush top-right dual-layer realistic sakura branch passing gracefully behind
+ * the floating navbar, Caveat display heading, glowing CTAs, and HOW I STEER AI strip.
  */
 export function HeroSection({ branchSrc }: HeroSectionProps) {
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [branchFailed, setBranchFailed] = useState(false);
   const { playZenChime } = useZenAudio();
 
   const scrollTo = (id: string) => {
@@ -45,42 +50,50 @@ export function HeroSection({ branchSrc }: HeroSectionProps) {
     el?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  const showBranchImage = Boolean(branchSrc) && !branchFailed;
+
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col justify-between pt-28 sm:pt-32 pb-12 overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-between pt-24 sm:pt-28 pb-8 sm:pb-10 overflow-hidden"
     >
-      {/* Top-Right Layered Botanical Sakura Branch */}
-      <div className="absolute -top-6 right-0 w-[92vw] sm:w-[68vw] lg:w-[58vw] max-w-[820px] h-[420px] sm:h-[520px] lg:h-[600px] pointer-events-none z-10">
-        <ParallaxBranch
-          src={branchSrc}
-          alt="Japanese cherry blossom branch emerging from top right"
-          variant="hero"
-          anchor="top-right"
-          parallaxOffset={45}
-          priority
-          className="h-full w-full"
-          imageClassName="object-right-top"
-        />
+      {/* Top-Right Dual-Layer Realistic Sakura Branch (flush top:0 right:0 behind navbar) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute top-0 right-0 z-10 w-[96vw] sm:w-[74vw] lg:w-[60vw] max-w-[880px] aspect-[1032/685] opacity-35 md:opacity-100"
+      >
+        {showBranchImage && branchSrc ? (
+          <Image
+            src={branchSrc}
+            alt="Dual-layer Japanese cherry blossom branch emerging from top right"
+            fill
+            priority
+            sizes="(max-width: 768px) 96vw, 60vw"
+            onError={() => setBranchFailed(true)}
+            className="object-contain object-right-top"
+          />
+        ) : (
+          <SakuraFallbackArt variant="hero" />
+        )}
       </div>
 
-      {/* Main Hero Copy */}
-      <div className="relative z-20 mx-auto w-[94%] max-w-6xl pt-4 sm:pt-10 lg:pt-14">
-        <div className="max-w-2xl text-center md:text-left mx-auto md:mx-0">
-          <div className="inline-flex items-center gap-2 sakura-pill px-4 py-1.5 text-[11px] sm:text-xs font-semibold tracking-[0.14em] text-[#475569] uppercase mb-5">
-            <span className="text-[#EC4899]">✦</span>
+      {/* Main Left-Aligned Hero Copy */}
+      <div className="relative z-20 mx-auto w-[92%] max-w-[1160px] pt-8 sm:pt-12 lg:pt-16">
+        <div className="max-w-[600px] text-center md:text-left mx-auto md:mx-0">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/80 border border-[#E2D6CE] shadow-[0_2px_10px_rgba(244,114,182,0.08)] px-4 py-1.5 text-[11px] sm:text-xs font-semibold tracking-[0.12em] text-[#475569] uppercase mb-5">
+            <span className="text-[#64748B]">✦</span>
             <span>JAPANESE ZEN × AGENTIC AI WORKFLOWS</span>
           </div>
 
           <h1
-            className="font-bold text-[#1E293B] text-5xl sm:text-6xl md:text-7xl leading-[1.06] tracking-tight mb-5"
+            className="font-bold text-[#1E293B] text-[46px] sm:text-6xl lg:text-[66px] leading-[1.03] tracking-tight mb-4"
             style={{ fontFamily: "var(--font-caveat)" }}
           >
-            Bringing Human Ideas to Life{" "}
-            <span className="block">10x Faster with AI</span>
+            Bringing Human Ideas to Life
+            <span className="block mt-1">10x Faster with AI</span>
           </h1>
 
-          <p className="text-base sm:text-lg text-[#334155] font-medium mb-8 max-w-xl mx-auto md:mx-0 leading-relaxed">
+          <p className="text-[15px] sm:text-[17px] text-[#334155] font-medium mb-7 max-w-xl mx-auto md:mx-0 leading-relaxed">
             Lotifur Rahman (Lizan) — Full-Stack Developer &amp; AI Workflow
             Architect
           </p>
@@ -89,7 +102,7 @@ export function HeroSection({ branchSrc }: HeroSectionProps) {
             <button
               type="button"
               onClick={() => scrollTo("projects")}
-              className="sakura-cta inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm sm:text-base font-semibold cursor-pointer"
+              className="sakura-cta inline-flex items-center gap-2 px-6 py-2.5 sm:py-3 rounded-full text-sm sm:text-[15px] font-semibold cursor-pointer"
             >
               <span aria-hidden="true">🌸</span>
               <span>Explore AI Case Studies</span>
@@ -101,7 +114,7 @@ export function HeroSection({ branchSrc }: HeroSectionProps) {
                 playZenChime(3);
                 setResumeOpen(true);
               }}
-              className="sakura-pill inline-flex items-center gap-2 px-6 py-3 text-sm sm:text-base font-semibold text-[#1E293B] hover:border-[#F472B6] hover:bg-white transition-all cursor-pointer"
+              className="sakura-pill inline-flex items-center gap-2 px-6 py-2.5 sm:py-3 text-sm sm:text-[15px] font-semibold text-[#1E293B] hover:border-[#F472B6] hover:bg-white transition-colors cursor-pointer"
             >
               <span>View Resume</span>
             </button>
@@ -110,49 +123,69 @@ export function HeroSection({ branchSrc }: HeroSectionProps) {
       </div>
 
       {/* Bottom Preview Strip: HOW I STEER AI */}
-      <div className="relative z-20 mx-auto w-[94%] max-w-6xl mt-12 sm:mt-16">
-        <div className="sakura-glass relative overflow-hidden p-5 sm:p-7">
-          {/* Subtle sakura watermark top-right */}
-          <div
+      <div className="relative z-20 mx-auto w-[92%] max-w-[1160px] mt-10 sm:mt-14">
+        <div className="sakura-glass relative overflow-hidden p-5 sm:p-6">
+          {/* Delicate line-art sakura blossom watermark top-right */}
+          <svg
             aria-hidden="true"
-            className="absolute -top-6 -right-6 opacity-15 pointer-events-none"
+            viewBox="0 0 180 120"
+            className="absolute -top-2 right-2 w-40 sm:w-48 h-28 pointer-events-none opacity-25"
+            fill="none"
           >
-            <SakuraBlossomGlyph size={140} />
-          </div>
+            {[0, 72, 144, 216, 288].map((deg) => (
+              <g key={deg} transform={`rotate(${deg} 118 52)`}>
+                <path
+                  d="M118 50C110 38 103 22 109 12C113 6 116 11 118 16C120 11 123 6 127 12C133 22 126 38 118 50Z"
+                  stroke="#F472B6"
+                  strokeWidth="1.2"
+                  fill="#FCE7F3"
+                  fillOpacity="0.35"
+                />
+              </g>
+            ))}
+            <circle cx="118" cy="52" r="4" stroke="#F472B6" strokeWidth="1" />
+          </svg>
 
-          <div className="mb-4">
-            <h2 className="text-sm sm:text-base font-bold tracking-wider uppercase text-[#1E293B]">
+          <div className="relative z-10 mb-4">
+            <h2 className="text-sm sm:text-[15px] font-bold tracking-wider uppercase text-[#1E293B]">
               HOW I STEER AI
             </h2>
-            <p className="text-xs sm:text-sm text-[#64748B]">
+            <p className="text-xs sm:text-[13px] text-[#64748B]">
               AIを導く方法 — 5x to 10x Velocity
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4">
             {STEER_STEPS.map((step, index) => (
               <button
                 key={step.num}
                 type="button"
                 onClick={() => scrollTo("ai-workflow")}
                 onMouseEnter={() => playZenChime(index)}
-                className="group relative text-left rounded-2xl bg-white/65 hover:bg-white/90 border border-[#FBCFE8]/70 hover:border-[#F472B6]/60 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_22px_rgba(244,114,182,0.14)] cursor-pointer"
+                className="group relative text-left rounded-2xl bg-white/75 hover:bg-white border border-[#FBCFE8]/75 hover:border-[#F472B6]/60 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(244,114,182,0.14)] cursor-pointer"
               >
-                <div className="flex items-center justify-between mb-1.5">
+                <div className="flex items-center justify-between mb-1">
                   <span className="text-xs font-bold text-[#9D174D]/80">
                     {step.num}
                   </span>
-                  <span
-                    aria-hidden="true"
-                    className="opacity-75 group-hover:scale-110 transition-transform"
-                  >
-                    <SakuraBlossomGlyph size={18} />
-                  </span>
+                  {step.isPetal ? (
+                    <span
+                      aria-hidden="true"
+                      className="inline-block w-2.5 h-3.5 rounded-full bg-gradient-to-b from-[#FCE7F3] to-[#F9A8D4] rotate-45 opacity-80"
+                    />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="opacity-75 group-hover:scale-110 transition-transform"
+                    >
+                      <SakuraBlossomGlyph size={18} />
+                    </span>
+                  )}
                 </div>
-                <h3 className="text-sm sm:text-base font-bold text-[#1E293B] mb-1">
+                <h3 className="text-sm sm:text-[15px] font-bold text-[#1E293B] mb-1">
                   {step.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed">
+                <p className="text-xs sm:text-[13px] text-[#64748B] leading-relaxed">
                   {step.desc}
                 </p>
               </button>
@@ -171,7 +204,7 @@ export function HeroSection({ branchSrc }: HeroSectionProps) {
           aria-labelledby="resume-modal-title"
         >
           <div
-            className="sakura-glass relative w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-[#FFF9FB]/95 p-6 sm:p-8 shadow-2xl border border-[#FBCFE8]"
+            className="sakura-glass relative w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-[#FFF9FB] p-6 sm:p-8 shadow-2xl border border-[#FBCFE8]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 border-b border-[#FBCFE8]/70 pb-4 mb-5">
@@ -196,7 +229,7 @@ export function HeroSection({ branchSrc }: HeroSectionProps) {
                 type="button"
                 onClick={() => setResumeOpen(false)}
                 aria-label="Close resume modal"
-                className="p-2 rounded-full bg-white/80 border border-[#FBCFE8] text-[#475569] hover:text-[#1E293B] cursor-pointer"
+                className="p-2 rounded-full bg-white border border-[#FBCFE8] text-[#475569] hover:text-[#1E293B] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -216,7 +249,7 @@ export function HeroSection({ branchSrc }: HeroSectionProps) {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="rounded-2xl bg-white/80 border border-[#FBCFE8]/60 p-3.5">
+                <div className="rounded-2xl bg-white border border-[#FBCFE8]/60 p-3.5">
                   <p className="font-bold text-[#1E293B] text-xs uppercase tracking-wide mb-1">
                     2026 Experience
                   </p>
@@ -228,7 +261,7 @@ export function HeroSection({ branchSrc }: HeroSectionProps) {
                     RESTful API integrations.
                   </p>
                 </div>
-                <div className="rounded-2xl bg-white/80 border border-[#FBCFE8]/60 p-3.5">
+                <div className="rounded-2xl bg-white border border-[#FBCFE8]/60 p-3.5">
                   <p className="font-bold text-[#1E293B] text-xs uppercase tracking-wide mb-1">
                     2025–2026 Builder
                   </p>
@@ -246,18 +279,16 @@ export function HeroSection({ branchSrc }: HeroSectionProps) {
                 <span className="text-xs text-[#64748B]">
                   lizansarkar16@gmail.com • +880 1929 562566
                 </span>
-                <div className="flex gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setResumeOpen(false);
-                      scrollTo("contact");
-                    }}
-                    className="sakura-cta px-4 py-2 rounded-full text-xs font-semibold cursor-pointer"
-                  >
-                    Request Full PDF 🌸
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setResumeOpen(false);
+                    scrollTo("contact");
+                  }}
+                  className="sakura-cta px-4 py-2 rounded-full text-xs font-semibold cursor-pointer"
+                >
+                  Request Full PDF 🌸
+                </button>
               </div>
             </div>
           </div>
