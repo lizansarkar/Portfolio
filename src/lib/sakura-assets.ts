@@ -14,7 +14,11 @@ export type SakuraAssetKey =
   | "contact-branch-bg"
   | "footer-left"
   | "footer-right"
-  | "chatbot-blossom";
+  | "chatbot-blossom"
+  | "nav-vine-left"
+  | "nav-vine-right"
+  | "nav-vine-mid-front"
+  | "nav-vine-mid-back";
 
 export type SakuraAssetMap = Record<SakuraAssetKey, string | null>;
 
@@ -32,6 +36,10 @@ const ASSET_KEYS: SakuraAssetKey[] = [
   "footer-left",
   "footer-right",
   "chatbot-blossom",
+  "nav-vine-left",
+  "nav-vine-right",
+  "nav-vine-mid-front",
+  "nav-vine-mid-back",
 ];
 
 const SUPPORTED_EXTENSIONS = [".avif", ".webp", ".png"] as const;

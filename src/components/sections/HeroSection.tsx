@@ -86,11 +86,6 @@ export function HeroSection({
       {/* Main Left-Aligned Hero Copy */}
       <div className="relative z-20 mx-auto w-[92%] max-w-[1160px] pt-8 sm:pt-12 lg:pt-16">
         <div className="max-w-[600px] text-center md:text-left mx-auto md:mx-0">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/80 border border-[#E2D6CE] shadow-[0_2px_10px_rgba(244,114,182,0.08)] px-4 py-1.5 text-[11px] sm:text-xs font-semibold tracking-[0.12em] text-[#475569] uppercase mb-5">
-            <span className="text-[#64748B]">✦</span>
-            <span>JAPANESE ZEN × AGENTIC AI WORKFLOWS</span>
-          </div>
-
           <h1
             className="font-bold text-[#1E293B] text-[46px] sm:text-6xl lg:text-[66px] leading-[1.03] tracking-tight mb-4"
             style={{ fontFamily: "var(--font-caveat)" }}

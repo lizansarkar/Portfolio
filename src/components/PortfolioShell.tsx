@@ -27,7 +27,12 @@ interface PortfolioShellProps {
 export function PortfolioShell({ assets }: PortfolioShellProps) {
   return (
     <div className="relative min-h-screen flex flex-col overflow-x-clip">
-      <Navbar />
+      <Navbar
+        vineLeftSrc={assets["nav-vine-left"]}
+        vineRightSrc={assets["nav-vine-right"]}
+        vineMidFrontSrc={assets["nav-vine-mid-front"]}
+        vineMidBackSrc={assets["nav-vine-mid-back"]}
+      />
 
       <main className="flex-1">
         <HeroSection
