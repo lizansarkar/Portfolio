@@ -142,9 +142,9 @@ export function SkillsSakuraTree({
           {HeaderContent}
         </div>
 
-        {/* Layer 1: Out-of-Focus Botanical Bokeh Depth Canopy */}
+        {/* Layer 1: Out-of-Focus Botanical Bokeh Depth Canopy (soft translucent veil) */}
         {showBgImage && treeBgSrc && (
-          <div className="absolute inset-0 z-0 pointer-events-none">
+          <div className="absolute inset-0 z-0 pointer-events-none opacity-35">
             <Image
               src={treeBgSrc}
               alt=""

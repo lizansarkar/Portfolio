@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import {
   PORTFOLIO_PROJECTS,
@@ -10,6 +9,7 @@ import {
 } from "@/data/projects";
 import { ProjectPreviewArtwork } from "@/components/sections/ProjectPreviewArtwork";
 import { ParallaxBranch } from "@/components/botanical/ParallaxBranch";
+import { SakuraCardSprays } from "@/components/ui/SakuraCardSprays";
 import { GitHubIcon } from "@/components/ui/SocialIcons";
 import { useZenAudio } from "@/components/audio/AudioProvider";
 
@@ -36,10 +36,7 @@ export function ProjectsGrid({
 }: ProjectsGridProps) {
   const [selectedProject, setSelectedProject] =
     useState<PortfolioProject | null>(null);
-  const [sprayFailed, setSprayFailed] = useState(false);
   const { playZenChime } = useZenAudio();
-
-  const showSpray = Boolean(cardSpraySrc) && !sprayFailed;
 
   return (
     <section
@@ -98,60 +95,13 @@ export function ProjectsGrid({
               onMouseEnter={() => playZenChime(idx)}
               className="group relative overflow-hidden rounded-[24px] bg-[#FFFDFD]/88 backdrop-blur-md border border-[#E8D5DC]/90 shadow-[0_14px_38px_rgba(30,41,59,0.06),0_4px_14px_rgba(244,114,182,0.08)] p-4 sm:p-5 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1.5 hover:shadow-[0_18px_46px_rgba(30,41,59,0.09),0_8px_22px_rgba(244,114,182,0.14)]"
             >
-              {/* Floating Single Drifting Petal Accent on Right Card Edge */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 20 20"
-                className="pointer-events-none absolute right-3 top-[58%] w-4 h-4 opacity-70"
-                fill="none"
-              >
-                <path
-                  d="M15.8 3.6C12.2 3.3 7.3 6 5.2 10.2C3.8 13.1 4.8 16 7.4 16.4C10.9 16.9 14.9 13.2 16.3 8.8C16.9 6.7 16.8 4.4 15.8 3.6Z"
-                  fill="#FBCFE8"
-                  stroke="#F472B6"
-                  strokeOpacity="0.4"
-                  strokeWidth="0.8"
-                />
-              </svg>
-
-              {/* Bottom-Left & Bottom-Right 3D Watercolor Twig Corner Sprays */}
-              {showSpray && cardSpraySrc && (
-                <>
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none select-none absolute -bottom-2.5 -left-2.5 w-24 h-14 -scale-y-100 opacity-90"
-                  >
-                    <Image
-                      src={cardSpraySrc}
-                      alt=""
-                      fill
-                      quality={95}
-                      sizes="96px"
-                      onError={() => setSprayFailed(true)}
-                      className="object-contain object-left-top"
-                    />
-                  </div>
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none select-none absolute -bottom-2.5 -right-2.5 w-24 h-14 scale-[-1] opacity-90"
-                  >
-                    <Image
-                      src={cardSpraySrc}
-                      alt=""
-                      fill
-                      quality={95}
-                      sizes="96px"
-                      className="object-contain object-left-top"
-                    />
-                  </div>
-                </>
-              )}
+              {/* Soft background corner botanical framing strictly behind card previews & UI (z-0) */}
+              <SakuraCardSprays spraySrc={cardSpraySrc} variant="project" />
 
               <div>
                 <ProjectPreviewArtwork
-                  id={project.id}
                   title={project.title}
-                  cardSpraySrc={cardSpraySrc}
+                  preview={project.preview}
                 />
 
                 <div className="relative z-10 mt-3.5">

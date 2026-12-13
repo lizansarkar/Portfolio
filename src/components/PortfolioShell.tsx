@@ -30,7 +30,10 @@ export function PortfolioShell({ assets }: PortfolioShellProps) {
       <Navbar />
 
       <main className="flex-1">
-        <HeroSection branchSrc={assets["hero-branch"]} />
+        <HeroSection
+          branchSrc={assets["hero-branch"]}
+          cardSpraySrc={assets["card-corner-spray"]}
+        />
         <StorySection branchSrc={assets["story-branch"]} />
         <AIWorkflowSection branchSrc={assets["workflow-branch"]} />
         <ProjectsGrid
@@ -45,6 +48,7 @@ export function PortfolioShell({ assets }: PortfolioShellProps) {
         <ContactSection
           branchSrc={assets["contact-branch"]}
           branchBgSrc={assets["contact-branch-bg"]}
+          cardSpraySrc={assets["card-corner-spray"]}
         />
       </main>
 

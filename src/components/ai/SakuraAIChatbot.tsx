@@ -119,7 +119,7 @@ export default function SakuraAIChatbot({ blossomSrc }: SakuraAIChatbotProps) {
             exit={{ opacity: 0, y: 14, scale: 0.95 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             aria-label="Lizan's AI Career Assistant"
-            className="fixed bottom-24 right-4 sm:right-6 z-50 w-[92vw] sm:w-[380px] sakura-glass bg-[#FFF9FB]/92 backdrop-blur-xl rounded-3xl shadow-2xl border border-[#FBCFE8] overflow-hidden flex flex-col max-h-[72vh]"
+            className="fixed bottom-28 right-4 sm:right-6 z-50 w-[92vw] sm:w-[380px] sakura-glass bg-[#FFF9FB]/92 backdrop-blur-xl rounded-3xl shadow-2xl border border-[#FBCFE8] overflow-hidden flex flex-col max-h-[70vh]"
           >
             {/* Top-Right Delicate Sakura Accent */}
             <div
@@ -245,21 +245,21 @@ export default function SakuraAIChatbot({ blossomSrc }: SakuraAIChatbotProps) {
         )}
       </AnimatePresence>
 
-      {/* Standalone Blooming Sakura Flower Launcher (NO box, NO pill, NO text label) */}
+      {/* Spinning Sakura Blossom Launcher with clean Ask Lizan label underneath */}
       <button
         type="button"
         onClick={handleToggleOpen}
         aria-label={
           isOpen
-            ? "Close Lizan's AI Career Assistant"
-            : "Open Lizan's AI Career Assistant"
+            ? "Close Ask Lizan AI Assistant"
+            : "Open Ask Lizan AI Assistant"
         }
         aria-expanded={isOpen}
-        className="fixed bottom-6 right-6 z-50 w-16 h-16 sm:w-[70px] sm:h-[70px] flex items-center justify-center bg-transparent border-0 p-0 animate-blossom-breathe transition-transform duration-300 hover:rotate-12 hover:scale-110 focus:outline-none cursor-pointer group"
+        className="fixed bottom-5 right-5 z-50 flex flex-col items-center gap-1 bg-transparent border-0 p-0 focus:outline-none cursor-pointer group"
       >
         <span
           aria-hidden="true"
-          className="relative w-full h-full flex items-center justify-center drop-shadow-[0_6px_18px_rgba(244,114,182,0.45)] group-hover:drop-shadow-[0_8px_24px_rgba(236,72,153,0.65)] transition-all"
+          className="relative w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center animate-blossom-spin transition-transform duration-300 group-hover:scale-110 drop-shadow-[0_6px_18px_rgba(244,114,182,0.45)] group-hover:drop-shadow-[0_8px_26px_rgba(236,72,153,0.68)]"
         >
           {showBlossomImage && blossomSrc ? (
             <Image
@@ -267,13 +267,16 @@ export default function SakuraAIChatbot({ blossomSrc }: SakuraAIChatbotProps) {
               alt=""
               fill
               quality={95}
-              sizes="72px"
+              sizes="64px"
               onError={() => setBlossomFailed(true)}
               className="object-contain"
             />
           ) : (
-            <SakuraBlossomGlyph size={64} />
+            <SakuraBlossomGlyph size={58} />
           )}
+        </span>
+        <span className="px-2.5 py-0.5 rounded-full bg-white/88 backdrop-blur-md border border-[#FBCFE8]/85 shadow-[0_3px_10px_rgba(244,114,182,0.18)] text-[11px] font-bold tracking-wide text-[#4C1D3D] group-hover:bg-[#FFF5F7] group-hover:text-[#9D174D] transition-colors">
+          Ask Lizan
         </span>
       </button>
     </>

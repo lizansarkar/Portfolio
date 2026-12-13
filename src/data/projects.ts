@@ -13,6 +13,68 @@ export type ProjectPreviewId =
   | "doctor"
   | "dourao";
 
+export interface SpatialRoomPreview {
+  kind: "spatial-room";
+  backdropClass: string;
+}
+
+export interface FlowGraphPreview {
+  kind: "flow-graph";
+  backdropClass: string;
+  nodes: {
+    id: string;
+    label: string;
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+    fill: string;
+    stroke: string;
+    textColor: string;
+  }[];
+  edges: string[];
+}
+
+export interface StudioAppPreview {
+  kind: "studio-app";
+  backdropClass: string;
+  windowBorderClass: string;
+  sidebar?: {
+    bgClass: string;
+    brandLabel?: string;
+    icon?: string;
+    bars: string[];
+    accentClass: string;
+  };
+  headerBanner?: {
+    title: string;
+    badge: string;
+    containerClass: string;
+    titleClass: string;
+    badgeClass: string;
+  };
+  kpis?: {
+    cols: 2 | 3;
+    items: {
+      label: string;
+      value: string;
+      accentClass?: string;
+      cardClass?: string;
+      centered?: boolean;
+    }[];
+  };
+  hasAreaChart?: boolean;
+  skeletonLines?: string[];
+  progressFillPercent?: number;
+  floatingBadge?: string;
+  footerPill?: boolean;
+}
+
+export type ProjectPreviewConfig =
+  | SpatialRoomPreview
+  | FlowGraphPreview
+  | StudioAppPreview;
+
 export interface PortfolioProject {
   id: ProjectPreviewId;
   title: string;
@@ -22,6 +84,7 @@ export interface PortfolioProject {
   liveUrl: string;
   githubUrl: string;
   aiProcess: ProjectAIProcess;
+  preview: ProjectPreviewConfig;
 }
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
@@ -34,6 +97,10 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "Immersive 3D virtual room tours and spatial commerce showcase with interactive hotspots and embedded AI guidance.",
     liveUrl: "https://viewroom-360.vercel.app",
     githubUrl: "https://github.com/lizansarkar/viewroom",
+    preview: {
+      kind: "spatial-room",
+      backdropClass: "bg-[#F7F5F2]",
+    },
     aiProcess: {
       problemStatement:
         "Traditional web catalogs flatten architectural spaces into static galleries. Buyers needed an interactive 360° spatial viewer that loads instantaneously and answers room-detail questions in real time.",
@@ -54,6 +121,27 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "Comprehensive role-based academic platform supporting admins, teachers, and students with analytics and AI tutoring.",
     liveUrl: "https://github.com/lizansarkar",
     githubUrl: "https://github.com/lizansarkar",
+    preview: {
+      kind: "studio-app",
+      backdropClass: "bg-[#EFE9F2]",
+      windowBorderClass: "border-slate-200/80",
+      sidebar: {
+        bgClass: "w-14 bg-[#0F172A]",
+        brandLabel: "Edu",
+        bars: ["w-9 bg-slate-600", "w-8 bg-slate-700", "w-10 bg-slate-700", "w-7 bg-slate-700"],
+        accentClass: "h-2.5 w-full bg-indigo-500/35",
+      },
+      kpis: {
+        cols: 3,
+        items: [
+          { label: "Students", value: "1,280" },
+          { label: "Courses", value: "42" },
+          { label: "Active", value: "96%" },
+        ],
+      },
+      hasAreaChart: true,
+      floatingBadge: "AI Chatbot",
+    },
     aiProcess: {
       problemStatement:
         "Academic institutions struggle with fragmented attendance, grading, and parent-student communication workflows across legacy dashboards.",
@@ -74,6 +162,62 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "Dynamic multi-step form creator and embeddable AI chat companion engineered for conversion clarity and speed.",
     liveUrl: "https://formpulse-woad.vercel.app",
     githubUrl: "https://github.com/lizansarkar/formpulse",
+    preview: {
+      kind: "flow-graph",
+      backdropClass: "bg-[#EBF1F7]",
+      edges: [
+        "M78 70 C106 70 104 38 132 38",
+        "M78 70 C106 70 104 102 132 102",
+        "M196 38 C222 38 220 70 236 70",
+        "M196 102 C222 102 220 70 236 70",
+      ],
+      nodes: [
+        {
+          id: "form",
+          label: "FormPulse",
+          x: 14,
+          y: 55,
+          w: 64,
+          h: 30,
+          fill: "#FFFFFF",
+          stroke: "#F472B6",
+          textColor: "#1E293B",
+        },
+        {
+          id: "logic",
+          label: "AI Logic",
+          x: 132,
+          y: 23,
+          w: 64,
+          h: 30,
+          fill: "#DCFCE7",
+          stroke: "#22C55E",
+          textColor: "#166534",
+        },
+        {
+          id: "widget",
+          label: "Chat Widget",
+          x: 132,
+          y: 87,
+          w: 64,
+          h: 30,
+          fill: "#DBEAFE",
+          stroke: "#3B82F6",
+          textColor: "#1D4ED8",
+        },
+        {
+          id: "deploy",
+          label: "Deploy",
+          x: 236,
+          y: 55,
+          w: 52,
+          h: 30,
+          fill: "#FEF3C7",
+          stroke: "#F59E0B",
+          textColor: "#92400E",
+        },
+      ],
+    },
     aiProcess: {
       problemStatement:
         "Static lead forms suffer high drop-off rates when users encounter ambiguous fields without instant contextual clarification.",
@@ -94,6 +238,30 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "Full-stack tuition marketplace connecting verified tutors and students with real-time matching, applications, and role dashboards.",
     liveUrl: "https://github.com/lizansarkar/e-tuition-bd-client-side",
     githubUrl: "https://github.com/lizansarkar/e-tuition-bd-client-side",
+    preview: {
+      kind: "studio-app",
+      backdropClass: "bg-[#F4ECEF]",
+      windowBorderClass: "border-slate-200/80",
+      sidebar: {
+        bgClass: "w-12 bg-[#1E293B]",
+        bars: ["w-7 bg-[#F472B6]", "w-8 bg-slate-600", "w-6 bg-slate-700", "w-8 bg-slate-700"],
+        accentClass: "h-1.5 w-6 bg-slate-700",
+      },
+      headerBanner: {
+        title: "E Tuition Bd • Live",
+        badge: "MERN",
+        containerClass: "bg-[#FCE7F3]/75 border border-[#FBCFE8]",
+        titleClass: "text-[#831843]",
+        badgeClass: "bg-white text-[#BE185D]",
+      },
+      kpis: {
+        cols: 2,
+        items: [
+          { value: "Math & Physics", label: "Dhaka • Verified ★ 4.9" },
+          { value: "CS & Web Dev", label: "Remote • Live ★ 5.0" },
+        ],
+      },
+    },
     aiProcess: {
       problemStatement:
         "Students and families lacked a transparent, verified marketplace to discover qualified tutors filtered by location, subject, and budget.",
@@ -114,6 +282,26 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "Patient-centric appointment scheduling and live queue tracking platform designed to reduce clinic wait times.",
     liveUrl: "https://doctor-tracker-three.vercel.app",
     githubUrl: "https://github.com/lizansarkar/doctor-tracker-full-stack",
+    preview: {
+      kind: "studio-app",
+      backdropClass: "bg-[#E3EFF7]",
+      windowBorderClass: "border-sky-100",
+      sidebar: {
+        bgClass: "w-14 bg-[#0F172A]",
+        icon: "🩺",
+        bars: ["w-9 bg-slate-500"],
+        accentClass: "h-1.5 w-7 bg-sky-400/75",
+      },
+      headerBanner: {
+        title: "Doctor Tracker • Queue #14",
+        badge: "On Time",
+        containerClass: "bg-slate-50/75 border border-slate-100",
+        titleClass: "text-[#1E293B]",
+        badgeClass: "bg-emerald-50 text-emerald-700",
+      },
+      skeletonLines: ["w-full bg-slate-100", "w-4/5 bg-sky-100"],
+      progressFillPercent: 75,
+    },
     aiProcess: {
       problemStatement:
         "Outpatient clinics experience long waiting queues because patients cannot monitor live consultation progress or book clear time slots online.",
@@ -134,6 +322,27 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "Modern, responsive delivery and service web platform tuned for crisp micro-interactions, clean visual hierarchy, and fast mobile loading.",
     liveUrl: "https://github.com/lizansarkar/dourao-client-repository",
     githubUrl: "https://github.com/lizansarkar/dourao-client-repository",
+    preview: {
+      kind: "studio-app",
+      backdropClass: "bg-[#F7EDF1]",
+      windowBorderClass: "border-[#FBCFE8]/70",
+      headerBanner: {
+        title: "Dourao Platform",
+        badge: "60 FPS UI",
+        containerClass: "bg-transparent",
+        titleClass: "text-[#1E293B]",
+        badgeClass: "bg-[#FCE7F3] text-[#9D174D]",
+      },
+      kpis: {
+        cols: 3,
+        items: [
+          { value: "01", label: "Dispatch", accentClass: "text-[#BE185D]", cardClass: "bg-[#FFF9FB] border-[#FBCFE8]/80", centered: true },
+          { value: "02", label: "Live Route", accentClass: "text-[#BE185D]", cardClass: "bg-[#FFF9FB] border-[#FBCFE8]/80", centered: true },
+          { value: "03", label: "Delivered", accentClass: "text-[#BE185D]", cardClass: "bg-[#FFF9FB] border-[#FBCFE8]/80", centered: true },
+        ],
+      },
+      footerPill: true,
+    },
     aiProcess: {
       problemStatement:
         "Modern delivery web experiences often feel bloated on mid-tier mobile connections, hurting conversion and perceived responsiveness.",

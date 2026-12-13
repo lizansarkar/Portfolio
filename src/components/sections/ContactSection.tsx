@@ -4,11 +4,13 @@ import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import { Check, Mail, MapPin, Phone, Send, Sparkles } from "lucide-react";
 import { SakuraFallbackArt } from "@/components/botanical/SakuraFallbackArt";
+import { SakuraCardSprays } from "@/components/ui/SakuraCardSprays";
 import { useZenAudio } from "@/components/audio/AudioProvider";
 
 interface ContactSectionProps {
   branchSrc: string | null;
   branchBgSrc?: string | null;
+  cardSpraySrc?: string | null;
 }
 
 const DIGITAL_GARDENS = [
@@ -67,6 +69,7 @@ function CardLineWatermark({ sizeClass = "w-28 h-24" }: { sizeClass?: string }) 
 export function ContactSection({
   branchSrc,
   branchBgSrc = null,
+  cardSpraySrc = null,
 }: ContactSectionProps) {
   const [copied, setCopied] = useState(false);
   const [name, setName] = useState("");
@@ -207,70 +210,73 @@ export function ContactSection({
             {/* Left Column (5 cols): 3 Stacked 3D-Elevated Frosted Cards */}
             <div className="lg:col-span-5 space-y-4">
               {/* Card 1: Let's Collaborate */}
-              <div className="rounded-[22px] bg-[#FFFDFD]/88 backdrop-blur-md border border-[#E8D5DC]/90 shadow-[0_14px_38px_rgba(30,41,59,0.06),0_4px_14px_rgba(244,114,182,0.08)] p-5 sm:p-6">
-                <h3 className="text-[17px] font-bold text-[#1E293B] mb-1">
-                  Let&apos;s Collaborate
-                </h3>
-                <p className="text-xs text-[#64748B] mb-4 leading-relaxed">
-                  Ready to accelerate your next product? Drop a line or connect
-                  directly.
-                </p>
+              <div className="relative overflow-hidden rounded-[22px] bg-[#FFFDFD]/88 backdrop-blur-md border border-[#E8D5DC]/90 shadow-[0_14px_38px_rgba(30,41,59,0.06),0_4px_14px_rgba(244,114,182,0.08)] p-5 sm:p-6">
+                <SakuraCardSprays spraySrc={cardSpraySrc} variant="subtle" />
+                <div className="relative z-10">
+                  <h3 className="text-[17px] font-bold text-[#1E293B] mb-1">
+                    Let&apos;s Collaborate
+                  </h3>
+                  <p className="text-xs text-[#64748B] mb-4 leading-relaxed">
+                    Ready to accelerate your next product? Drop a line or connect
+                    directly.
+                  </p>
 
-                {/* Highlighted Copyable Email Box */}
-                <div className="flex items-center justify-between gap-2.5 rounded-2xl bg-[#FCE7F3]/50 border border-[#FBCFE8]/85 px-3 py-2.5 mb-4">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <Mail className="w-4 h-4 text-[#64748B] shrink-0" />
-                    <div className="min-w-0">
-                      <p className="text-xs font-bold text-[#1E293B] truncate">
-                        lizansarkar16@gmail.com
-                      </p>
-                      <p className="text-[11px] text-[#64748B]">Direct email</p>
+                  {/* Highlighted Copyable Email Box */}
+                  <div className="flex items-center justify-between gap-2.5 rounded-2xl bg-[#FCE7F3]/50 border border-[#FBCFE8]/85 px-3 py-2.5 mb-4">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <Mail className="w-4 h-4 text-[#64748B] shrink-0" />
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-[#1E293B] truncate">
+                          lizansarkar16@gmail.com
+                        </p>
+                        <p className="text-[11px] text-[#64748B]">Direct email</p>
+                      </div>
                     </div>
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="shrink-0 inline-flex items-center gap-1 rounded-full bg-white/95 hover:bg-white border border-[#FBCFE8] px-2.5 py-1 text-[11px] font-semibold text-[#1E293B] shadow-2xs transition-colors cursor-pointer"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="w-3 h-3 text-emerald-600" />
+                          <span className="text-emerald-700">Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <span aria-hidden="true">🌸</span>
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    className="shrink-0 inline-flex items-center gap-1 rounded-full bg-white/95 hover:bg-white border border-[#FBCFE8] px-2.5 py-1 text-[11px] font-semibold text-[#1E293B] shadow-2xs transition-colors cursor-pointer"
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="w-3 h-3 text-emerald-600" />
-                        <span className="text-emerald-700">Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <span aria-hidden="true">🌸</span>
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
-                </div>
 
-                <div className="space-y-3 text-xs sm:text-[13px]">
-                  <a
-                    href="https://wa.me/8801929562566"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-start gap-2.5 text-[#334155] hover:text-[#BE185D] transition-colors cursor-pointer"
-                  >
-                    <Phone className="w-4 h-4 text-[#64748B] mt-0.5 shrink-0" />
-                    <div>
-                      <p className="font-bold text-[#1E293B]">
-                        +880 1929 562566
-                      </p>
-                      <p className="text-[11px] text-[#64748B]">
-                        Bangladesh • WhatsApp
-                      </p>
-                    </div>
-                  </a>
+                  <div className="space-y-3 text-xs sm:text-[13px]">
+                    <a
+                      href="https://wa.me/8801929562566"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-start gap-2.5 text-[#334155] hover:text-[#BE185D] transition-colors cursor-pointer"
+                    >
+                      <Phone className="w-4 h-4 text-[#64748B] mt-0.5 shrink-0" />
+                      <div>
+                        <p className="font-bold text-[#1E293B]">
+                          +880 1929 562566
+                        </p>
+                        <p className="text-[11px] text-[#64748B]">
+                          Bangladesh • WhatsApp
+                        </p>
+                      </div>
+                    </a>
 
-                  <div className="flex items-start gap-2.5 text-[#334155]">
-                    <MapPin className="w-4 h-4 text-[#64748B] mt-0.5 shrink-0" />
-                    <div>
-                      <p className="font-bold text-[#1E293B]">Bangladesh</p>
-                      <p className="text-[11px] text-[#64748B]">
-                        (Remote / Worldwide)
-                      </p>
+                    <div className="flex items-start gap-2.5 text-[#334155]">
+                      <MapPin className="w-4 h-4 text-[#64748B] mt-0.5 shrink-0" />
+                      <div>
+                        <p className="font-bold text-[#1E293B]">Bangladesh</p>
+                        <p className="text-[11px] text-[#64748B]">
+                          (Remote / Worldwide)
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -278,6 +284,7 @@ export function ContactSection({
 
               {/* Card 2: Connect on Digital Gardens */}
               <div className="relative overflow-hidden rounded-[22px] bg-[#FFFDFD]/88 backdrop-blur-md border border-[#E8D5DC]/90 shadow-[0_14px_38px_rgba(30,41,59,0.06),0_4px_14px_rgba(244,114,182,0.08)] p-5">
+                <SakuraCardSprays spraySrc={cardSpraySrc} variant="subtle" />
                 <CardLineWatermark sizeClass="w-24 h-20" />
 
                 <h3 className="relative z-10 text-sm sm:text-[15px] font-bold text-[#1E293B] mb-3">
@@ -306,6 +313,7 @@ export function ContactSection({
 
               {/* Card 3: Japanese Zen Blessing */}
               <div className="relative overflow-hidden rounded-[22px] bg-[#FFFDFD]/88 backdrop-blur-md border border-[#E8D5DC]/90 shadow-[0_14px_38px_rgba(30,41,59,0.06),0_4px_14px_rgba(244,114,182,0.08)] p-5">
+                <SakuraCardSprays spraySrc={cardSpraySrc} variant="subtle" />
                 <CardLineWatermark sizeClass="w-24 h-20" />
                 <h3 className="relative z-10 text-sm font-bold text-[#1E293B] mb-1">
                   Japanese Zen Blessing
@@ -318,6 +326,7 @@ export function ContactSection({
 
             {/* Right Column (7 cols): Send a Message Form */}
             <div className="lg:col-span-7 relative overflow-hidden rounded-[24px] bg-[#FFFDFD]/88 backdrop-blur-md border border-[#E8D5DC]/90 shadow-[0_14px_38px_rgba(30,41,59,0.06),0_4px_14px_rgba(244,114,182,0.08)] p-6 sm:p-7">
+              <SakuraCardSprays spraySrc={cardSpraySrc} variant="subtle" />
               <CardLineWatermark sizeClass="w-36 h-28" />
 
               <h3 className="relative z-10 text-lg font-bold text-[#1E293B] mb-4 flex items-center gap-2">

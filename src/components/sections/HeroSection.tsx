@@ -7,10 +7,12 @@ import {
   SakuraBlossomGlyph,
   SakuraFallbackArt,
 } from "@/components/botanical/SakuraFallbackArt";
+import { SakuraCardSprays } from "@/components/ui/SakuraCardSprays";
 import { useZenAudio } from "@/components/audio/AudioProvider";
 
 interface HeroSectionProps {
   branchSrc: string | null;
+  cardSpraySrc?: string | null;
 }
 
 const STEER_STEPS = [
@@ -39,7 +41,10 @@ const STEER_STEPS = [
  * Flush top-right dual-layer realistic sakura branch passing gracefully behind
  * the floating navbar, Caveat display heading, glowing CTAs, and HOW I STEER AI strip.
  */
-export function HeroSection({ branchSrc }: HeroSectionProps) {
+export function HeroSection({
+  branchSrc,
+  cardSpraySrc = null,
+}: HeroSectionProps) {
   const [resumeOpen, setResumeOpen] = useState(false);
   const [branchFailed, setBranchFailed] = useState(false);
   const { playZenChime } = useZenAudio();
@@ -126,6 +131,8 @@ export function HeroSection({ branchSrc }: HeroSectionProps) {
       {/* Bottom Preview Strip: HOW I STEER AI */}
       <div className="relative z-20 mx-auto w-[92%] max-w-[1160px] mt-10 sm:mt-14">
         <div className="sakura-glass relative overflow-hidden p-5 sm:p-6">
+          <SakuraCardSprays spraySrc={cardSpraySrc} variant="subtle" />
+
           {/* Delicate line-art sakura blossom watermark top-right */}
           <svg
             aria-hidden="true"
