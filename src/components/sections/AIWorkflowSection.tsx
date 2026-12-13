@@ -49,14 +49,10 @@ function SakuraPetalAccent() {
       className="opacity-85"
     >
       <defs>
-        <linearGradient id="wfPetalGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#FCE7F3" />
-          <stop offset="100%" stopColor="#F9A8D4" />
-        </linearGradient>
       </defs>
       <path
         d="M15.8 3.6C12.2 3.3 7.3 6 5.2 10.2C3.8 13.1 4.8 16 7.4 16.4C10.9 16.9 14.9 13.2 16.3 8.8C16.9 6.7 16.8 4.4 15.8 3.6Z"
-        fill="url(#wfPetalGrad)"
+        fill="#ffffffff"
         stroke="#F472B6"
         strokeOpacity="0.45"
         strokeWidth="0.8"
@@ -85,10 +81,6 @@ export function AIWorkflowSection({ branchSrc }: AIWorkflowSectionProps) {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute right-0 top-10 w-[55%] h-[82%]"
-        style={{
-          background:
-            "radial-gradient(circle at 78% 44%, rgba(251,207,232,0.34) 0%, rgba(253,248,248,0) 68%)",
-        }}
       />
 
       {/* Lush 2-Layer Sakura Branch sweeping behind cards 03 & 04 */}
@@ -133,7 +125,7 @@ export function AIWorkflowSection({ branchSrc }: AIWorkflowSectionProps) {
             <div
               key={pillar.code}
               onMouseEnter={() => playZenChime(idx)}
-              className="group relative rounded-[22px] bg-white/70 backdrop-blur-md border border-[#FBCFE8]/80 shadow-[0_10px_32px_rgba(244,114,182,0.10)] p-6 min-h-[172px] flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1 hover:shadow-[0_14px_38px_rgba(244,114,182,0.18)] cursor-pointer"
+              className="group relative rounded-[22px] bg-white backdrop-blur-md border border-[#FBCFE8]/80 shadow-[0_10px_32px_rgba(244,114,182,0.10)] p-6 min-h-[172px] flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1 hover:shadow-[0_14px_38px_rgba(244,114,182,0.18)] cursor-pointer"
             >
               {/* Dotted rose connector stem + blossom bud between cards on desktop */}
               {idx < WORKFLOW_PILLARS.length - 1 && (
@@ -142,7 +134,7 @@ export function AIWorkflowSection({ branchSrc }: AIWorkflowSectionProps) {
                   className="hidden lg:flex items-center justify-center absolute top-1/2 -right-5 w-5 z-30 pointer-events-none"
                 >
                   <span className="w-full border-t-2 border-dotted border-[#C08497]/65" />
-                  <span className="absolute w-2.5 h-2.5 rounded-full bg-[#FCE7F3] border border-[#F472B6]/60" />
+                  <span className="absolute w-2.5 h-2.5 rounded-full border border-[#F472B6]/60" />
                 </div>
               )}
 

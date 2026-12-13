@@ -36,6 +36,7 @@ export function PortfolioShell({ assets }: PortfolioShellProps) {
         <ProjectsGrid
           topRightBranchSrc={assets["projects-right"]}
           bottomLeftBranchSrc={assets["projects-left"]}
+          cardSpraySrc={assets["card-corner-spray"]}
         />
         <SkillsSakuraTree treeSrc={assets["skills-tree"]} />
         <ContactSection branchSrc={assets["contact-branch"]} />
