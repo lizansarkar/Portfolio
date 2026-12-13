@@ -55,7 +55,7 @@ export function HeroSection({ branchSrc }: HeroSectionProps) {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col justify-between pt-24 sm:pt-28 pb-8 sm:pb-10"
+      className="relative min-h-screen flex flex-col justify-between pt-24 sm:pt-28 pb-8 sm:pb-10 overflow-hidden"
     >
       {/* Top-Right Dual-Layer Realistic Sakura Branch (flush top:0 right:0 behind navbar) */}
       <div

@@ -46,8 +46,8 @@ export function ProjectsGrid({
       id="projects"
       className="relative py-20 sm:py-28 scroll-mt-16"
     >
-      {/* 2-Layer Top-Right & Bottom-Left Sakura Branches flowing seamlessly across section borders */}
-      <div className="absolute -top-8 sm:-top-10 right-0 w-[62vw] sm:w-[42vw] lg:w-[36vw] max-w-[540px] aspect-[868/1279] pointer-events-none z-10 opacity-30 md:opacity-100">
+      {/* 2-Layer Top-Right & Bottom-Left Sakura Branches on clean Washi paper */}
+      <div className="absolute top-2 right-0 w-[68vw] sm:w-[46vw] lg:w-[42vw] max-w-[620px] aspect-[1279/1314] pointer-events-none z-10 opacity-30 md:opacity-100">
         <ParallaxBranch
           src={topRightBranchSrc}
           alt="Top right dual-layer sakura branch"
@@ -58,7 +58,7 @@ export function ProjectsGrid({
         />
       </div>
 
-      <div className="absolute bottom-2 sm:bottom-6 left-0 w-[64vw] sm:w-[42vw] lg:w-[36vw] max-w-[500px] aspect-[698/610] pointer-events-none z-10 opacity-30 md:opacity-100">
+      <div className="absolute bottom-2 left-0 w-[66vw] sm:w-[44vw] lg:w-[38vw] max-w-[540px] aspect-[975/752] pointer-events-none z-10 opacity-30 md:opacity-100">
         <ParallaxBranch
           src={bottomLeftBranchSrc}
           alt="Bottom left dual-layer sakura branch"

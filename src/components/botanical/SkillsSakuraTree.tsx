@@ -23,81 +23,86 @@ const SKILL_STAGES: SkillStage[] = [
   {
     stage: 1,
     badge: "01 • Frontend Architecture",
-    badgePos: { x: 20, y: 26 },
+    badgePos: { x: 24, y: 19 },
     skills: [
-      { label: "React 19", x: 13, y: 34 },
-      { label: "Next.js 15", x: 24, y: 34 },
-      { label: "TypeScript", x: 34, y: 39 },
-      { label: "Three.js / 3D Web", x: 15, y: 45 },
-      { label: "Tailwind CSS", x: 28, y: 47 },
-      { label: "Redux Toolkit", x: 14, y: 54 },
-      { label: "GSAP", x: 27, y: 55 },
-      { label: "Context API", x: 16, y: 63 },
-      { label: "Responsive Web", x: 28, y: 64 },
+      { label: "React 19", x: 14, y: 28 },
+      { label: "Next.js 15", x: 25, y: 28 },
+      { label: "TypeScript", x: 35, y: 31 },
+      { label: "Three.js / 3D Web", x: 14, y: 38 },
+      { label: "Tailwind CSS", x: 27, y: 38 },
+      { label: "Redux Toolkit", x: 15, y: 48 },
+      { label: "GSAP", x: 29, y: 46 },
+      { label: "Context API", x: 17, y: 57 },
+      { label: "Responsive Web", x: 34, y: 54 },
     ],
   },
   {
     stage: 2,
     badge: "02 • Backend & Database",
-    badgePos: { x: 42, y: 65 },
+    badgePos: { x: 34, y: 64 },
     skills: [
-      { label: "Node.js", x: 33, y: 72 },
-      { label: "MongoDB", x: 44, y: 74 },
-      { label: "Express.js", x: 34, y: 80 },
-      { label: "Mongoose", x: 46, y: 82 },
-      { label: "PostgreSQL", x: 37, y: 87 },
-      { label: "Prisma ORM", x: 48, y: 88 },
-      { label: "JWT Auth", x: 56, y: 78 },
-      { label: "NextAuth", x: 57, y: 85 },
+      { label: "Node.js", x: 27, y: 72 },
+      { label: "MongoDB", x: 39, y: 71 },
+      { label: "Express.js", x: 30, y: 80 },
+      { label: "Mongoose", x: 43, y: 79 },
+      { label: "PostgreSQL", x: 35, y: 87 },
+      { label: "Prisma ORM", x: 48, y: 86 },
+      { label: "JWT Auth", x: 55, y: 76 },
+      { label: "NextAuth", x: 58, y: 84 },
     ],
   },
   {
     stage: 3,
     badge: "03 • DevOps & Infrastructure",
-    badgePos: { x: 54, y: 37 },
+    badgePos: { x: 56, y: 46 },
     skills: [
-      { label: "Git & GitHub", x: 48, y: 46 },
-      { label: "Docker", x: 60, y: 46 },
-      { label: "Vercel", x: 50, y: 54 },
-      { label: "Cloudflare", x: 61, y: 54 },
-      { label: "Figma", x: 54, y: 61 },
-      { label: "Stripe API", x: 64, y: 62 },
-      { label: "Firebase", x: 68, y: 70 },
+      { label: "Git & GitHub", x: 48, y: 54 },
+      { label: "Docker", x: 60, y: 54 },
+      { label: "Vercel", x: 50, y: 62 },
+      { label: "Cloudflare", x: 61, y: 62 },
+      { label: "Figma", x: 52, y: 69 },
+      { label: "Stripe API", x: 63, y: 70 },
+      { label: "Firebase", x: 69, y: 77 },
     ],
   },
   {
     stage: 4,
     badge: "04 • AI & Agentic Tools (Velocity)",
-    badgePos: { x: 82, y: 24 },
+    badgePos: { x: 82, y: 29 },
     isVelocityStage: true,
     skills: [
-      { label: "Gemini 1.5", x: 86, y: 33 },
-      { label: "Claude 3.5", x: 75, y: 37 },
-      { label: "Cursor IDE", x: 87, y: 41 },
-      { label: "Agentic AI", x: 75, y: 46 },
-      { label: "Google Antigravity", x: 86, y: 49 },
-      { label: "Prompt Engineering", x: 84, y: 57 },
-      { label: "ChatGPT", x: 76, y: 62 },
+      { label: "Gemini 1.5", x: 85, y: 37 },
+      { label: "Claude 3.5", x: 74, y: 40 },
+      { label: "Cursor IDE", x: 87, y: 45 },
+      { label: "Agentic AI", x: 75, y: 48 },
+      { label: "Google Antigravity", x: 86, y: 53 },
+      { label: "Prompt Engineering", x: 83, y: 61 },
+      { label: "ChatGPT", x: 74, y: 65 },
     ],
   },
 ];
 
 interface SkillsSakuraTreeProps {
   treeSrc: string | null;
+  treeBgSrc?: string | null;
 }
 
 /**
- * Full-bleed Interactive Blooming Skills Tree anchored flush to the bottom-left
- * viewport edge with no category filter buttons. Desktop places the title cleanly in
- * the open upper-center sky and aligns pills along the dual-layer sakura boughs;
- * mobile & tablet present a clean vertical progression stem with zero overlap.
+ * Full-bleed Interactive Blooming Skills Tree rendered across separate 3D depth planes
+ * (out-of-focus bokeh background canopy + high-resolution layered foreground boughs & blooms)
+ * anchored seamlessly from the left edge with no category filter buttons.
  */
-export function SkillsSakuraTree({ treeSrc }: SkillsSakuraTreeProps) {
+export function SkillsSakuraTree({
+  treeSrc,
+  treeBgSrc = null,
+}: SkillsSakuraTreeProps) {
   const [imageFailed, setImageFailed] = useState(false);
+  const [bgFailed, setBgFailed] = useState(false);
   const [activeSkill, setActiveSkill] = useState<string | null>(null);
   const { playZenChime } = useZenAudio();
 
   const showImage = Boolean(treeSrc) && !imageFailed;
+  const showBgImage = Boolean(treeBgSrc) && !bgFailed;
 
   const HeaderContent = (
     <>
@@ -123,26 +128,41 @@ export function SkillsSakuraTree({ treeSrc }: SkillsSakuraTreeProps) {
   return (
     <section
       id="skills"
-      className="relative w-full pt-8 lg:pt-4 pb-8 lg:pb-2 scroll-mt-16"
+      className="relative w-full pt-8 lg:pt-6 pb-8 lg:pb-2 scroll-mt-16"
     >
       {/* Mobile & Tablet Header */}
       <div className="lg:hidden text-center w-[92%] max-w-2xl mx-auto mb-8">
         {HeaderContent}
       </div>
 
-      {/* Desktop Full-Bleed Sakura Tree Canvas (trunk curves cleanly from left viewport edge) */}
-      <div className="hidden lg:block relative w-full aspect-[2322/1393] select-none">
-        {/* Centered Header sitting inside the open upper-center sky */}
-        <div className="absolute top-[3.5%] left-[53%] -translate-x-1/2 z-30 w-[44%] text-center pointer-events-none">
+      {/* Desktop Full-Bleed Multi-Layer 3D Sakura Tree Canvas */}
+      <div className="hidden lg:block relative w-full aspect-[2880/1800] select-none">
+        {/* Centered Header sitting in the open upper-right sky bay */}
+        <div className="absolute top-[2.5%] left-[65%] -translate-x-1/2 z-30 w-[42%] text-center pointer-events-none">
           {HeaderContent}
         </div>
 
-        {/* Dual-Layer Full-Bleed Cherry Blossom Tree Artwork */}
-        <div className="absolute inset-0 pointer-events-none">
+        {/* Layer 1: Out-of-Focus Botanical Bokeh Depth Canopy */}
+        {showBgImage && treeBgSrc && (
+          <div className="absolute inset-0 z-0 pointer-events-none">
+            <Image
+              src={treeBgSrc}
+              alt=""
+              fill
+              quality={95}
+              sizes="100vw"
+              onError={() => setBgFailed(true)}
+              className="object-contain object-left-bottom"
+            />
+          </div>
+        )}
+
+        {/* Layers 2–4: High-Resolution Foreground 3D Tree, Macro Blossom Clusters & Focus Blooms */}
+        <div className="absolute inset-0 z-10 pointer-events-none">
           {showImage && treeSrc ? (
             <Image
               src={treeSrc}
-              alt="Full-bleed Japanese cherry blossom skills tree with layered blooming boughs"
+              alt="High-resolution multi-layered 3D Japanese cherry blossom skills tree"
               fill
               quality={95}
               sizes="100vw"
@@ -187,11 +207,10 @@ export function SkillsSakuraTree({ treeSrc }: SkillsSakuraTreeProps) {
                 top: `${stageGroup.badgePos.y}%`,
                 transform: "translate(-50%, -50%)",
               }}
-              className={`absolute z-20 whitespace-nowrap rounded-full px-4 py-1.5 text-xs xl:text-[13px] font-bold shadow-sm border ${
-                stageGroup.isVelocityStage
-                  ? "bg-[#FFF3EA]/95 border-[#F59E0B]/40 text-[#4C1D3D] shadow-[0_6px_22px_rgba(244,114,182,0.22)]"
-                  : "bg-[#F4EDE7]/95 border-[#DFD2C7] text-[#334155]"
-              }`}
+              className={`absolute z-20 whitespace-nowrap rounded-full px-4 py-1.5 text-xs xl:text-[13px] font-bold shadow-sm border ${stageGroup.isVelocityStage
+                ? "bg-[#FFF3EA]/95 border-[#F59E0B]/40 text-[#4C1D3D] shadow-[0_6px_22px_rgba(244,114,182,0.22)]"
+                : "bg-[#F4EDE7]/95 border-[#DFD2C7] text-[#334155]"
+                }`}
             >
               {stageGroup.badge}
             </div>
@@ -214,11 +233,10 @@ export function SkillsSakuraTree({ treeSrc }: SkillsSakuraTreeProps) {
                     top: `${skill.y}%`,
                     transform: "translate(-50%, -50%)",
                   }}
-                  className={`absolute z-20 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs xl:text-[13px] font-semibold transition-transform duration-150 hover:scale-[1.06] cursor-pointer ${
-                    isSelected
-                      ? "bg-[#FCE7F3] border border-[#EC4899] text-[#4C1D3D] shadow-[0_6px_22px_rgba(236,72,153,0.3)]"
-                      : "bg-white/92 border border-[#FBCFE8] text-[#1E293B] shadow-[0_5px_16px_rgba(244,114,182,0.16)] hover:bg-[#FFF5F7] hover:border-[#F472B6] hover:shadow-[0_8px_24px_rgba(244,114,182,0.28)]"
-                  }`}
+                  className={`absolute z-20 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs xl:text-[13px] font-semibold transition-transform duration-150 hover:scale-[1.06] cursor-pointer ${isSelected
+                    ? "bg-[#FCE7F3] border border-[#EC4899] text-[#4C1D3D] shadow-[0_6px_22px_rgba(236,72,153,0.3)]"
+                    : "bg-white/92 border border-[#FBCFE8] text-[#1E293B] shadow-[0_5px_16px_rgba(244,114,182,0.16)] hover:bg-[#FFF5F7] hover:border-[#F472B6] hover:shadow-[0_8px_24px_rgba(244,114,182,0.28)]"
+                    }`}
                 >
                   <span>{skill.label}</span>
                   <span aria-hidden="true" className="text-[11px]">
