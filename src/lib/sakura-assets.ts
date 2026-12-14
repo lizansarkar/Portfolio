@@ -21,7 +21,6 @@ export type SakuraAssetKey =
   | "nav-vine-mid-back"
   | "nav-vine-mid-left"
   | "nav-vine-mid-right"
-  | "sakura-drop-blossom"
   | "sakura-drop-petal";
 
 export type SakuraAssetMap = Record<SakuraAssetKey, string | null>;
@@ -46,7 +45,6 @@ const ASSET_KEYS: SakuraAssetKey[] = [
   "nav-vine-mid-back",
   "nav-vine-mid-left",
   "nav-vine-mid-right",
-  "sakura-drop-blossom",
   "sakura-drop-petal",
 ];
 

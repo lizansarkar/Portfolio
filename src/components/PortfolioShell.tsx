@@ -38,7 +38,6 @@ export function PortfolioShell({ assets }: PortfolioShellProps) {
       <main className="flex-1">
         <HeroSection
           branchSrc={assets["hero-branch"]}
-          dropBlossomSrc={assets["sakura-drop-blossom"]}
           dropPetalSrc={assets["sakura-drop-petal"]}
           cardSpraySrc={assets["card-corner-spray"]}
         />
