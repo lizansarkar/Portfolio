@@ -6,12 +6,42 @@ import {
   SakuraBlossomGlyph,
   SakuraFallbackArt,
 } from "@/components/botanical/SakuraFallbackArt";
+import {
+  SakuraPetalDropLayer,
+  type PetalDropOrigin,
+} from "@/components/botanical/SakuraPetalDropLayer";
 import { SakuraCardSprays } from "@/components/ui/SakuraCardSprays";
 
 interface AIWorkflowSectionProps {
   branchSrc: string | null;
+  dropPetalSrc?: string | null;
   cardSpraySrc?: string | null;
 }
+
+const WORKFLOW_DROP_ORIGINS: readonly PetalDropOrigin[] = [
+  {
+    left: "44%",
+    top: "54%",
+    sizeClass: "w-4 h-4 sm:w-5 sm:h-5",
+    arc: "left-a",
+    delay: "2.1s",
+  },
+  {
+    left: "74%",
+    top: "72%",
+    sizeClass: "w-4 h-4 sm:w-5 sm:h-5",
+    arc: "left-b",
+    delay: "6.8s",
+  },
+  {
+    left: "26%",
+    top: "82%",
+    sizeClass: "w-3.5 h-3.5 sm:w-4 sm:h-4",
+    arc: "left-c",
+    delay: "10.8s",
+    desktopOnly: true,
+  },
+];
 
 const WORKFLOW_PILLARS = [
   {
@@ -69,6 +99,7 @@ function SakuraPetalAccent() {
  */
 export function AIWorkflowSection({
   branchSrc,
+  dropPetalSrc = null,
   cardSpraySrc = null,
 }: AIWorkflowSectionProps) {
   const [branchFailed, setBranchFailed] = useState(false);
@@ -85,19 +116,28 @@ export function AIWorkflowSection({
         aria-hidden="true"
         className="pointer-events-none select-none absolute top-0 right-0 z-10 w-[86vw] sm:w-[62vw] lg:w-[48vw] max-w-[680px] aspect-[1341/1407] opacity-30 md:opacity-100"
       >
-        {showBranchImage && branchSrc ? (
-          <Image
-            src={branchSrc}
-            alt="Dual-layer flowering cherry blossom branch behind AI workflow"
-            fill
-            quality={95}
-            sizes="(max-width: 768px) 86vw, 48vw"
-            onError={() => setBranchFailed(true)}
-            className="object-contain object-right-top"
-          />
-        ) : (
-          <SakuraFallbackArt variant="workflow" />
-        )}
+        <div className="relative w-[calc(100%+10px)] h-[calc(100%+10px)] -mr-2.5 -mt-2 animate-breeze-right">
+          {showBranchImage && branchSrc ? (
+            <Image
+              src={branchSrc}
+              alt="Dual-layer flowering cherry blossom branch behind AI workflow"
+              fill
+              quality={95}
+              sizes="(max-width: 768px) 86vw, 48vw"
+              onError={() => setBranchFailed(true)}
+              className="object-contain object-right-top"
+            />
+          ) : (
+            <SakuraFallbackArt variant="workflow" />
+          )}
+
+          {showBranchImage && (
+            <SakuraPetalDropLayer
+              petalSrc={dropPetalSrc}
+              origins={WORKFLOW_DROP_ORIGINS}
+            />
+          )}
+        </div>
       </div>
 
       <div className="relative z-20 mx-auto w-[92%] max-w-[1160px]">

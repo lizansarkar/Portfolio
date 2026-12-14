@@ -4,13 +4,43 @@ import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import { Check, Mail, MapPin, Phone, Send, Sparkles } from "lucide-react";
 import { SakuraFallbackArt } from "@/components/botanical/SakuraFallbackArt";
+import {
+  SakuraPetalDropLayer,
+  type PetalDropOrigin,
+} from "@/components/botanical/SakuraPetalDropLayer";
 import { SakuraCardSprays } from "@/components/ui/SakuraCardSprays";
 
 interface ContactSectionProps {
   branchSrc: string | null;
   branchBgSrc?: string | null;
+  dropPetalSrc?: string | null;
   cardSpraySrc?: string | null;
 }
+
+const CONTACT_DROP_ORIGINS: readonly PetalDropOrigin[] = [
+  {
+    left: "44%",
+    top: "48%",
+    sizeClass: "w-4 h-4 sm:w-5 sm:h-5",
+    arc: "right-a",
+    delay: "1.9s",
+  },
+  {
+    left: "24%",
+    top: "78%",
+    sizeClass: "w-4 h-4 sm:w-5 sm:h-5",
+    arc: "right-b",
+    delay: "6.4s",
+  },
+  {
+    left: "70%",
+    top: "58%",
+    sizeClass: "w-3.5 h-3.5 sm:w-4 sm:h-4",
+    arc: "right-c",
+    delay: "10.6s",
+    desktopOnly: true,
+  },
+];
 
 const DIGITAL_GARDENS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/lizan-sarkar" },
@@ -67,6 +97,7 @@ function CardLineWatermark({ sizeClass = "w-28 h-24" }: { sizeClass?: string }) 
 export function ContactSection({
   branchSrc,
   branchBgSrc = null,
+  dropPetalSrc = null,
   cardSpraySrc = null,
 }: ContactSectionProps) {
   const [copied, setCopied] = useState(false);
@@ -143,15 +174,17 @@ export function ContactSection({
           aria-hidden="true"
           className="pointer-events-none select-none absolute top-0 left-0 z-10 w-[64vw] sm:w-[46vw] lg:w-[35vw] max-w-[505px] aspect-[781/1487] opacity-25 md:opacity-95 translate-x-2 translate-y-1"
         >
-          <Image
-            src={branchBgSrc}
-            alt=""
-            fill
-            quality={95}
-            sizes="(max-width: 768px) 64vw, 35vw"
-            onError={() => setBgFailed(true)}
-            className="object-contain object-left-top"
-          />
+          <div className="relative -ml-2 -mt-2 w-[calc(100%+8px)] h-[calc(100%+8px)] animate-tree-breeze-gentle">
+            <Image
+              src={branchBgSrc}
+              alt=""
+              fill
+              quality={95}
+              sizes="(max-width: 768px) 64vw, 35vw"
+              onError={() => setBgFailed(true)}
+              className="object-contain object-left-top"
+            />
+          </div>
         </div>
       )}
 
@@ -160,19 +193,28 @@ export function ContactSection({
         aria-hidden="true"
         className="pointer-events-none select-none absolute top-0 left-0 z-10 w-[62vw] sm:w-[44vw] lg:w-[34vw] max-w-[490px] aspect-[781/1487] opacity-30 md:opacity-100"
       >
-        {showFg && branchSrc ? (
-          <Image
-            src={branchSrc}
-            alt="3D layered weeping Japanese cherry blossom tree emerging from left edge"
-            fill
-            quality={95}
-            sizes="(max-width: 768px) 62vw, 34vw"
-            onError={() => setFgFailed(true)}
-            className="object-contain object-left-top"
-          />
-        ) : (
-          <SakuraFallbackArt variant="contact" />
-        )}
+        <div className="relative -ml-2.5 -mt-2 w-[calc(100%+10px)] h-[calc(100%+10px)] animate-breeze-left">
+          {showFg && branchSrc ? (
+            <Image
+              src={branchSrc}
+              alt="3D layered weeping Japanese cherry blossom tree emerging from left edge"
+              fill
+              quality={95}
+              sizes="(max-width: 768px) 62vw, 34vw"
+              onError={() => setFgFailed(true)}
+              className="object-contain object-left-top"
+            />
+          ) : (
+            <SakuraFallbackArt variant="contact" />
+          )}
+
+          {showFg && (
+            <SakuraPetalDropLayer
+              petalSrc={dropPetalSrc}
+              origins={CONTACT_DROP_ORIGINS}
+            />
+          )}
+        </div>
       </div>
 
       <div className="relative z-20 mx-auto w-[92%] max-w-[1160px]">

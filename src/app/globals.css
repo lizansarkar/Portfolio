@@ -152,6 +152,56 @@
   will-change: transform;
 }
 
+@keyframes breeze-left-edge {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(3px, 2px, 0) rotate(0.75deg);
+  }
+}
+
+@keyframes breeze-tree-gentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(2px, 1px, 0) rotate(0.32deg);
+  }
+}
+
+.animate-breeze-left {
+  animation: breeze-left-edge 9.2s ease-in-out infinite;
+  transform-origin: 0% 20%;
+  will-change: transform;
+}
+
+.animate-breeze-right {
+  animation: hero-branch-breeze 9.6s ease-in-out infinite;
+  transform-origin: 100% 20%;
+  will-change: transform;
+}
+
+.animate-breeze-bottom-left {
+  animation: breeze-left-edge 9.8s ease-in-out infinite;
+  transform-origin: 0% 100%;
+  will-change: transform;
+}
+
+.animate-breeze-bottom-right {
+  animation: hero-branch-breeze 10.2s ease-in-out infinite;
+  transform-origin: 100% 100%;
+  will-change: transform;
+}
+
+.animate-tree-breeze-gentle {
+  animation: breeze-tree-gentle 10.5s ease-in-out infinite;
+  transform-origin: 0% 100%;
+  will-change: transform;
+}
+
 @keyframes sakura-drop-arc-a {
   0% {
     opacity: 0;
@@ -255,6 +305,107 @@
   will-change: transform, opacity;
 }
 
+@keyframes sakura-drop-arc-r1 {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.8);
+  }
+  6% {
+    opacity: 0.96;
+    transform: translate3d(4px, 6px, 0) rotate(-10deg) scale(0.96);
+  }
+  26% {
+    opacity: 0.94;
+    transform: translate3d(32px, 66px, 0) rotate(-32deg) scale(0.95);
+  }
+  46% {
+    opacity: 0.88;
+    transform: translate3d(14px, 144px, 0) rotate(16deg) scale(0.91);
+  }
+  66% {
+    opacity: 0.52;
+    transform: translate3d(52px, 224px, 0) rotate(-26deg) scale(0.85);
+  }
+  76%,
+  100% {
+    opacity: 0;
+    transform: translate3d(42px, 275px, 0) rotate(-42deg) scale(0.78);
+  }
+}
+
+@keyframes sakura-drop-arc-r2 {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(12deg) scale(0.8);
+  }
+  7% {
+    opacity: 0.94;
+    transform: translate3d(6px, 8px, 0) rotate(22deg) scale(0.95);
+  }
+  28% {
+    opacity: 0.92;
+    transform: translate3d(44px, 54px, 0) rotate(-18deg) scale(0.94);
+  }
+  50% {
+    opacity: 0.84;
+    transform: translate3d(22px, 126px, 0) rotate(26deg) scale(0.89);
+  }
+  68% {
+    opacity: 0.44;
+    transform: translate3d(68px, 194px, 0) rotate(-22deg) scale(0.83);
+  }
+  77%,
+  100% {
+    opacity: 0;
+    transform: translate3d(78px, 236px, 0) rotate(-36deg) scale(0.76);
+  }
+}
+
+@keyframes sakura-drop-arc-r3 {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-10deg) scale(0.82);
+  }
+  6% {
+    opacity: 0.9;
+    transform: translate3d(4px, 10px, 0) rotate(-24deg) scale(0.95);
+  }
+  28% {
+    opacity: 0.88;
+    transform: translate3d(28px, 78px, 0) rotate(14deg) scale(0.92);
+  }
+  52% {
+    opacity: 0.8;
+    transform: translate3d(62px, 168px, 0) rotate(-30deg) scale(0.87);
+  }
+  68% {
+    opacity: 0.42;
+    transform: translate3d(38px, 240px, 0) rotate(10deg) scale(0.82);
+  }
+  76%,
+  100% {
+    opacity: 0;
+    transform: translate3d(54px, 290px, 0) rotate(-16deg) scale(0.75);
+  }
+}
+
+.animate-sakura-drop-r1 {
+  animation: sakura-drop-arc-r1 12.2s linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-sakura-drop-r2 {
+  animation: sakura-drop-arc-r2 13.2s linear infinite;
+  animation-fill-mode: backwards;
+  will-change: transform, opacity;
+}
+
+.animate-sakura-drop-r3 {
+  animation: sakura-drop-arc-r3 14.2s linear infinite;
+  animation-fill-mode: backwards;
+  will-change: transform, opacity;
+}
+
 /* Respect accessibility reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
   .animate-blossom-breathe,
@@ -263,9 +414,17 @@
   .animate-vine-bloom,
   .animate-zen-bar,
   .animate-hero-breeze,
+  .animate-breeze-left,
+  .animate-breeze-right,
+  .animate-breeze-bottom-left,
+  .animate-breeze-bottom-right,
+  .animate-tree-breeze-gentle,
   .animate-sakura-drop-a,
   .animate-sakura-drop-b,
-  .animate-sakura-drop-c {
+  .animate-sakura-drop-c,
+  .animate-sakura-drop-r1,
+  .animate-sakura-drop-r2,
+  .animate-sakura-drop-r3 {
     animation: none !important;
   }
 

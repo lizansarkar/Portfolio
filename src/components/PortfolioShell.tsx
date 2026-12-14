@@ -41,23 +41,30 @@ export function PortfolioShell({ assets }: PortfolioShellProps) {
           dropPetalSrc={assets["sakura-drop-petal"]}
           cardSpraySrc={assets["card-corner-spray"]}
         />
-        <StorySection branchSrc={assets["story-branch"]} />
+        <StorySection
+          branchSrc={assets["story-branch"]}
+          dropPetalSrc={assets["sakura-drop-petal"]}
+        />
         <AIWorkflowSection
           branchSrc={assets["workflow-branch"]}
+          dropPetalSrc={assets["sakura-drop-petal"]}
           cardSpraySrc={assets["card-corner-spray"]}
         />
         <ProjectsGrid
           topRightBranchSrc={assets["projects-right"]}
           bottomLeftBranchSrc={assets["projects-left"]}
+          dropPetalSrc={assets["sakura-drop-petal"]}
           cardSpraySrc={assets["card-corner-spray"]}
         />
         <SkillsSakuraTree
           treeSrc={assets["skills-tree"]}
           treeBgSrc={assets["skills-tree-bg"]}
+          dropPetalSrc={assets["sakura-drop-petal"]}
         />
         <ContactSection
           branchSrc={assets["contact-branch"]}
           branchBgSrc={assets["contact-branch-bg"]}
+          dropPetalSrc={assets["sakura-drop-petal"]}
           cardSpraySrc={assets["card-corner-spray"]}
         />
       </main>

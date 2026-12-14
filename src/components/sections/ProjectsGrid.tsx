@@ -9,6 +9,7 @@ import {
 } from "@/data/projects";
 import { ProjectPreviewArtwork } from "@/components/sections/ProjectPreviewArtwork";
 import { ParallaxBranch } from "@/components/botanical/ParallaxBranch";
+import { type PetalDropOrigin } from "@/components/botanical/SakuraPetalDropLayer";
 import { SakuraCardSprays } from "@/components/ui/SakuraCardSprays";
 import { GitHubIcon } from "@/components/ui/SocialIcons";
 
@@ -20,8 +21,45 @@ const ProjectAIModal = dynamic(
 interface ProjectsGridProps {
   topRightBranchSrc?: string | null;
   bottomLeftBranchSrc?: string | null;
+  dropPetalSrc?: string | null;
   cardSpraySrc?: string | null;
 }
+
+const PROJECTS_TOP_RIGHT_DROPS: readonly PetalDropOrigin[] = [
+  {
+    left: "54%",
+    top: "48%",
+    sizeClass: "w-4 h-4 sm:w-5 sm:h-5",
+    arc: "left-a",
+    delay: "1.6s",
+  },
+  {
+    left: "60%",
+    top: "76%",
+    sizeClass: "w-3.5 h-3.5 sm:w-4 sm:h-4",
+    arc: "left-b",
+    delay: "6.5s",
+    desktopOnly: true,
+  },
+];
+
+const PROJECTS_BOTTOM_LEFT_DROPS: readonly PetalDropOrigin[] = [
+  {
+    left: "34%",
+    top: "56%",
+    sizeClass: "w-4 h-4 sm:w-5 sm:h-5",
+    arc: "right-a",
+    delay: "3.4s",
+  },
+  {
+    left: "68%",
+    top: "72%",
+    sizeClass: "w-3.5 h-3.5 sm:w-4 sm:h-4",
+    arc: "right-c",
+    delay: "8.9s",
+    desktopOnly: true,
+  },
+];
 
 /**
  * Featured Projects & AI Case Studies 6-card grid matching the mockup 1:1 with
@@ -31,6 +69,7 @@ interface ProjectsGridProps {
 export function ProjectsGrid({
   topRightBranchSrc = null,
   bottomLeftBranchSrc = null,
+  dropPetalSrc = null,
   cardSpraySrc = null,
 }: ProjectsGridProps) {
   const [selectedProject, setSelectedProject] =
@@ -48,6 +87,8 @@ export function ProjectsGrid({
           alt="Top right dual-layer sakura branch"
           variant="workflow"
           anchor="top-right"
+          petalSrc={dropPetalSrc}
+          dropOrigins={PROJECTS_TOP_RIGHT_DROPS}
           className="h-full w-full"
           imageClassName="object-contain object-right-top"
         />
@@ -59,6 +100,8 @@ export function ProjectsGrid({
           alt="Bottom left dual-layer sakura branch"
           variant="story"
           anchor="left"
+          petalSrc={dropPetalSrc}
+          dropOrigins={PROJECTS_BOTTOM_LEFT_DROPS}
           className="h-full w-full"
           imageClassName="object-contain object-left-bottom"
         />

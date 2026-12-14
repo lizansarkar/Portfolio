@@ -1,11 +1,31 @@
 "use client";
 
 import { ParallaxBranch } from "@/components/botanical/ParallaxBranch";
+import { type PetalDropOrigin } from "@/components/botanical/SakuraPetalDropLayer";
 import { SakuraBlossomGlyph } from "@/components/botanical/SakuraFallbackArt";
 
 interface StorySectionProps {
   branchSrc: string | null;
+  dropPetalSrc?: string | null;
 }
+
+const STORY_DROP_ORIGINS: readonly PetalDropOrigin[] = [
+  {
+    left: "24%",
+    top: "62%",
+    sizeClass: "w-4 h-4 sm:w-5 sm:h-5",
+    arc: "right-a",
+    delay: "1.2s",
+  },
+  {
+    left: "56%",
+    top: "68%",
+    sizeClass: "w-3.5 h-3.5 sm:w-4 sm:h-4",
+    arc: "right-b",
+    delay: "6.4s",
+    desktopOnly: true,
+  },
+];
 
 const STORY_PILLS = [
   "Full-Stack Engineer",
@@ -33,7 +53,10 @@ const MILESTONES = [
  * Story section combining a top-left drifting sakura branch with a 2-column
  * philosophy narrative and sakura-dot experience timeline.
  */
-export function StorySection({ branchSrc }: StorySectionProps) {
+export function StorySection({
+  branchSrc,
+  dropPetalSrc = null,
+}: StorySectionProps) {
   return (
     <section
       id="story"
@@ -47,6 +70,8 @@ export function StorySection({ branchSrc }: StorySectionProps) {
           variant="story"
           anchor="top-left"
           parallaxOffset={34}
+          petalSrc={dropPetalSrc}
+          dropOrigins={STORY_DROP_ORIGINS}
           className="h-full w-full"
           imageClassName="object-left-top"
         />

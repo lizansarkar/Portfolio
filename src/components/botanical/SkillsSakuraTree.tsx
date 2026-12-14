@@ -2,6 +2,10 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import {
+  SakuraPetalDropLayer,
+  type PetalDropOrigin,
+} from "@/components/botanical/SakuraPetalDropLayer";
 import { SakuraBlossomGlyph } from "@/components/botanical/SakuraFallbackArt";
 
 interface SkillNode {
@@ -84,16 +88,42 @@ const SKILL_STAGES: SkillStage[] = [
 interface SkillsSakuraTreeProps {
   treeSrc: string | null;
   treeBgSrc?: string | null;
+  dropPetalSrc?: string | null;
 }
+
+const SKILLS_TREE_DROPS: readonly PetalDropOrigin[] = [
+  {
+    left: "23%",
+    top: "36%",
+    sizeClass: "w-4 h-4 sm:w-5 sm:h-5",
+    arc: "right-a",
+    delay: "1.5s",
+  },
+  {
+    left: "52%",
+    top: "78%",
+    sizeClass: "w-4 h-4",
+    arc: "right-b",
+    delay: "5.8s",
+  },
+  {
+    left: "81%",
+    top: "46%",
+    sizeClass: "w-4 h-4 sm:w-5 sm:h-5",
+    arc: "left-a",
+    delay: "9.4s",
+  },
+];
 
 /**
  * Full-bleed Interactive Blooming Skills Tree rendered across separate 3D depth planes
  * (out-of-focus bokeh background canopy + high-resolution layered foreground boughs & blooms)
- * anchored seamlessly from the left edge with no category filter buttons.
+ * anchored seamlessly from the left edge with gentle breeze sway and falling petals.
  */
 export function SkillsSakuraTree({
   treeSrc,
   treeBgSrc = null,
+  dropPetalSrc = null,
 }: SkillsSakuraTreeProps) {
   const [imageFailed, setImageFailed] = useState(false);
   const [bgFailed, setBgFailed] = useState(false);
@@ -155,8 +185,8 @@ export function SkillsSakuraTree({
           </div>
         )}
 
-        {/* Layers 2–4: High-Resolution Foreground 3D Tree, Macro Blossom Clusters & Focus Blooms */}
-        <div className="absolute inset-0 z-10 pointer-events-none">
+        {/* Layers 2–4: High-Resolution Foreground 3D Tree swaying gently with falling petals */}
+        <div className="absolute -left-2 -bottom-2 right-0 top-0 z-10 pointer-events-none animate-tree-breeze-gentle">
           {showImage && treeSrc ? (
             <Image
               src={treeSrc}
@@ -195,6 +225,15 @@ export function SkillsSakuraTree({
             </svg>
           )}
         </div>
+
+        {/* Occasional petals floating strictly behind z-20 skill pills so pills remain razor-sharp */}
+        {showImage && (
+          <SakuraPetalDropLayer
+            petalSrc={dropPetalSrc}
+            origins={SKILLS_TREE_DROPS}
+            zIndexClass="z-[15]"
+          />
+        )}
 
         {/* Stage Badges & Skill Blossom Pills */}
         {SKILL_STAGES.map((stageGroup) => (
