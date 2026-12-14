@@ -30,7 +30,8 @@ export function PortfolioShell({ assets }: PortfolioShellProps) {
       <Navbar
         vineLeftSrc={assets["nav-vine-left"]}
         vineRightSrc={assets["nav-vine-right"]}
-        vineMidFrontSrc={assets["nav-vine-mid-front"]}
+        vineMidLeftSrc={assets["nav-vine-mid-left"]}
+        vineMidRightSrc={assets["nav-vine-mid-right"]}
         vineMidBackSrc={assets["nav-vine-mid-back"]}
       />
 

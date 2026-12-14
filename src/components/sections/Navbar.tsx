@@ -18,19 +18,22 @@ const NAV_ITEMS = [
 interface NavbarProps {
   vineLeftSrc?: string | null;
   vineRightSrc?: string | null;
-  vineMidFrontSrc?: string | null;
+  vineMidLeftSrc?: string | null;
+  vineMidRightSrc?: string | null;
   vineMidBackSrc?: string | null;
 }
 
 /**
  * Floating centered frosted glassmorphism navbar wrapped in physical 3D-layered
  * climbing cherry blossom vines (passing both behind the blurred glass pill at z-0
- * and coiling over the glass edges at z-20) animated gently with GSAP.
+ * and coiling over open glass bays without obstructing navigation links) animated
+ * smoothly with GSAP.
  */
 export function Navbar({
   vineLeftSrc = null,
   vineRightSrc = null,
-  vineMidFrontSrc = null,
+  vineMidLeftSrc = null,
+  vineMidRightSrc = null,
   vineMidBackSrc = null,
 }: NavbarProps) {
   const [activeId, setActiveId] = useState<string>("");
@@ -41,7 +44,8 @@ export function Navbar({
   const headerRef = useRef<HTMLElement | null>(null);
   const leftCoilRef = useRef<HTMLDivElement | null>(null);
   const rightCoilRef = useRef<HTMLDivElement | null>(null);
-  const midFrontRef = useRef<HTMLDivElement | null>(null);
+  const midLeftRef = useRef<HTMLDivElement | null>(null);
+  const midRightRef = useRef<HTMLDivElement | null>(null);
   const midBackRef = useRef<HTMLDivElement | null>(null);
   const clickLockUntilRef = useRef<number>(0);
 
@@ -164,19 +168,20 @@ export function Navbar({
         });
       }
 
-      if (midFrontRef.current) {
+      for (const bayEl of [midLeftRef.current, midRightRef.current]) {
+        if (!bayEl) continue;
         gsap.fromTo(
-          midFrontRef.current,
-          { opacity: 0, scaleX: 0.9 },
+          bayEl,
+          { opacity: 0, scale: 0.92 },
           {
             opacity: 1,
-            scaleX: 1,
-            duration: 1.2,
+            scale: 1,
+            duration: 1.15,
             delay: 0.15,
             ease: "power2.out",
           }
         );
-        gsap.to(midFrontRef.current, {
+        gsap.to(bayEl, {
           y: 1.2,
           scaleY: 1.02,
           duration: 5.2,
@@ -249,10 +254,10 @@ export function Navbar({
           </div>
         )}
 
-        {/* Layer 1: Deeply Frosted Sakura Glass Pill */}
+        {/* Layer 1: Deeply Frosted Sakura Glass Pill with balanced 3-column desktop grid */}
         <nav
           aria-label="Primary navigation"
-          className="relative z-10 w-full flex items-center justify-between rounded-full bg-white/58 backdrop-blur-2xl backdrop-saturate-150 border border-[#FBCFE8]/85 shadow-[0_12px_36px_rgba(244,114,182,0.12),inset_0_1px_1.5px_rgba(255,255,255,0.92)] px-4 sm:px-6 py-2.5 min-h-[56px]"
+          className="relative z-10 w-full flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] rounded-full bg-white/58 backdrop-blur-2xl backdrop-saturate-150 border border-[#FBCFE8]/85 shadow-[0_12px_36px_rgba(244,114,182,0.12),inset_0_1px_1.5px_rgba(255,255,255,0.92)] px-4 sm:px-6 py-2.5 min-h-[56px]"
         >
           {/* Brand Profile Identity */}
           <a
@@ -263,7 +268,7 @@ export function Navbar({
             }}
             aria-label="Lotifur Rahman (Lizan) — Home"
             title="Lotifur Rahman (Lizan)"
-            className="relative z-10 flex items-center rounded-full p-0.5 ring-2 ring-[#FBCFE8] bg-white shadow-[0_4px_14px_rgba(244,114,182,0.2)] transition-transform duration-200 hover:scale-105 cursor-pointer"
+            className="relative z-10 md:justify-self-start flex items-center rounded-full p-0.5 ring-2 ring-[#FBCFE8] bg-white shadow-[0_4px_14px_rgba(244,114,182,0.2)] transition-transform duration-200 hover:scale-105 cursor-pointer"
           >
             <Image
               src="/profile/lizan-avatar.avif"
@@ -277,8 +282,8 @@ export function Navbar({
             <span className="sr-only">Lotifur Rahman (Lizan)</span>
           </a>
 
-          {/* Desktop Navigation Links matching active sakura pill mockup 1:1 */}
-          <ul className="relative z-10 hidden md:flex items-center gap-1 lg:gap-3">
+          {/* Desktop Navigation Links mathematically centered inside empty mid glass zone */}
+          <ul className="relative z-10 hidden md:flex md:justify-self-center items-center gap-1 lg:gap-3">
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
               return (
@@ -319,7 +324,7 @@ export function Navbar({
           </ul>
 
           {/* Right Controls: Zen Audio Toggle + Double-Rimmed Frosted Hire Me Pill */}
-          <div className="relative z-10 flex items-center gap-2.5">
+          <div className="relative z-10 md:justify-self-end flex items-center gap-2.5">
             <button
               type="button"
               onClick={toggleAudio}
@@ -391,12 +396,12 @@ export function Navbar({
           </div>
         </nav>
 
-        {/* Layer 2: Front Physical Coiling Vine Sleeves Wrapping Over Glass Pill Edges */}
+        {/* Layer 2: Front Physical Coiling Vine Sleeves Strictly in Open Glass Bays */}
         {vineLeftSrc && !failedAssets.left && (
           <div
             ref={leftCoilRef}
             aria-hidden="true"
-            className="pointer-events-none select-none absolute z-20 -left-5 sm:-left-7 -top-[11px] sm:-top-[18px] w-[146px] sm:w-[228px] h-[76px] sm:h-[92px]"
+            className="pointer-events-none select-none absolute z-20 -left-5 sm:-left-7 -top-[11px] sm:-top-[16px] w-[136px] sm:w-[168px] xl:w-[216px] h-[74px] sm:h-[88px]"
           >
             <Image
               src={vineLeftSrc}
@@ -404,27 +409,46 @@ export function Navbar({
               fill
               priority
               quality={95}
-              sizes="(max-width: 640px) 146px, 228px"
+              sizes="(max-width: 640px) 136px, 216px"
               onError={() => markFailed("left")}
               className="object-contain object-left"
             />
           </div>
         )}
 
-        {vineMidFrontSrc && !failedAssets.midFront && (
+        {vineMidLeftSrc && !failedAssets.midLeft && (
           <div
-            ref={midFrontRef}
+            ref={midLeftRef}
             aria-hidden="true"
-            className="pointer-events-none select-none hidden xl:block absolute z-20 left-[19%] right-[13%] -top-2.5 h-[78px]"
+            className="pointer-events-none select-none hidden xl:block absolute z-20 left-[11%] w-[138px] -top-2 h-[74px]"
           >
             <Image
-              src={vineMidFrontSrc}
+              src={vineMidLeftSrc}
               alt=""
               fill
               priority
               quality={95}
-              sizes="780px"
-              onError={() => markFailed("midFront")}
+              sizes="138px"
+              onError={() => markFailed("midLeft")}
+              className="object-contain"
+            />
+          </div>
+        )}
+
+        {vineMidRightSrc && !failedAssets.midRight && (
+          <div
+            ref={midRightRef}
+            aria-hidden="true"
+            className="pointer-events-none select-none hidden xl:block absolute z-20 right-[18%] w-[132px] -top-2 h-[74px]"
+          >
+            <Image
+              src={vineMidRightSrc}
+              alt=""
+              fill
+              priority
+              quality={95}
+              sizes="132px"
+              onError={() => markFailed("midRight")}
               className="object-contain"
             />
           </div>
@@ -434,7 +458,7 @@ export function Navbar({
           <div
             ref={rightCoilRef}
             aria-hidden="true"
-            className="pointer-events-none select-none absolute z-20 -right-5 sm:-right-7 -top-[12px] sm:-top-[20px] w-[138px] sm:w-[202px] h-[80px] sm:h-[96px]"
+            className="pointer-events-none select-none absolute z-20 -right-5 sm:-right-7 -top-[12px] sm:-top-[18px] w-[136px] sm:w-[168px] xl:w-[198px] h-[78px] sm:h-[92px]"
           >
             <Image
               src={vineRightSrc}
@@ -442,7 +466,7 @@ export function Navbar({
               fill
               priority
               quality={95}
-              sizes="(max-width: 640px) 138px, 202px"
+              sizes="(max-width: 640px) 136px, 198px"
               onError={() => markFailed("right")}
               className="object-contain object-right"
             />

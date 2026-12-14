@@ -18,7 +18,9 @@ export type SakuraAssetKey =
   | "nav-vine-left"
   | "nav-vine-right"
   | "nav-vine-mid-front"
-  | "nav-vine-mid-back";
+  | "nav-vine-mid-back"
+  | "nav-vine-mid-left"
+  | "nav-vine-mid-right";
 
 export type SakuraAssetMap = Record<SakuraAssetKey, string | null>;
 
@@ -40,6 +42,8 @@ const ASSET_KEYS: SakuraAssetKey[] = [
   "nav-vine-right",
   "nav-vine-mid-front",
   "nav-vine-mid-back",
+  "nav-vine-mid-left",
+  "nav-vine-mid-right",
 ];
 
 const SUPPORTED_EXTENSIONS = [".avif", ".webp", ".png"] as const;
