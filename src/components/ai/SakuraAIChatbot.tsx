@@ -6,7 +6,6 @@ import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
 import { AnimatePresence, motion } from "motion/react";
 import { Send, X } from "lucide-react";
-import { HankoSeal } from "@/components/ui/HankoSeal";
 import { SakuraBlossomGlyph } from "@/components/botanical/SakuraFallbackArt";
 import { QUICK_PROMPT_ANSWERS } from "@/data/portfolio-context";
 
@@ -26,7 +25,7 @@ const INITIAL_ASSISTANT_MESSAGE: UIMessage = {
   parts: [
     {
       type: "text",
-      text: "Konnichiwa! I'm Lizan's AI Career Assistant. Ask me about his 5x–10x AI workflow, ViewRoom 360°, full-stack skills, or how to hire him.",
+      text: "Hi! I'm Lizan's AI Career Assistant. Ask me about his 5x–10x AI workflow, ViewRoom 360°, full-stack skills, or how to hire him.",
     },
   ],
 };
@@ -42,12 +41,13 @@ export default function SakuraAIChatbot({ blossomSrc }: SakuraAIChatbotProps) {
   const [blossomFailed, setBlossomFailed] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
 
-  const { messages, setMessages, sendMessage, status } = useChat({
-    messages: [INITIAL_ASSISTANT_MESSAGE],
-    transport: new DefaultChatTransport({
-      api: "/api/chat",
-    }),
-  });
+  const { messages, setMessages, sendMessage, status, error, clearError } =
+    useChat({
+      messages: [INITIAL_ASSISTANT_MESSAGE],
+      transport: new DefaultChatTransport({
+        api: "/api/chat",
+      }),
+    });
 
   const isBusy = status === "submitted" || status === "streaming";
 
@@ -96,6 +96,7 @@ export default function SakuraAIChatbot({ blossomSrc }: SakuraAIChatbotProps) {
     event.preventDefault();
     const trimmed = input.trim();
     if (!trimmed || isBusy) return;
+    clearError();
     void sendMessage({ text: trimmed });
     setInput("");
   };
@@ -129,7 +130,14 @@ export default function SakuraAIChatbot({ blossomSrc }: SakuraAIChatbotProps) {
             <div className="relative z-10 flex items-center justify-between px-4 py-3 border-b border-[#FBCFE8]/75 bg-white/55">
               <div className="flex items-center gap-2.5">
                 <div className="relative">
-                  <HankoSeal size={30} />
+                  <Image
+                    src="/profile/lizan-avatar.avif"
+                    alt="Lotifur Rahman (Lizan)"
+                    width={32}
+                    height={32}
+                    quality={95}
+                    className="w-8 h-8 rounded-full object-cover ring-1 ring-[#FBCFE8]"
+                  />
                   <span
                     aria-label="Online"
                     className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white"
@@ -195,6 +203,22 @@ export default function SakuraAIChatbot({ blossomSrc }: SakuraAIChatbotProps) {
                   </div>
                 </div>
               )}
+
+              {error && (
+                <div className="rounded-2xl bg-rose-50/95 border border-rose-200 px-3.5 py-2 text-xs text-rose-800 flex items-center justify-between gap-2">
+                  <span>
+                    Unable to reach Gemini right now. Try a quick pill below or
+                    email lizansarkar16@gmail.com.
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => clearError()}
+                    className="shrink-0 font-semibold underline cursor-pointer"
+                  >
+                    Dismiss
+                  </button>
+                </div>
+              )}
             </div>
 
             {/* Quick-Prompt Zero-Latency Pills */}
@@ -222,6 +246,7 @@ export default function SakuraAIChatbot({ blossomSrc }: SakuraAIChatbotProps) {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   disabled={isBusy}
+                  maxLength={600}
                   placeholder="Ask Lizan's AI..."
                   aria-label="Ask Lizan's AI"
                   className="flex-1 bg-transparent text-xs sm:text-sm text-[#1E293B] placeholder:text-[#94A3B8] focus:outline-none"

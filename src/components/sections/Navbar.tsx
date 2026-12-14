@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { Menu, Volume2, VolumeX, X } from "lucide-react";
-import { HankoSeal } from "@/components/ui/HankoSeal";
 import { useZenAudio } from "@/components/audio/AudioProvider";
 import { SakuraBlossomGlyph } from "@/components/botanical/SakuraFallbackArt";
 
@@ -255,22 +254,27 @@ export function Navbar({
           aria-label="Primary navigation"
           className="relative z-10 w-full flex items-center justify-between rounded-full bg-white/58 backdrop-blur-2xl backdrop-saturate-150 border border-[#FBCFE8]/85 shadow-[0_12px_36px_rgba(244,114,182,0.12),inset_0_1px_1.5px_rgba(255,255,255,0.92)] px-4 sm:px-6 py-2.5 min-h-[56px]"
         >
-          {/* Brand Identity */}
+          {/* Brand Profile Identity */}
           <a
             href="#hero"
             onClick={(e) => {
               e.preventDefault();
               scrollToSection("hero");
             }}
-            className="relative z-10 flex items-center gap-2.5 group cursor-pointer"
+            aria-label="Lotifur Rahman (Lizan) — Home"
+            title="Lotifur Rahman (Lizan)"
+            className="relative z-10 flex items-center rounded-full p-0.5 ring-2 ring-[#FBCFE8] bg-white shadow-[0_4px_14px_rgba(244,114,182,0.2)] transition-transform duration-200 hover:scale-105 cursor-pointer"
           >
-            <HankoSeal
-              size={34}
-              className="transition-transform duration-200 group-hover:scale-105"
+            <Image
+              src="/profile/lizan-avatar.avif"
+              alt="Lotifur Rahman (Lizan)"
+              width={40}
+              height={40}
+              priority
+              quality={95}
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover"
             />
-            <span className="font-semibold text-[15px] sm:text-base text-[#1E293B] tracking-tight">
-              Lotifur Rahman
-            </span>
+            <span className="sr-only">Lotifur Rahman (Lizan)</span>
           </a>
 
           {/* Desktop Navigation Links matching active sakura pill mockup 1:1 */}
@@ -366,8 +370,8 @@ export function Navbar({
               className="hidden sm:inline-flex items-center gap-1.5 px-4 sm:px-5 py-1.5 rounded-full text-sm font-semibold text-[#1E293B] bg-gradient-to-b from-[#FFF9FB] via-[#FCE7F3] to-[#F9A8D4]/70 border border-[#F472B6]/45 ring-1 ring-[#FBCFE8]/70 ring-offset-2 ring-offset-white/65 shadow-[0_6px_18px_rgba(244,114,182,0.22),inset_0_1px_1px_rgba(255,255,255,0.95)] transition-transform duration-200 hover:scale-[1.03] hover:shadow-[0_8px_24px_rgba(244,114,182,0.34)] cursor-pointer"
             >
               <span>Hire Me</span>
-              <span aria-hidden="true" className="text-[#BE185D]">
-                →
+              <span aria-hidden="true" className="inline-flex items-center">
+                <SakuraBlossomGlyph size={16} />
               </span>
             </a>
 
@@ -482,7 +486,9 @@ export function Navbar({
                 className="flex items-center justify-center gap-1.5 w-full sakura-cta py-2.5 rounded-full text-sm font-semibold cursor-pointer"
               >
                 <span>Hire Me</span>
-                <span aria-hidden="true">→</span>
+                <span aria-hidden="true" className="inline-flex items-center">
+                  <SakuraBlossomGlyph size={16} />
+                </span>
               </a>
             </li>
           </ul>

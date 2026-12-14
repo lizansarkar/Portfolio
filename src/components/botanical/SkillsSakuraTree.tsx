@@ -118,7 +118,7 @@ export function SkillsSakuraTree({
 
       <p className="text-xs sm:text-sm xl:text-[15px] text-[#64748B] max-w-xl mx-auto leading-relaxed">
         Skills blooming naturally from my engineering tree — each blossom
-        representing a technology I steer • 技術の開花
+        representing a technology I steer
       </p>
     </>
   );

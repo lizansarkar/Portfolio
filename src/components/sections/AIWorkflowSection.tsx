@@ -112,7 +112,7 @@ export function AIWorkflowSection({
           </h2>
           <p className="text-sm sm:text-[15px] text-[#475569] max-w-xl mx-auto leading-relaxed">
             Directing AI tools to solve real engineering problems 5x–10x faster
-            • <span className="block mt-0.5">AIを導く思考プロセス</span>
+            • <span className="block mt-0.5">AI-Directed Engineering Workflow</span>
           </p>
         </div>
 

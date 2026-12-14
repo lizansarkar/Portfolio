@@ -16,16 +16,16 @@ const STORY_PILLS = [
 
 const MILESTONES = [
   {
-    title: "2026 • Front-End & Full-Stack Software Engineer Intern",
-    desc: "Modular React/Next.js UI architectures, interactive AI widgets, and RESTful integrations.",
+    title: "April 2026 – June 2026 • Front-End Developer — Omnimate",
+    desc: "Built responsive React/Next.js interfaces, integrated RESTful APIs, optimized rendering performance, and delivered clean TypeScript state architecture.",
   },
   {
-    title: "2025–2026 • Full-Stack & Spatial Web Builder",
-    desc: "Architected ViewRoom 360°, EduPortal, and FormPulse with AI-accelerated workflows.",
+    title: "2025–2026 • Full-Stack & Spatial Web Architect",
+    desc: "Architected ViewRoom 360°, EduPortal, FormPulse, E Tuition Bd, and Doctor Tracker using AI-directed workflows at 5x–10x velocity.",
   },
   {
-    title: "Foundations • Programming Hero & CS/Tech Studies",
-    desc: "Completed intensive full-stack engineering bootcamps (Level-1, Level-2, Endgame) and production MERN/Next.js systems.",
+    title: "Education • Dinajpur Government College & Full-Stack Training",
+    desc: "HSC in Computer & Technology in Business (GPA 4.48 / 5.00) alongside intensive production MERN & Next.js engineering systems.",
   },
 ];
 
@@ -64,7 +64,7 @@ export function StorySection({ branchSrc }: StorySectionProps) {
           </h2>
           <p className="text-sm sm:text-base text-[#64748B] max-w-xl mx-auto leading-relaxed">
             From foundational full-stack architecture to directing AI at 10x
-            velocity • 私の物語
+            velocity
           </p>
         </div>
 

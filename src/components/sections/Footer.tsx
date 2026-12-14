@@ -17,7 +17,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: "LinkedIn",
-    href: "https://www.linkedin.com/in/lotifur-rahman-lizan",
+    href: "https://www.linkedin.com/in/lizan-sarkar",
     external: true,
     icon: (
       <svg viewBox="0 0 24 24" className="w-6 h-6 fill-current" aria-hidden="true">
@@ -27,7 +27,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: "X",
-    href: "https://x.com/lizansarkar",
+    href: "https://x.com/LizanIslam35436",
     external: true,
     icon: (
       <svg viewBox="0 0 24 24" className="w-6 h-6 fill-current" aria-hidden="true">

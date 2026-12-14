@@ -81,7 +81,7 @@ export function ProjectsGrid({
 
           <p className="text-sm sm:text-[15px] text-[#475569] max-w-2xl mx-auto leading-relaxed">
             Production web applications engineered with human architecture and
-            AI velocity • 制作実績
+            AI velocity
           </p>
         </div>
 

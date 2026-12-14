@@ -13,13 +13,12 @@ interface ContactSectionProps {
 }
 
 const DIGITAL_GARDENS = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/lizan-sarkar" },
   { label: "GitHub", href: "https://github.com/lizansarkar" },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/lotifur-rahman-lizan",
-  },
-  { label: "Twitter / X", href: "https://x.com/lizansarkar" },
-  { label: "Portfolio", href: "#hero" },
+  { label: "Portfolio", href: "https://lizan-portfolio.pages.dev" },
+  { label: "LeetCode", href: "https://leetcode.com/u/Z33VeyQvdf" },
+  { label: "Facebook", href: "https://www.facebook.com/lizan.sarkar.2025" },
+  { label: "X", href: "https://x.com/LizanIslam35436" },
 ] as const;
 
 /**
@@ -194,7 +193,7 @@ export function ContactSection({
           <p className="text-sm sm:text-[15px] text-[#475569] max-w-xl mx-auto leading-relaxed">
             Whether you want to build high-performance web apps, steer AI
             <span className="block">
-              workflows, or say hello • お問い合わせ
+              workflows, or say hello
             </span>
           </p>
         </div>
@@ -305,15 +304,15 @@ export function ContactSection({
                 </div>
               </div>
 
-              {/* Card 3: Japanese Zen Blessing */}
+              {/* Card 3: Engineering Philosophy */}
               <div className="relative overflow-hidden rounded-[22px] bg-[#FFFDFD]/88 backdrop-blur-md border border-[#E8D5DC]/90 shadow-[0_14px_38px_rgba(30,41,59,0.06),0_4px_14px_rgba(244,114,182,0.08)] p-5">
                 <SakuraCardSprays spraySrc={cardSpraySrc} variant="subtle" />
                 <CardLineWatermark sizeClass="w-24 h-20" />
                 <h3 className="relative z-10 text-sm font-bold text-[#1E293B] mb-1">
-                  Japanese Zen Blessing
+                  Engineering Philosophy
                 </h3>
                 <p className="relative z-10 text-xs text-[#475569] leading-relaxed">
-                  一期一会 — Ichigo Ichie (Every encounter is once-in-a-lifetime)
+                  Every collaboration is built with clarity, speed, and lasting craftsmanship.
                 </p>
               </div>
             </div>
@@ -334,7 +333,7 @@ export function ContactSection({
                     🌸
                   </div>
                   <h4 className="text-lg font-bold text-[#1E293B]">
-                    Arigatou gozaimasu, {name}!
+                    Thank you, {name}!
                   </h4>
                   <p className="text-sm text-[#334155] max-w-md mx-auto leading-relaxed">
                     Your message has been prepared for Lizan. For instant

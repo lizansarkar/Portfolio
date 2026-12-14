@@ -1,8 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import { FileText, X } from "lucide-react";
+import {
+  Award,
+  Briefcase,
+  Code2,
+  ExternalLink,
+  FileText,
+  GraduationCap,
+  Languages,
+  Mail,
+  Phone,
+  X,
+} from "lucide-react";
 import {
   SakuraBlossomGlyph,
   SakuraFallbackArt,
@@ -13,6 +24,12 @@ interface HeroSectionProps {
   branchSrc: string | null;
   cardSpraySrc?: string | null;
 }
+
+const TYPING_PHRASES = [
+  "Hi, I'm Lizan. I help bring human ideas to life.",
+  "I solve real human problems 10x faster with AI.",
+  "Full-stack web apps crafted with precision & speed.",
+] as const;
 
 const STEER_STEPS = [
   {
@@ -35,10 +52,155 @@ const STEER_STEPS = [
   },
 ] as const;
 
+const CV_LINKS = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/lizan-sarkar" },
+  { label: "GitHub", href: "https://github.com/lizansarkar" },
+  { label: "Portfolio", href: "https://lizan-portfolio.pages.dev" },
+  { label: "LeetCode", href: "https://leetcode.com/u/Z33VeyQvdf" },
+  { label: "Facebook", href: "https://www.facebook.com/lizan.sarkar.2025" },
+  { label: "X", href: "https://x.com/LizanIslam35436" },
+] as const;
+
+const CV_SKILL_GROUPS = [
+  {
+    group: "Frontend",
+    items:
+      "HTML5, CSS3, Tailwind CSS, JavaScript (ES6+), TypeScript, React, Redux, Next.js 15 (App Router), Three.js, Firebase, NextAuth, Context API, Responsive Web Design",
+  },
+  {
+    group: "Backend",
+    items:
+      "Node.js, Express.js, RESTful APIs, PostgreSQL, MongoDB, Mongoose, Prisma ORM, JWT, NextAuth, Docker",
+  },
+  {
+    group: "AI & Automation Tools",
+    items: "ChatGPT, Gemini, Claude, Cursor, Google Antigravity, Agentic AI",
+  },
+  {
+    group: "Developer Tools & Infrastructure",
+    items:
+      "Git, GitHub, Vercel, Cloudflare, ESLint, Figma, Thunder Client, Stripe API",
+  },
+] as const;
+
+const CV_FEATURED_PROJECTS = [
+  {
+    title: "ViewRoom 360°",
+    stack:
+      "React 19, Three.js, Express.js, PostgreSQL, Prisma ORM, WebSocket, Tailwind CSS, GSAP, Web Speech API",
+    bullets: [
+      "Engineered interactive 360° virtual room exploration and spatial product discovery workflows.",
+      "Built real-time data synchronization backed by PostgreSQL + Prisma ORM with smooth GPU UI transitions.",
+      "Integrated voice-guided navigation (Web Speech API) and AI assistance, delivering 5x faster via AI-directed builds.",
+    ],
+  },
+  {
+    title: "EduPortal — School Management Platform",
+    stack:
+      "Next.js 15, React.js, TypeScript, Tailwind CSS, Node.js, Express.js, MongoDB, Firebase",
+    bullets: [
+      "Architected role-based dashboards supporting admins, teachers, and students with structured access control.",
+      "Implemented student analytics, attendance workflows, and Firebase authentication atop RESTful APIs.",
+      "Embedded an interactive AI academic companion alongside MongoDB + Express backend persistence.",
+    ],
+  },
+] as const;
+
 /**
- * Hero section matching the Japanese Zen Sakura mockup 1:1:
- * Flush top-right dual-layer realistic sakura branch passing gracefully behind
- * the floating navbar, Caveat display heading, glowing CTAs, and HOW I STEER AI strip.
+ * Zero-CLS cycling typewriter effect that respects reduced-motion preferences
+ * by stacking all candidate phrases invisibly in the same grid cell.
+ */
+function HeroTypewriter() {
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [charCount, setCharCount] = useState(TYPING_PHRASES[0].length);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncPreference = () => {
+      setReducedMotion(mq.matches);
+      if (mq.matches) {
+        setPhraseIndex(0);
+        setCharCount(TYPING_PHRASES[0].length);
+        setIsDeleting(false);
+      }
+    };
+
+    syncPreference();
+    // Kick off crisp character cycle smoothly once mounted for active motion users
+    if (!mq.matches) {
+      const startTimer = window.setTimeout(() => {
+        setIsDeleting(true);
+      }, 1300);
+      mq.addEventListener("change", syncPreference);
+      return () => {
+        window.clearTimeout(startTimer);
+        mq.removeEventListener("change", syncPreference);
+      };
+    }
+
+    mq.addEventListener("change", syncPreference);
+    return () => mq.removeEventListener("change", syncPreference);
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion) return;
+
+    const currentPhrase = TYPING_PHRASES[phraseIndex];
+
+    if (!isDeleting && charCount === currentPhrase.length) {
+      const pauseId = window.setTimeout(() => setIsDeleting(true), 2200);
+      return () => window.clearTimeout(pauseId);
+    }
+
+    if (isDeleting && charCount === 0) {
+      const nextId = window.setTimeout(() => {
+        setIsDeleting(false);
+        setPhraseIndex((prev) => (prev + 1) % TYPING_PHRASES.length);
+      }, 260);
+      return () => window.clearTimeout(nextId);
+    }
+
+    const delay = isDeleting ? 26 : 46;
+    const stepId = window.setTimeout(() => {
+      setCharCount((prev) => prev + (isDeleting ? -1 : 1));
+    }, delay);
+
+    return () => window.clearTimeout(stepId);
+  }, [charCount, isDeleting, phraseIndex, reducedMotion]);
+
+  const activeText = reducedMotion
+    ? TYPING_PHRASES[0]
+    : TYPING_PHRASES[phraseIndex].slice(0, charCount);
+
+  return (
+    <span className="inline-grid align-top">
+      {TYPING_PHRASES.map((phrase) => (
+        <span
+          key={phrase}
+          aria-hidden="true"
+          className="col-start-1 row-start-1 invisible select-none pointer-events-none"
+        >
+          {phrase}
+        </span>
+      ))}
+      <span className="col-start-1 row-start-1">
+        <span>{activeText}</span>
+        {!reducedMotion && (
+          <span
+            aria-hidden="true"
+            className="inline-block w-[3px] h-[0.78em] bg-[#EC4899] ml-1.5 align-middle rounded-full animate-pulse"
+          />
+        )}
+      </span>
+    </span>
+  );
+}
+
+/**
+ * Hero section featuring the top-right layered sakura branch, animated typing headline,
+ * interactive CV modal matching Lizan's resume, and HOW I STEER AI preview cards.
  */
 export function HeroSection({
   branchSrc,
@@ -51,6 +213,17 @@ export function HeroSection({
     const el = document.getElementById(id);
     el?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
+
+  useEffect(() => {
+    if (!resumeOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setResumeOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [resumeOpen]);
 
   const showBranchImage = Boolean(branchSrc) && !branchFailed;
 
@@ -67,7 +240,7 @@ export function HeroSection({
         {showBranchImage && branchSrc ? (
           <Image
             src={branchSrc}
-            alt="Dual-layer Japanese cherry blossom branch emerging from top right"
+            alt="Dual-layer cherry blossom branch emerging from top right"
             fill
             priority
             quality={95}
@@ -82,13 +255,13 @@ export function HeroSection({
 
       {/* Main Left-Aligned Hero Copy */}
       <div className="relative z-20 mx-auto w-[92%] max-w-[1160px] pt-8 sm:pt-12 lg:pt-16">
-        <div className="max-w-[600px] text-center md:text-left mx-auto md:mx-0">
+        <div className="max-w-[650px] text-center md:text-left mx-auto md:mx-0">
           <h1
-            className="font-bold text-[#1E293B] text-[46px] sm:text-6xl lg:text-[66px] leading-[1.03] tracking-tight mb-4"
+            className="font-bold text-[#1E293B] text-[42px] sm:text-5xl lg:text-[62px] leading-[1.06] tracking-tight mb-4"
             style={{ fontFamily: "var(--font-caveat)" }}
+            aria-label="Hi, I'm Lizan. I help bring human ideas to life 10x faster with AI."
           >
-            Bringing Human Ideas to Life
-            <span className="block mt-1">10x Faster with AI</span>
+            <HeroTypewriter />
           </h1>
 
           <p className="text-[15px] sm:text-[17px] text-[#334155] font-medium mb-7 max-w-xl mx-auto md:mx-0 leading-relaxed">
@@ -150,7 +323,7 @@ export function HeroSection({
               HOW I STEER AI
             </h2>
             <p className="text-xs sm:text-[13px] text-[#64748B]">
-              AIを導く方法 — 5x to 10x Velocity
+              Steer AI Workflows — 5x to 10x Velocity
             </p>
           </div>
 
@@ -192,88 +365,241 @@ export function HeroSection({
         </div>
       </div>
 
-      {/* Quick Resume Snapshot Modal */}
+      {/* Full Interactive Curriculum Vitae Modal */}
       {resumeOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-3 sm:p-5"
           onClick={() => setResumeOpen(false)}
           role="dialog"
           aria-modal="true"
           aria-labelledby="resume-modal-title"
         >
           <div
-            className="sakura-glass relative w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-[#FFF9FB] p-6 sm:p-8 shadow-2xl border border-[#FBCFE8]"
+            className="sakura-glass relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#FFF9FB] p-5 sm:p-8 shadow-2xl border border-[#FBCFE8]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#FBCFE8]/70 pb-4 mb-5">
-              <div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9D174D] mb-1">
-                  <FileText className="w-3.5 h-3.5" />
-                  <span>CURRICULUM VITAE SNAPSHOT</span>
+            {/* CV Header */}
+            <div className="flex items-start justify-between gap-4 border-b border-[#FBCFE8]/75 pb-5 mb-5">
+              <div className="flex items-start gap-3.5">
+                <Image
+                  src="/profile/lizan-avatar.avif"
+                  alt="Lotifur Rahman (Lizan)"
+                  width={56}
+                  height={56}
+                  quality={95}
+                  className="hidden sm:block w-14 h-14 rounded-full object-cover ring-2 ring-[#FBCFE8] shrink-0 mt-1"
+                />
+                <div>
+                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9D174D] mb-1">
+                    <FileText className="w-3.5 h-3.5" />
+                    <span>CURRICULUM VITAE</span>
+                  </div>
+                  <h2
+                    id="resume-modal-title"
+                    className="text-3xl sm:text-4xl font-bold text-[#1E293B] leading-tight"
+                    style={{ fontFamily: "var(--font-caveat)" }}
+                  >
+                    Lotifur Rahman (Lizan)
+                  </h2>
+                  <p className="text-xs sm:text-sm font-medium text-[#475569] mt-0.5">
+                    Full-Stack Developer &amp; AI Workflow Architect
+                  </p>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#475569] mt-2">
+                    <a
+                      href="tel:+8801929562566"
+                      className="inline-flex items-center gap-1 hover:text-[#9D174D] transition-colors cursor-pointer"
+                    >
+                      <Phone className="w-3.5 h-3.5" />
+                      <span>+8801929562566</span>
+                    </a>
+                    <a
+                      href="mailto:lizansarkar16@gmail.com"
+                      className="inline-flex items-center gap-1 hover:text-[#9D174D] transition-colors cursor-pointer"
+                    >
+                      <Mail className="w-3.5 h-3.5" />
+                      <span>lizansarkar16@gmail.com</span>
+                    </a>
+                  </div>
                 </div>
-                <h2
-                  id="resume-modal-title"
-                  className="text-3xl font-bold text-[#1E293B]"
-                  style={{ fontFamily: "var(--font-caveat)" }}
-                >
-                  Lotifur Rahman (Lizan)
-                </h2>
-                <p className="text-sm text-[#64748B]">
-                  Full-Stack Developer &amp; AI Workflow Architect • Bangladesh
-                  (Remote / Worldwide)
-                </p>
               </div>
+
               <button
                 type="button"
                 onClick={() => setResumeOpen(false)}
                 aria-label="Close resume modal"
-                className="p-2 rounded-full bg-white border border-[#FBCFE8] text-[#475569] hover:text-[#1E293B] cursor-pointer"
+                className="p-2 rounded-full bg-white border border-[#FBCFE8] text-[#475569] hover:text-[#1E293B] cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="space-y-4 text-sm text-[#334155]">
-              <div>
-                <h3 className="font-bold text-[#1E293B] mb-1">
-                  Core Engineering Focus
+            {/* Profile Links Bar */}
+            <div className="flex flex-wrap gap-2 mb-5">
+              {CV_LINKS.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-full bg-white hover:bg-[#FFF5F7] border border-[#FBCFE8] px-3 py-1 text-xs font-semibold text-[#1E293B] hover:text-[#9D174D] transition-colors cursor-pointer"
+                >
+                  <span>{link.label}</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              ))}
+            </div>
+
+            <div className="space-y-5 text-xs sm:text-sm text-[#334155]">
+              {/* Professional Summary */}
+              <section className="rounded-2xl bg-white/90 border border-[#FBCFE8]/70 p-4">
+                <h3 className="font-bold text-[#1E293B] text-xs uppercase tracking-wider mb-1.5">
+                  Professional Summary
                 </h3>
                 <p className="leading-relaxed">
-                  Full-stack architect specializing in Next.js 15, React 19,
-                  TypeScript, Three.js spatial interfaces, Node.js, PostgreSQL,
-                  and MongoDB — paired with agentic AI direction (Cursor,
-                  Claude, Gemini) to ship production web software 5x–10x faster.
+                  Full-stack developer skilled in building high-performance web
+                  applications with React, Next.js, and TypeScript. I can do 10x
+                  faster work with AI. Experienced in front-end architecture and
+                  collaborative cross-functional development.
                 </p>
-              </div>
+              </section>
 
+              {/* Work Experience */}
+              <section className="rounded-2xl bg-white/90 border border-[#FBCFE8]/70 p-4">
+                <div className="flex items-center gap-2 mb-2.5">
+                  <Briefcase className="w-4 h-4 text-[#9D174D]" />
+                  <h3 className="font-bold text-[#1E293B] text-xs uppercase tracking-wider">
+                    Work Experience
+                  </h3>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <div>
+                    <p className="font-bold text-[#1E293B] text-sm sm:text-[15px]">
+                      Front-End Developer —{" "}
+                      <span className="text-[#9D174D]">Omnimate</span>
+                    </p>
+                  </div>
+                  <div className="inline-flex items-center gap-2 text-xs font-medium text-[#64748B]">
+                    <span>April 2026 – June 2026</span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#FCE7F3]/80 border border-[#FBCFE8] px-2.5 py-0.5 text-[11px] font-semibold text-[#9D174D]">
+                      <Award className="w-3 h-3" />
+                      Certificate
+                    </span>
+                  </div>
+                </div>
+                <ul className="list-disc pl-5 space-y-1.5 leading-relaxed">
+                  <li>
+                    Architected responsive front-end interfaces and modular
+                    React/Next.js components to improve user experience across
+                    core product pages.
+                  </li>
+                  <li>
+                    Collaborated with cross-functional teams to integrate RESTful
+                    APIs and optimize front-end rendering performance.
+                  </li>
+                  <li>
+                    Applied modern state management and clean TypeScript
+                    practices to ensure maintainable, production-ready code.
+                  </li>
+                </ul>
+              </section>
+
+              {/* Technical Skills */}
+              <section className="rounded-2xl bg-white/90 border border-[#FBCFE8]/70 p-4">
+                <div className="flex items-center gap-2 mb-2.5">
+                  <Code2 className="w-4 h-4 text-[#9D174D]" />
+                  <h3 className="font-bold text-[#1E293B] text-xs uppercase tracking-wider">
+                    Technical Skills
+                  </h3>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {CV_SKILL_GROUPS.map((item) => (
+                    <div
+                      key={item.group}
+                      className="rounded-xl bg-[#FFF9FB] border border-[#FBCFE8]/65 p-3"
+                    >
+                      <p className="font-bold text-[#9D174D] text-xs mb-1">
+                        {item.group}
+                      </p>
+                      <p className="text-xs text-[#334155] leading-relaxed">
+                        {item.items}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              {/* Featured Projects */}
+              <section className="rounded-2xl bg-white/90 border border-[#FBCFE8]/70 p-4">
+                <h3 className="font-bold text-[#1E293B] text-xs uppercase tracking-wider mb-3">
+                  Featured Projects
+                </h3>
+                <div className="space-y-3.5">
+                  {CV_FEATURED_PROJECTS.map((project) => (
+                    <div
+                      key={project.title}
+                      className="rounded-xl bg-[#FFF9FB] border border-[#FBCFE8]/65 p-3.5"
+                    >
+                      <p className="font-bold text-[#1E293B] text-sm">
+                        {project.title}
+                      </p>
+                      <p className="text-[11px] font-medium text-[#9D174D] mb-2">
+                        {project.stack}
+                      </p>
+                      <ul className="list-disc pl-4 space-y-1 text-xs leading-relaxed">
+                        {project.bullets.map((bullet) => (
+                          <li key={bullet}>{bullet}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              {/* Education & Languages */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="rounded-2xl bg-white border border-[#FBCFE8]/60 p-3.5">
-                  <p className="font-bold text-[#1E293B] text-xs uppercase tracking-wide mb-1">
-                    2026 Experience
+                <section className="rounded-2xl bg-white/90 border border-[#FBCFE8]/70 p-4">
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <GraduationCap className="w-4 h-4 text-[#9D174D]" />
+                    <h3 className="font-bold text-[#1E293B] text-xs uppercase tracking-wider">
+                      Education
+                    </h3>
+                  </div>
+                  <p className="font-bold text-[#1E293B] text-sm">
+                    Higher Secondary Certificate (HSC)
                   </p>
-                  <p className="font-semibold text-[#9D174D]">
-                    Front-End &amp; Full-Stack Software Engineer Intern
-                  </p>
-                  <p className="text-xs text-[#64748B] mt-1">
-                    Modular React/Next.js UI systems, interactive AI widgets &amp;
-                    RESTful API integrations.
-                  </p>
-                </div>
-                <div className="rounded-2xl bg-white border border-[#FBCFE8]/60 p-3.5">
-                  <p className="font-bold text-[#1E293B] text-xs uppercase tracking-wide mb-1">
-                    2025–2026 Builder
-                  </p>
-                  <p className="font-semibold text-[#9D174D]">
-                    Full-Stack &amp; Spatial Web Architect
+                  <p className="text-xs font-medium text-[#9D174D]">
+                    Dinajpur Government College
                   </p>
                   <p className="text-xs text-[#64748B] mt-1">
-                    ViewRoom 360°, EduPortal, FormPulse, E Tuition Bd, Doctor
-                    Tracker &amp; Dourao.
+                    GPA: 4.48 / 5.00 • Group: Computer &amp; Technology In
+                    Business
                   </p>
-                </div>
+                </section>
+
+                <section className="rounded-2xl bg-white/90 border border-[#FBCFE8]/70 p-4 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center gap-2 mb-2">
+                      <Languages className="w-4 h-4 text-[#9D174D]" />
+                      <h3 className="font-bold text-[#1E293B] text-xs uppercase tracking-wider">
+                        Languages
+                      </h3>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {["English", "Bangla", "Hindi"].map((lang) => (
+                        <span
+                          key={lang}
+                          className="rounded-full bg-[#FCE7F3]/75 border border-[#FBCFE8] px-3 py-1 text-xs font-semibold text-[#4C1D3D]"
+                        >
+                          {lang}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </section>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+              {/* Footer Actions */}
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                 <span className="text-xs text-[#64748B]">
                   lizansarkar16@gmail.com • +880 1929 562566
                 </span>
@@ -283,9 +609,9 @@ export function HeroSection({
                     setResumeOpen(false);
                     scrollTo("contact");
                   }}
-                  className="sakura-cta px-4 py-2 rounded-full text-xs font-semibold cursor-pointer"
+                  className="sakura-cta px-5 py-2 rounded-full text-xs font-semibold cursor-pointer"
                 >
-                  Request Full PDF 🌸
+                  Contact Lizan 🌸
                 </button>
               </div>
             </div>

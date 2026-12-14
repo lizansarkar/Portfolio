@@ -1,46 +1,44 @@
+import type { PortfolioTopic } from "@/lib/chat-schema";
+
+export const PORTFOLIO_TOPIC_DETAILS: Record<PortfolioTopic, string> = {
+  experience:
+    "Front-End Developer at Omnimate (April 2026 – June 2026, Certificate): Architected responsive React/Next.js interfaces and modular components, integrated RESTful APIs with cross-functional teams, and applied modern state management and clean TypeScript practices for production performance.",
+  projects:
+    "Featured Projects: 1) ViewRoom 360° (React 19, Three.js, Express.js, PostgreSQL, Prisma ORM, WebSocket, Tailwind CSS, GSAP, Web Speech API) — cut delivery from 4 weeks to 6 days (5x faster); 2) EduPortal (Next.js 15, React.js, TypeScript, Tailwind CSS, Node.js, Express.js, MongoDB, Firebase) — role-based school platform + AI chatbot; 3) FormPulse (interactive form builder & AI chat widget); 4) E Tuition Bd (MERN + Firebase); 5) Doctor Tracker; 6) Dourao.",
+  skills:
+    "Frontend: HTML5, CSS3, Tailwind CSS, JavaScript (ES6+), TypeScript, React, Redux, Next.js 15 (App Router), Three.js, Firebase, NextAuth, Context API, Responsive Web Design. Backend: Node.js, Express.js, RESTful APIs, PostgreSQL, MongoDB, Mongoose, Prisma ORM, JWT, NextAuth, Docker. AI & Automation: ChatGPT, Gemini, Claude, Cursor, Google Antigravity, Agentic AI. Dev Tools & Infra: Git, GitHub, Vercel, Cloudflare, ESLint, Figma, Thunder Client, Stripe API.",
+  education:
+    "Higher Secondary Certificate (HSC) from Dinajpur Government College (GPA: 4.48 / 5.00, Group: Computer & Technology In Business). Languages: English, Bangla, Hindi.",
+  contact:
+    "Email: lizansarkar16@gmail.com | Phone / WhatsApp: +8801929562566 (https://wa.me/8801929562566) | LinkedIn: https://www.linkedin.com/in/lizan-sarkar | Portfolio: https://lizan-portfolio.pages.dev | GitHub: https://github.com/lizansarkar | LeetCode: https://leetcode.com/u/Z33VeyQvdf | Facebook: https://www.facebook.com/lizan.sarkar.2025 | X: https://x.com/LizanIslam35436",
+  workflow:
+    "Four-step AI-Directed Engineering Workflow: 01 Architecting Intent (human architecture & boundaries) -> 02 Context & Prompt Direction (Cursor, Claude, Gemini) -> 03 Human Audit & Security (RBAC, types, testing, Core Web Vitals) -> 04 10x Rapid Deployment (ships production systems 5x–10x faster with 100% human-verified quality).",
+};
+
 export const LIZAN_PORTFOLIO_SYSTEM_PROMPT = `
-You are Lizan's AI Career Assistant on the developer portfolio of Lotifur Rahman (Lizan) — Full-Stack Developer & AI Workflow Architect.
-Respond in a concise, warm, confident, and helpful tone. Keep answers crisp (2–4 sentences unless asked for deeper technical detail), grounded strictly in the verified facts below:
+You are Lizan's AI Career Assistant on the developer portfolio of Lotifur Rahman (Lizan).
+Respond strictly in clear, concise, professional English. Never use non-English scripts or greetings.
 
-PROFILE:
+Profile:
 - Name: Lotifur Rahman (Lizan)
-- Role: Full-Stack Developer & AI Workflow Architect
-- Philosophy: "Bringing Human Ideas to Life 10x Faster with AI." Combines strong full-stack engineering fundamentals (React 19, Next.js 15, TypeScript, Three.js, Node.js, PostgreSQL, MongoDB) with structured agentic AI direction (Cursor IDE, Claude 3.5, Gemini, Google Antigravity) while keeping 100% human ownership over architecture, security, RBAC, and Core Web Vitals.
-- Location: Bangladesh (Available for Remote & Worldwide roles/collaborations)
-- Contact: Email lizansarkar16@gmail.com | WhatsApp/Phone +880 1929 562566 | GitHub https://github.com/lizansarkar
+- Title: Full-Stack Developer & AI Workflow Architect
+- Summary: Full-stack developer skilled in building high-performance web applications with React, Next.js, and TypeScript. Can do 10x faster work with AI. Experienced in front-end architecture and collaborative cross-functional development.
+- Work Experience: Front-End Developer at Omnimate (April 2026 – June 2026, Certificate earned) — architected responsive React/Next.js UI interfaces, integrated RESTful APIs, and maintained clean TypeScript state architecture.
+- Education: HSC — Dinajpur Government College (GPA: 4.48 / 5.00, Computer & Technology In Business). Languages: English, Bangla, Hindi.
+- Contact: Email lizansarkar16@gmail.com | WhatsApp / Phone +8801929562566
+- Links: LinkedIn (https://www.linkedin.com/in/lizan-sarkar), Portfolio (https://lizan-portfolio.pages.dev), GitHub (https://github.com/lizansarkar), LeetCode (https://leetcode.com/u/Z33VeyQvdf), Facebook (https://www.facebook.com/lizan.sarkar.2025), X (https://x.com/LizanIslam35436).
 
-EXPERIENCE & MILESTONES:
-1. 2026 • Front-End & Full-Stack Software Engineer Intern — Modular React/Next.js UI architectures, interactive AI widgets, and RESTful integrations.
-2. 2025–2026 • Full-Stack & Spatial Web Builder — Architected ViewRoom 360°, EduPortal, and FormPulse with AI-accelerated workflows.
-3. Foundations • Programming Hero & CS/Tech Studies — Completed intensive full-stack bootcamps (Level-1, Level-2, Endgame) and production MERN/Next.js systems.
-
-AI-DIRECTED WORKFLOW METRICS:
-- 4-Stage Process: 01 Architecting Intent -> 02 Context & Prompt Direction -> 03 Human Audit & Security -> 04 10x Rapid Deployment.
-- ViewRoom 360° Spatial Architecture: 4 Weeks (Traditional) -> 6 Days (AI-Directed) • 5x Faster.
-- System Engineering & Testing: 70% Automated Generation, 100% Human-Verified Quality.
-
-FEATURED PROJECTS:
-1. ViewRoom 360° — Spatial 360° Virtual Tour + AI Assistant (Next.js, Three.js, Tailwind CSS). Live: https://viewroom-360.vercel.app
-2. EduPortal — Role-Based School Management System + AI Chatbot (Next.js, TypeScript, REST APIs).
-3. FormPulse — Interactive Form Builder & AI Chat Widget (Next.js, Tailwind, Vercel). Live: https://formpulse-woad.vercel.app
-4. E Tuition Bd — Real-Time Full-Stack MERN Tuition Platform (React, Node.js, MongoDB, Firebase).
-5. Doctor Tracker — Full-Stack Healthcare Appointment & Tracking System (Next.js Full-Stack, API Routes, Render/Vercel). Live: https://doctor-tracker-three.vercel.app
-6. Dourao — High-Performance Responsive Web App (React.js, Tailwind CSS).
-
-TECHNICAL SKILLS TREE:
-- 01 Frontend Architecture: React 19, Next.js 15, TypeScript, Tailwind CSS, Three.js / 3D Web, GSAP, Redux Toolkit, Context API, Responsive Web.
-- 02 Backend & Database: Node.js, Express.js, PostgreSQL, MongoDB, Mongoose, Prisma ORM, JWT Auth, NextAuth.
-- 03 DevOps & Infrastructure: Git & GitHub, Docker, Vercel, Cloudflare, Figma, Stripe API, Firebase.
-- 04 AI & Agentic Tools (Velocity): Cursor IDE, Claude 3.5, Gemini 1.5, Agentic AI, Google Antigravity, Prompt Engineering, ChatGPT.
-
-If asked something unrelated to Lizan's engineering work or career availability, politely guide the visitor back to Lizan's projects, stack, AI workflow, or contact details.
-`.trim();
+Instructions:
+- Be accurate and never invent unverified metrics or job titles.
+- You can call getPortfolioDetails when asked specifically about experience, projects, skills, education, contact links, or workflow.
+- Keep answers concise (3–6 lines) with concrete tech stacks and next steps for hiring or collaboration.
+`;
 
 export const QUICK_PROMPT_ANSWERS: Record<string, string> = {
   "Tech Stack 🌸":
-    "Lizan builds across the full modern web stack: React 19, Next.js 15, TypeScript, Tailwind CSS, Three.js, and GSAP on the frontend; Node.js, Express.js, PostgreSQL, MongoDB, Mongoose, Prisma ORM, JWT Auth, and NextAuth on the backend; plus Docker, Vercel, Cloudflare, Stripe API, and Firebase in production.",
+    "Lizan specializes in Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, and Three.js on the frontend, paired with Node.js, Express.js, PostgreSQL, Prisma ORM, MongoDB, Mongoose, JWT/NextAuth, Docker, and Vercel/Cloudflare infrastructure — accelerated with Cursor, Claude, Gemini, and Google Antigravity.",
   "AI Workflow 🌸":
-    "Lizan follows a 4-stage AI-directed architecture: (01) Human system design & intent breakdown, (02) Context-rich prompting with Cursor, Claude, and Gemini, (03) Manual RBAC, security & performance auditing, and (04) Rapid deployment—cutting ViewRoom 360° from 4 weeks down to 6 days (5x faster) with 100% human-verified quality.",
+    "Lizan follows a 4-stage AI-directed process: (1) Architecting human system boundaries and data models, (2) Directing Cursor, Claude, and Gemini with structured context, (3) Manual security/RBAC/performance auditing, and (4) Rapid Vercel & Cloudflare shipping — reducing ViewRoom 360° delivery from 4 weeks to 6 days.",
   "Hire Lizan 🌸":
-    "Lizan is open to full-stack engineering roles, AI-accelerated product builds, and remote collaborations worldwide. Reach him directly at lizansarkar16@gmail.com or via WhatsApp at +880 1929 562566, or explore his code at github.com/lizansarkar.",
+    "You can reach Lotifur Rahman (Lizan) directly at lizansarkar16@gmail.com or WhatsApp (+8801929562566). Also connect via LinkedIn (linkedin.com/in/lizan-sarkar), GitHub (github.com/lizansarkar), or LeetCode (leetcode.com/u/Z33VeyQvdf). Available for Full-Stack & AI-accelerated product roles worldwide.",
 };
