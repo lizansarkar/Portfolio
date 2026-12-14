@@ -237,20 +237,22 @@ export function HeroSection({
         aria-hidden="true"
         className="pointer-events-none select-none absolute top-0 right-0 z-10 w-[96vw] sm:w-[74vw] lg:w-[60vw] max-w-[880px] aspect-[1032/685] opacity-35 md:opacity-100"
       >
-        {showBranchImage && branchSrc ? (
-          <Image
-            src={branchSrc}
-            alt="Dual-layer cherry blossom branch emerging from top right"
-            fill
-            priority
-            quality={95}
-            sizes="(max-width: 768px) 96vw, 60vw"
-            onError={() => setBranchFailed(true)}
-            className="object-contain object-right-top"
-          />
-        ) : (
-          <SakuraFallbackArt variant="hero" />
-        )}
+        <div className="relative w-[calc(100%+10px)] h-[calc(100%+10px)] -mr-2.5 -mt-2.5 animate-hero-breeze">
+          {showBranchImage && branchSrc ? (
+            <Image
+              src={branchSrc}
+              alt="Dual-layer cherry blossom branch emerging from top right"
+              fill
+              priority
+              quality={95}
+              sizes="(max-width: 768px) 96vw, 60vw"
+              onError={() => setBranchFailed(true)}
+              className="object-contain object-right-top"
+            />
+          ) : (
+            <SakuraFallbackArt variant="hero" />
+          )}
+        </div>
       </div>
 
       {/* Main Left-Aligned Hero Copy */}

@@ -136,13 +136,30 @@
   transform-origin: center bottom;
 }
 
+@keyframes hero-branch-breeze {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-4px, 2px, 0) rotate(-0.8deg);
+  }
+}
+
+.animate-hero-breeze {
+  animation: hero-branch-breeze 8.5s ease-in-out infinite;
+  transform-origin: 100% 0%;
+  will-change: transform;
+}
+
 /* Respect accessibility reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
   .animate-blossom-breathe,
   .animate-blossom-spin,
   .animate-vine-sway,
   .animate-vine-bloom,
-  .animate-zen-bar {
+  .animate-zen-bar,
+  .animate-hero-breeze {
     animation: none !important;
   }
 
