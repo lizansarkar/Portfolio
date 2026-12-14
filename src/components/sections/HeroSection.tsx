@@ -18,10 +18,13 @@ import {
   SakuraBlossomGlyph,
   SakuraFallbackArt,
 } from "@/components/botanical/SakuraFallbackArt";
+import { HeroBranchBlossomDrop } from "@/components/botanical/HeroBranchBlossomDrop";
 import { SakuraCardSprays } from "@/components/ui/SakuraCardSprays";
 
 interface HeroSectionProps {
   branchSrc: string | null;
+  dropBlossomSrc?: string | null;
+  dropPetalSrc?: string | null;
   cardSpraySrc?: string | null;
 }
 
@@ -204,6 +207,8 @@ function HeroTypewriter() {
  */
 export function HeroSection({
   branchSrc,
+  dropBlossomSrc = null,
+  dropPetalSrc = null,
   cardSpraySrc = null,
 }: HeroSectionProps) {
   const [resumeOpen, setResumeOpen] = useState(false);
@@ -251,6 +256,14 @@ export function HeroSection({
             />
           ) : (
             <SakuraFallbackArt variant="hero" />
+          )}
+
+          {/* Occasional 1-2 real watercolor flowers & petals gently shedding from branches */}
+          {showBranchImage && (
+            <HeroBranchBlossomDrop
+              blossomSrc={dropBlossomSrc}
+              petalSrc={dropPetalSrc}
+            />
           )}
         </div>
       </div>

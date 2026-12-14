@@ -16,11 +16,6 @@ const SakuraAIChatbot = dynamic(
   { ssr: false }
 );
 
-const SakuraWindCanvas = dynamic(
-  () => import("@/components/canvas/SakuraWindCanvas"),
-  { ssr: false }
-);
-
 interface PortfolioShellProps {
   assets: SakuraAssetMap;
 }
@@ -32,8 +27,6 @@ interface PortfolioShellProps {
 export function PortfolioShell({ assets }: PortfolioShellProps) {
   return (
     <div className="relative min-h-screen flex flex-col overflow-x-clip">
-      <SakuraWindCanvas />
-
       <Navbar
         vineLeftSrc={assets["nav-vine-left"]}
         vineRightSrc={assets["nav-vine-right"]}
@@ -45,6 +38,8 @@ export function PortfolioShell({ assets }: PortfolioShellProps) {
       <main className="flex-1">
         <HeroSection
           branchSrc={assets["hero-branch"]}
+          dropBlossomSrc={assets["sakura-drop-blossom"]}
+          dropPetalSrc={assets["sakura-drop-petal"]}
           cardSpraySrc={assets["card-corner-spray"]}
         />
         <StorySection branchSrc={assets["story-branch"]} />
