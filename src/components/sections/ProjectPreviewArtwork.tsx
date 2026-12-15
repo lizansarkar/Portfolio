@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import Image from "next/image";
 import type {
   FlowGraphPreview,
   ProjectPreviewConfig,
@@ -9,6 +11,7 @@ import type {
 interface ProjectPreviewArtworkProps {
   title: string;
   preview: ProjectPreviewConfig;
+  thumbnailSrc?: string;
 }
 
 const WINDOW_MULLION_X = [156, 204] as const;
@@ -338,15 +341,33 @@ function StudioWindowScene({ preview }: { preview: StudioAppPreview }) {
 export function ProjectPreviewArtwork({
   title,
   preview,
+  thumbnailSrc,
 }: ProjectPreviewArtworkProps) {
+  const [thumbFailed, setThumbFailed] = useState(false);
+  const showThumbnail = Boolean(thumbnailSrc) && !thumbFailed;
+
   return (
     <div
       className="relative z-10 aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#E2D6DC]/80 bg-[#F7F5F2] shadow-xs"
       aria-label={`${title} interface preview`}
     >
-      {preview.kind === "spatial-room" && <SpatialRoomScene />}
-      {preview.kind === "flow-graph" && <FlowGraphScene preview={preview} />}
-      {preview.kind === "studio-app" && <StudioWindowScene preview={preview} />}
+      {showThumbnail && thumbnailSrc ? (
+        <Image
+          src={thumbnailSrc}
+          alt={`${title} live application thumbnail`}
+          fill
+          quality={95}
+          sizes="(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 360px"
+          onError={() => setThumbFailed(true)}
+          className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+        />
+      ) : (
+        <>
+          {preview.kind === "spatial-room" && <SpatialRoomScene />}
+          {preview.kind === "flow-graph" && <FlowGraphScene preview={preview} />}
+          {preview.kind === "studio-app" && <StudioWindowScene preview={preview} />}
+        </>
+      )}
     </div>
   );
 }

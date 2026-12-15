@@ -88,6 +88,9 @@ const CV_SKILL_GROUPS = [
 const CV_FEATURED_PROJECTS = [
   {
     title: "ViewRoom 360°",
+    liveUrl: "https://viewroom-360.vercel.app",
+    codeUrl: "https://github.com/lizansarkar/viewroom",
+    videoUrl: "https://www.youtube.com/watch?v=qQnWOpEGsus",
     stack:
       "React 19, Three.js, Express.js, PostgreSQL, Prisma ORM, WebSocket, Tailwind CSS, GSAP, Web Speech API",
     bullets: [
@@ -98,6 +101,8 @@ const CV_FEATURED_PROJECTS = [
   },
   {
     title: "EduPortal — School Management Platform",
+    liveUrl: "https://edu-portal-topaz.vercel.app",
+    codeUrl: "https://github.com/shohanur-abc/EduPortal",
     stack:
       "Next.js 15, React.js, TypeScript, Tailwind CSS, Node.js, Express.js, MongoDB, Firebase",
     bullets: [
@@ -490,10 +495,16 @@ export function HeroSection({
                   </div>
                   <div className="inline-flex items-center gap-2 text-xs font-medium text-[#64748B]">
                     <span>April 2026 – June 2026</span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#FCE7F3]/80 border border-[#FBCFE8] px-2.5 py-0.5 text-[11px] font-semibold text-[#9D174D]">
+                    <a
+                      href="https://drive.google.com/file/d/12C0Vsy0DL7aH3JPEVhstAFB0d8ROGXKW/view"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-full bg-[#FCE7F3]/80 hover:bg-[#FCE7F3] border border-[#FBCFE8] px-2.5 py-0.5 text-[11px] font-semibold text-[#9D174D] transition-colors cursor-pointer"
+                    >
                       <Award className="w-3 h-3" />
-                      Certificate
-                    </span>
+                      <span>Certificate</span>
+                      <ExternalLink className="w-2.5 h-2.5" />
+                    </a>
                   </div>
                 </div>
                 <ul className="list-disc pl-5 space-y-1.5 leading-relaxed">
@@ -549,9 +560,42 @@ export function HeroSection({
                       key={project.title}
                       className="rounded-xl bg-[#FFF9FB] border border-[#FBCFE8]/65 p-3.5"
                     >
-                      <p className="font-bold text-[#1E293B] text-sm">
-                        {project.title}
-                      </p>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="font-bold text-[#1E293B] text-sm">
+                          {project.title}
+                        </p>
+                        <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 rounded-full bg-white hover:bg-[#FCE7F3] border border-[#FBCFE8] px-2.5 py-0.5 text-[#9D174D] transition-colors cursor-pointer"
+                          >
+                            <span>Live</span>
+                            <ExternalLink className="w-2.5 h-2.5" />
+                          </a>
+                          <a
+                            href={project.codeUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 rounded-full bg-white hover:bg-[#FCE7F3] border border-[#FBCFE8] px-2.5 py-0.5 text-[#334155] transition-colors cursor-pointer"
+                          >
+                            <span>Code</span>
+                            <ExternalLink className="w-2.5 h-2.5" />
+                          </a>
+                          {"videoUrl" in project && project.videoUrl && (
+                            <a
+                              href={project.videoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 rounded-full bg-white hover:bg-[#FCE7F3] border border-[#FBCFE8] px-2.5 py-0.5 text-[#334155] transition-colors cursor-pointer"
+                            >
+                              <span>Demo</span>
+                              <ExternalLink className="w-2.5 h-2.5" />
+                            </a>
+                          )}
+                        </div>
+                      </div>
                       <p className="text-[11px] font-medium text-[#9D174D] mb-2">
                         {project.stack}
                       </p>

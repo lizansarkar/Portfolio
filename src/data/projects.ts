@@ -83,6 +83,7 @@ export interface PortfolioProject {
   summary: string;
   liveUrl: string;
   githubUrl: string;
+  thumbnailSrc?: string;
   aiProcess: ProjectAIProcess;
   preview: ProjectPreviewConfig;
 }
@@ -97,6 +98,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "Immersive 3D virtual room tours and spatial commerce showcase with interactive hotspots and embedded AI guidance.",
     liveUrl: "https://viewroom-360.vercel.app",
     githubUrl: "https://github.com/lizansarkar/viewroom",
+    thumbnailSrc: "/projects/viewroom-thumb.avif",
     preview: {
       kind: "spatial-room",
       backdropClass: "bg-[#F7F5F2]",
@@ -119,8 +121,9 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     tags: ["Next.js", "TypeScript", "REST APIs", "AI Chatbot"],
     summary:
       "Comprehensive role-based academic platform supporting admins, teachers, and students with analytics and AI tutoring.",
-    liveUrl: "https://github.com/lizansarkar",
-    githubUrl: "https://github.com/lizansarkar",
+    liveUrl: "https://edu-portal-topaz.vercel.app",
+    githubUrl: "https://github.com/shohanur-abc/EduPortal",
+    thumbnailSrc: "/projects/eduportal-thumb.avif",
     preview: {
       kind: "studio-app",
       backdropClass: "bg-[#EFE9F2]",
@@ -320,7 +323,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     tags: ["React.js", "Tailwind CSS", "Responsive UI", "Performance"],
     summary:
       "Modern, responsive delivery and service web platform tuned for crisp micro-interactions, clean visual hierarchy, and fast mobile loading.",
-    liveUrl: "https://github.com/lizansarkar/dourao-client-repository",
+    liveUrl: "https://dourao.pages.dev",
     githubUrl: "https://github.com/lizansarkar/dourao-client-repository",
     preview: {
       kind: "studio-app",

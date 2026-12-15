@@ -142,6 +142,7 @@ export function ProjectsGrid({
                 <ProjectPreviewArtwork
                   title={project.title}
                   preview={project.preview}
+                  thumbnailSrc={project.thumbnailSrc}
                 />
 
                 <div className="relative z-10 mt-3.5">
