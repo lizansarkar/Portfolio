@@ -279,10 +279,33 @@ export function HeroSection({
             <HeroTypewriter />
           </h1>
 
-          <p className="text-[15px] sm:text-[17px] text-[#334155] font-medium mb-7 max-w-xl mx-auto md:mx-0 leading-relaxed">
-            Lotifur Rahman (Lizan) — Full-Stack Developer &amp; AI Workflow
-            Architect
-          </p>
+          {/* Refined Frosted Author Profile Identity */}
+          <div className="mb-7 inline-flex items-center gap-3.5 rounded-full bg-white/82 backdrop-blur-md border border-[#FBCFE8]/85 px-3 py-1.5 pr-5 shadow-[0_8px_24px_rgba(244,114,182,0.12)]">
+            <div className="relative shrink-0">
+              <Image
+                src="/profile/lizan-avatar.avif"
+                alt="Lotifur Rahman (Lizan)"
+                width={48}
+                height={48}
+                priority
+                quality={95}
+                className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover ring-2 ring-[#FBCFE8]"
+              />
+              <span
+                aria-hidden="true"
+                title="Available for projects"
+                className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white"
+              />
+            </div>
+            <div className="text-left leading-snug">
+              <p className="text-sm sm:text-[15px] font-bold text-[#1E293B]">
+                Lotifur Rahman (Lizan)
+              </p>
+              <p className="text-xs sm:text-[13px] font-medium text-[#64748B]">
+                Full-Stack Developer &amp; AI Workflow Architect
+              </p>
+            </div>
+          </div>
 
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-3.5">
             <button
